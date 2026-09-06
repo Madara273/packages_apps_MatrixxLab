@@ -44,6 +44,14 @@
             android:summary="@string/user_selectable_app_spoofing_summary"
             android:fragment="com.matrixx.settings.fragments.misc.UserSelectedAppSpoofSettings" />
 
+        <!-- Advanced CPU / GPU spoofing -->
+        <Preference
+            android:key="advanced_app_spoof"
+            android:title="@string/advanced_app_spoof_title"
+            android:icon="@drawable/ic_settings_cpu"
+            android:summary="@string/advanced_app_spoof_summary"
+            android:fragment="com.matrixx.settings.fragments.misc.AdvancedAppSpoofSettings" />
+
         <!-- Pixel props -->
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="pi_pp_spoof"
