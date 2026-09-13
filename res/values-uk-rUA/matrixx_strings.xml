@@ -378,6 +378,8 @@
     <string name="notification_light_add_apps_empty_summary">Щоб додати налаштування для окремих додатків, увімкніть ’%1$s’ і натисніть «Додати»</string>
     <!-- Three fingers swipe action -->
     <string name="extras_category_title">Додатково</string>
+    <string name="optimization_engine_title">Оптимізація системи</string>
+    <string name="optimization_engine_summary">Компіляція застосунків, очищення кешу та обслуговування сховища</string>
     <string name="three_fingers_swipe_title">Жест трьома пальцями</string>
     <!-- Data Usage -->
     <string name="quick_settings_data_usage_title">Використання даних</string>

@@ -92,6 +92,17 @@
     <PreferenceCategory
         android:title="@string/extras_category_title">
 
+        <Preference
+            android:key="optimization_engine"
+            android:title="@string/optimization_engine_title"
+            android:icon="@drawable/ic_matrixx_speed"
+            android:summary="@string/optimization_engine_summary">
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="com.lunaris.optimizer"
+                android:targetClass="com.lunaris.optimizer.MainActivity" />
+        </Preference>
+
         <!-- Gaming mode -->
         <Preference
             android:key="gaming_mode"
