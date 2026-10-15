@@ -1843,4 +1843,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="adaptive_playback_timeout_10_min_summary">On (10 minutes)</string>
     <string name="adaptive_playback_disabled_summary">Off</string>
     <string name="adaptive_playback_screen_title">Adaptive playback</string>
+
+    <string name="lockscreen_wallpaper_zoom_title">Lockscreen wallpaper zoom</string>
+    <string name="lockscreen_wallpaper_zoom_summary">Turn off to disable zoom on the lockscreen wallpaper and depth wallpaper</string>
 </resources>
