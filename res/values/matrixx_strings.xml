@@ -1765,7 +1765,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
 
     <!-- AOD Peek -->
     <string name="doze_peek_title">AOD Peek</string>
-    <string name="doze_peek_summary">Show ambient display briefly when the screen turns off</string>
+    <string name="doze_peek_summary">Show ambient display briefly when the screen turns off. Used when always-on display is off.</string>
     <string name="doze_peek_duration_title">Peek duration</string>
 
     <!-- Themes -->
@@ -1855,4 +1855,6 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
 
     <string name="lockscreen_lock_icon_top_title">Lock icon at the top</string>
     <string name="lockscreen_lock_icon_top_summary">Show the lock icon at the top of the lockscreen. Face unlock takes priority when active.</string>
+    <string name="doze_fp_only_title">FP only</string>
+    <string name="doze_fp_only_summary">Show only the fingerprint icon on ambient display, including AOD Peek</string>
 </resources>
