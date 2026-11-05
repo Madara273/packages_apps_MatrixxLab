@@ -1849,4 +1849,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
 
     <string name="lockscreen_dark_status_bar_title">Dark status bar</string>
     <string name="lockscreen_dark_status_bar_summary">Always use dark status bar icons on the lock screen</string>
+
+    <string name="lockscreen_hide_lock_icon_title">Hide lock icon</string>
+    <string name="lockscreen_hide_lock_icon_summary">Hide the lock and unlock icons on the lockscreen while keeping the fingerprint icon visible</string>
 </resources>
