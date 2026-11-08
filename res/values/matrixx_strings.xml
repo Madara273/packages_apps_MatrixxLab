@@ -762,6 +762,10 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="screen_off_animation_default">Default</string>
     <string name="screen_off_animation_crt">CRT</string>
     <string name="screen_off_animation_scale">Scale</string>
+    <string name="screen_off_animation_colorfade">ColorFade</string>
+    <string name="screen_off_animation_iris">Iris</string>
+    <string name="screen_off_animation_desaturate">Desaturate</string>
+    <string name="screen_off_animation_shutter">Shutter</string>
 
     <!-- Floating rotation button -->
     <string name="floating_rotation_button_title">Floating rotate button</string>
