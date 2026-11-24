@@ -43,6 +43,12 @@
             android:defaultValue="true" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
+            android:key="lockscreen_dark_status_bar"
+            android:title="@string/lockscreen_dark_status_bar_title"
+            android:summary="@string/lockscreen_dark_status_bar_summary"
+            android:defaultValue="false" />
+
+        <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="kg_user_switcher_enabled"
             android:title="@string/kg_user_switcher_enabled_title"
             android:summary="@string/kg_user_switcher_enabled_summary"

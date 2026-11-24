@@ -1846,4 +1846,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
 
     <string name="lockscreen_wallpaper_zoom_title">Lockscreen wallpaper zoom</string>
     <string name="lockscreen_wallpaper_zoom_summary">Turn off to disable zoom on the lockscreen wallpaper and depth wallpaper</string>
+
+    <string name="lockscreen_dark_status_bar_title">Dark status bar</string>
+    <string name="lockscreen_dark_status_bar_summary">Always use dark status bar icons on the lock screen</string>
 </resources>
