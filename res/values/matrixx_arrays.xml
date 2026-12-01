@@ -1309,4 +1309,22 @@
         <item>0</item>
         <item>1</item>
     </string-array>
+
+    <!-- Adaptive playback -->
+    <string-array name="adaptive_playback_timeout_entries">
+        <item>@string/adaptive_playback_timeout_none</item>
+        <item>@string/adaptive_playback_timeout_30_secs</item>
+        <item>@string/adaptive_playback_timeout_1_min</item>
+        <item>@string/adaptive_playback_timeout_2_min</item>
+        <item>@string/adaptive_playback_timeout_5_min</item>
+        <item>@string/adaptive_playback_timeout_10_min</item>
+    </string-array>
+    <string-array name="adaptive_playback_timeout_values">
+        <item>0</item>
+        <item>30000</item>
+        <item>60000</item>
+        <item>120000</item>
+        <item>300000</item>
+        <item>600000</item>
+    </string-array>
 </resources>
