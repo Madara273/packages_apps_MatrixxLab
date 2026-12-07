@@ -135,14 +135,17 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         try {
             val json = getCurrentSettings()
 
-            val colorSource = json.optString("android.theme.customization.color_source", "home")
-            val useWallpaper = colorSource == "home" || colorSource == "lock"
+            val colorSource = json.optString("android.theme.customization.color_source", "home_wallpaper")
+            val useWallpaper = when (colorSource) {
+                "home_wallpaper", "lock_wallpaper", "home", "lock" -> true
+                else -> false
+            }
             useWallpaperColors.isChecked = useWallpaper
 
             val style = json.optString("android.theme.customization.theme_style", "TONAL_SPOT")
             themeStyle.value = style
 
-            val fidelityValue = json.optBoolean("_fidelity_enabled", true)
+            val fidelityValue = json.optBoolean("_fidelity_enabled", false)
             fidelity.isChecked = fidelityValue
 
             contrast?.let {
@@ -354,7 +357,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
                 json.remove("android.theme.customization.system_palette")
                 json.remove("android.theme.customization.accent_color")
                 json.remove("_base_seed_color")
-                json.put("android.theme.customization.color_source", "home")
+                json.put("android.theme.customization.color_source", "home_wallpaper")
             } else {
                 json.put("android.theme.customization.color_source", "preset")
                 if (!json.has("_base_seed_color")) {
