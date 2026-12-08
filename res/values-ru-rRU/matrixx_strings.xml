@@ -772,43 +772,8 @@
     <string name="qs_media_stock_title">Склад QS медиа плеера</string>
     <string name="qs_media_stock_summary">Включить в наличии большой медиаплеер QuickSettings</string>
     <!-- Wallpaper Glymps -->
-    <string name="lock_glymps_title">Глимпы обоев</string>
-    <string name="lock_glymps_enable_title">Включить обои Glymps</string>
-    <string name="lock_glymps_enable_summary">Менять обои при каждом включении экрана</string>
-    <string name="lock_glymps_wallpaper_target_title">Применить обои к</string>
-    <string name="lock_glymps_source_category">Источник обоев</string>
-    <string name="lock_glymps_source_title">Источник обоев</string>
-    <string name="lock_glymps_source_summary">Выберите, где получить обои</string>
-    <string name="lock_glymps_custom_urls_title">Управление пользовательскими URL-адресами</string>
-    <string name="lock_glymps_custom_urls_summary">Добавление или удаление пользовательских URL обоев</string>
-    <string name="lock_glymps_folder_title">Локальная папка</string>
-    <string name="lock_glymps_folder_summary">Счетчик расположения папки и обоев (Макс. 10 обоев)</string>
-    <string name="lock_glymps_download_category">Настройки закачек</string>
-    <string name="lock_glymps_wifi_only_title">Только через WiFi</string>
-    <string name="lock_glymps_wifi_only_summary">Загрузка обоев только при подключении к WiFi</string>
-    <string name="lock_glymps_cache_size_title">Размер кэша</string>
-    <string name="lock_glymps_cache_size_summary">Количество обоев для предварительной загрузки</string>
-    <string name="lock_glymps_advanced_category">Расширенные настройки</string>
-    <string name="lock_glymps_clear_cache_title">Очистить кэш</string>
-    <string name="lock_glymps_clear_cache_summary">Удалить все кэшированные обои</string>
-    <string name="lock_glymps_behavior_category">Поведение</string>
-    <string name="lock_glymps_change_on_title">Изменить обои вкл</string>
-    <string name="lock_glymps_change_on_summary">Когда изменить обои экрана</string>
-    <string name="lock_glymps_timer_interval_title">Интервал таймера</string>
-    <string name="lock_glymps_timer_interval_summary">Как часто автоматически менять обои</string>
     <!-- Footer -->
-    <string name="lock_glymps_footer_title">Важная информация</string>
-    <string name="lock_glymps_footer_text">📁 Локальная папка: /sdcard/MatrixxGlymps\n\n⚠️ Низкие устройства могут видеть слабый флаг\n\n🎨 Совет: Используйте пользовательский Accent в настройках Monet для стабильных цветов</string>
     <!-- Preview strings -->
-    <string name="lock_glymps_preview_category">Текущие обои</string>
-    <string name="lock_glymps_preview_title">Просмотр обоев</string>
-    <string name="lock_glymps_preview_summary">Текущие обои блокировки и домашнего экрана</string>
-    <string name="lock_glymps_lock_screen">Экран блокировки</string>
-    <string name="lock_glymps_home_screen">Домашний экран</string>
-    <string name="lock_glymps_apply_now">Применить новые обои</string>
-    <string name="lock_glymps_applying">Применение...</string>
-    <string name="lock_glymps_lock_preview_desc">Просмотр обоев экрана блокировки</string>
-    <string name="lock_glymps_home_preview_desc">Предпросмотр обоев домашнего экрана</string>
     <string name="monet_engine_color_source_both">Оба (по умолчанию)</string>
     <string name="monet_engine_color_source_home">Обои рабочего стола</string>
     <string name="monet_engine_color_source_lock">Обои экрана блокировки</string>

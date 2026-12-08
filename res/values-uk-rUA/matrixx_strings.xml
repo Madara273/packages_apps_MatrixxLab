@@ -771,43 +771,8 @@
     <string name="qs_media_stock_title">Стандартний медіаплеєр QS</string>
     <string name="qs_media_stock_summary">Увімкнення стандартного великого медіаплеєра QS</string>
     <!-- Wallpaper Glymps -->
-    <string name="lock_glymps_title">Зміна шпалер</string>
-    <string name="lock_glymps_enable_title">Увімкнути зміну шпалер</string>
-    <string name="lock_glymps_enable_summary">Зміна шпалер щоразу при увімкненні екрана</string>
-    <string name="lock_glymps_wallpaper_target_title">Застосування шпалер</string>
-    <string name="lock_glymps_source_category">Джерело шпалер</string>
-    <string name="lock_glymps_source_title">Джерело</string>
-    <string name="lock_glymps_source_summary">Вибір джерела шпалер</string>
-    <string name="lock_glymps_custom_urls_title">Керування URL</string>
-    <string name="lock_glymps_custom_urls_summary">Додавання або видалення власних URL шпалер</string>
-    <string name="lock_glymps_folder_title">Локальна папка</string>
-    <string name="lock_glymps_folder_summary">Перегляд папки та кількості шпалер (макс. 10)</string>
-    <string name="lock_glymps_download_category">Налаштування завантаження</string>
-    <string name="lock_glymps_wifi_only_title">Лише Wi-Fi</string>
-    <string name="lock_glymps_wifi_only_summary">Завантаження шпалер тільки через Wi-Fi</string>
-    <string name="lock_glymps_cache_size_title">Розмір кешу</string>
-    <string name="lock_glymps_cache_size_summary">Кількість попередньо завантажених шпалер</string>
-    <string name="lock_glymps_advanced_category">Додатково</string>
-    <string name="lock_glymps_clear_cache_title">Очистити кеш</string>
-    <string name="lock_glymps_clear_cache_summary">Видалення всіх кешованих шпалер</string>
-    <string name="lock_glymps_behavior_category">Поведінка</string>
-    <string name="lock_glymps_change_on_title">Зміна шпалер</string>
-    <string name="lock_glymps_change_on_summary">Частота автоматичної зміни шпалер</string>
-    <string name="lock_glymps_timer_interval_title">Інтервал таймера</string>
-    <string name="lock_glymps_timer_interval_summary">Як часто автоматично змінювати шпалери</string>
     <!-- Footer -->
-    <string name="lock_glymps_footer_title">Важлива інформація</string>
-    <string name="lock_glymps_footer_text">📁 Локальна папка: /sdcard/MatrixxGlymps\n\n⚠️ Пристрої низького класу можуть мати незначні затримки\n\n🎨 Порада: використовуйте користувацький акцент у налаштуваннях Monet для стабільних кольорів</string>
     <!-- Preview strings -->
-    <string name="lock_glymps_preview_category">Поточні шпалери</string>
-    <string name="lock_glymps_preview_title">Попередній перегляд шпалер</string>
-    <string name="lock_glymps_preview_summary">Поточні шпалери екрана блокування та домашнього екрана</string>
-    <string name="lock_glymps_lock_screen">Екран блокування</string>
-    <string name="lock_glymps_home_screen">Домашній екран</string>
-    <string name="lock_glymps_apply_now">Застосувати нові шпалери</string>
-    <string name="lock_glymps_applying">Застосування...</string>
-    <string name="lock_glymps_lock_preview_desc">Попередній перегляд шпалер екрана блокування</string>
-    <string name="lock_glymps_home_preview_desc">Попередній перегляд домашнього екрана</string>
     <string name="monet_engine_color_source_both">Обидва (за замовчуванням)</string>
     <string name="monet_engine_color_source_home">Шпалери домашнього екрана</string>
     <string name="monet_engine_color_source_lock">Шпалери екрана блокування</string>
