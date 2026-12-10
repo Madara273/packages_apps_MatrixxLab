@@ -762,6 +762,8 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="screen_off_animation_default">Default</string>
     <string name="screen_off_animation_crt">CRT</string>
     <string name="screen_off_animation_scale">Scale</string>
+    <string name="screen_off_animation_burn">Burn</string>
+    <string name="screen_off_animation_particle">Particle</string>
     <string name="screen_off_animation_blackhole">Blackhole</string>
     <string name="screen_off_animation_colorfade">ColorFade</string>
     <string name="screen_off_animation_iris">Iris</string>
