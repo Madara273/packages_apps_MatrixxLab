@@ -1602,4 +1602,22 @@
     <string name="dynamic_island_customization_title">Налаштування Динамічного острова</string>
     <string name="dynamic_island_width_scale_title">Масштаб ширини</string>
     <string name="dynamic_island_height_scale_title">Масштаб висоти</string>
+    <string name="home_screen_clock_title">Годинник на головному екрані</string>
+    <string name="home_screen_clock_summary">Показувати вибраний годинник екрана блокування на головному екрані</string>
+    <string name="home_screen_clock_main_page">Лише на головній сторінці</string>
+    <string name="home_screen_clock_margin_start">Горизонтальне зміщення годинника</string>
+    <string name="screen_off_animation_colorfade">Плавне згасання</string>
+    <string name="screen_off_animation_iris">Діафрагма</string>
+    <string name="screen_off_animation_desaturate">Знебарвлення</string>
+    <string name="screen_off_animation_shutter">Затвор</string>
+    <string name="screen_off_animation_blackhole">Чорна діра</string>
+    <string name="screen_off_animation_burn">Вигорання</string>
+    <string name="screen_off_animation_particle">Частинки</string>
+    <string name="screen_off_animation_shatter">Уламки</string>
+    <string name="screen_off_animation_neon">Неон</string>
+    <string name="screen_off_animation_halftone">Півтони</string>
+    <string name="screen_off_animation_flash">Спалах</string>
+    <string name="screen_off_animation_thermal">Теплова карта</string>
+    <string name="screen_off_animation_peel">Відшарування</string>
+    <string name="screen_off_animation_ripple">Хвиля</string>
 </resources>

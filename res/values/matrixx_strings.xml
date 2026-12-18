@@ -1853,4 +1853,8 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="dynamic_island_customization_title">Dynamic Island Customization</string>
     <string name="dynamic_island_width_scale_title">Width Scale</string>
     <string name="dynamic_island_height_scale_title">Height Scale</string>
+    <string name="home_screen_clock_title">Home screen clock</string>
+    <string name="home_screen_clock_summary">Show the selected lock screen clock on the home screen</string>
+    <string name="home_screen_clock_main_page">Main home page only</string>
+    <string name="home_screen_clock_margin_start">Horizontal clock offset</string>
 </resources>

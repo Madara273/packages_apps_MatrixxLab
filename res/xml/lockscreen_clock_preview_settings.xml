@@ -78,6 +78,45 @@
         settings:min="0" 
         settings:units="@string/unit_pixels" />
 
+    <com.matrixx.settings.preferences.SecureSettingSwitchPreference
+        android:key="lock_screen_home_clock_enabled"
+        android:title="@string/home_screen_clock_title"
+        android:summary="@string/home_screen_clock_summary"
+        android:defaultValue="false" />
+
+    <com.matrixx.settings.preferences.SecureSettingSwitchPreference
+        android:key="lock_screen_home_clock_main_page_only"
+        android:title="@string/home_screen_clock_main_page"
+        android:dependency="lock_screen_home_clock_enabled"
+        android:defaultValue="false" />
+
+    <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
+        android:key="lock_screen_home_clock_size"
+        android:title="@string/clock_size_title"
+        android:dependency="lock_screen_home_clock_enabled"
+        android:defaultValue="100"
+        android:max="150"
+        settings:min="25"
+        settings:units="%" />
+
+    <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
+        android:key="lock_screen_home_clock_margin_top"
+        android:title="@string/lockscreen_custom_clock_frame_margin_top_title"
+        android:dependency="lock_screen_home_clock_enabled"
+        android:defaultValue="15"
+        android:max="200"
+        settings:min="0"
+        settings:units="dp" />
+
+    <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
+        android:key="lock_screen_home_clock_margin_start"
+        android:title="@string/home_screen_clock_margin_start"
+        android:dependency="lock_screen_home_clock_enabled"
+        android:defaultValue="0"
+        android:max="200"
+        settings:min="-200"
+        settings:units="dp" />
+
     <com.android.settingslib.widget.FooterPreference
         android:key="custom_clock_style_info"
         android:title="@string/lockscreen_custom_clock_style_info"
