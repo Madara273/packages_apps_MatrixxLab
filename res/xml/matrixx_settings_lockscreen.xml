@@ -124,6 +124,26 @@
             android:summary="@string/lock_screen_fingerprint_ripple_summary"
             android:defaultValue="true" />
 
+        <com.matrixx.settings.preferences.SystemSettingListPreference
+            android:key="lockscreen_unlock_animation"
+            android:title="@string/matrixx_unlock_animation_title"
+            android:entries="@array/matrixx_unlock_animation_entries"
+            android:entryValues="@array/matrixx_unlock_animation_values"
+            android:defaultValue="0"
+            android:dependency="enable_ripple_effect" />
+
+        <com.matrixx.settings.preferences.SystemSettingSwitchPreference
+            android:key="lockscreen_unlock_effect_hfr"
+            android:title="@string/matrixx_unlock_effect_hfr_title"
+            android:defaultValue="false"
+            android:dependency="enable_ripple_effect" />
+
+        <com.matrixx.settings.preferences.SystemSettingSwitchPreference
+            android:key="lockscreen_water_ripple_fullscreen"
+            android:title="@string/matrixx_water_ripple_fullscreen_title"
+            android:defaultValue="false"
+            android:dependency="enable_ripple_effect" />
+
     <com.matrixx.settings.preferences.SystemSettingSwitchPreference
          android:key="fp_success_vibrate"
          android:title="@string/fp_success_vibrate_title"

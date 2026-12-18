@@ -690,12 +690,14 @@
         <item>Circle</item>
         <item>Rounded Box</item>
         <item>Nothing Animation</item>
+        <item>@string/matrixx_water_ripple_title</item>
     </string-array>
 
     <string-array name="ripple_shape_values" translatable="false">
         <item>0</item>
         <item>1</item>
         <item>2</item>
+        <item>3</item>
     </string-array>
 
     <!-- Now Playing -->

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="matrixx_unlock_animation_title">Fingerprint unlock animation</string>
+    <string name="matrixx_unlock_effect_hfr_title">Use the display refresh rate</string>
+    <string name="matrixx_water_ripple_fullscreen_title">Full-screen water ripple</string>
+    <string name="matrixx_water_ripple_title">Water ripple</string>
+
+    <string-array name="matrixx_unlock_animation_entries">
+        <item>Default</item>
+        <item>@string/matrixx_water_ripple_title</item>
+        <item>Watercolor</item>
+        <item>Soft glow</item>
+        <item>Rainbow glow</item>
+    </string-array>
+    <string-array name="matrixx_unlock_animation_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+</resources>

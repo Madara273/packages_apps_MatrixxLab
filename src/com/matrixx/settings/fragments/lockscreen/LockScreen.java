@@ -48,7 +48,11 @@ public class LockScreen extends SettingsPreferenceFragment
 
     private static final String LOCKSCREEN_GESTURES_CATEGORY = "lockscreen_gestures_category";
     private static final String LOCKSCREEN_INTERFACE_CATEGORY = "lockscreen_interface_category";
-    private static final String KEY_RIPPLE_EFFECT = "enable_ripple_effect";
+    private static final List<String> FINGERPRINT_ANIMATION_KEYS = List.of(
+            Settings.System.ENABLE_RIPPLE_EFFECT,
+            Settings.System.LOCKSCREEN_UNLOCK_ANIMATION,
+            Settings.System.LOCKSCREEN_UNLOCK_EFFECT_HFR,
+            Settings.System.LOCKSCREEN_WATER_RIPPLE_FULLSCREEN);
     private static final String KEY_SMARTSPACE = "lockscreen_smartspace_enabled";
     private static final String KEY_WEATHER = "lockscreen_weather_enabled";
     private static final String KEY_KG_USER_SWITCHER = "kg_user_switcher_enabled";
@@ -61,7 +65,6 @@ public class LockScreen extends SettingsPreferenceFragment
 
     private static final String PROP_CUSTOM_UDFPS = "persist.sys.udfps.custom";
 
-    private Preference mRippleEffect;
 
     private SwitchPreferenceCompat mSmartspace;
     private SwitchPreferenceCompat mWeather;
@@ -81,11 +84,11 @@ public class LockScreen extends SettingsPreferenceFragment
 
         mFpSuccessVib = findPreference(KEY_FP_SUCCESS);
         mFpErrorVib = findPreference(KEY_FP_ERROR);
-        mRippleEffect = findPreference(KEY_RIPPLE_EFFECT);
-
         boolean hasFingerprint = DeviceUtils.hasFingerprint(context);
         if (!hasFingerprint) {
-            gestCategory.removePreference(mRippleEffect);
+            for (String key : FINGERPRINT_ANIMATION_KEYS) {
+                findPreference(key).setVisible(false);
+            }
         }
 
         if (matrixxUdfpsCategory != null && !SystemProperties.getBoolean(PROP_CUSTOM_UDFPS, false)) {
@@ -165,7 +168,7 @@ public class LockScreen extends SettingsPreferenceFragment
 
                     boolean hasFingerprint = DeviceUtils.hasFingerprint(context);
                     if (!hasFingerprint) {
-                        keys.add(KEY_RIPPLE_EFFECT);
+                        keys.addAll(FINGERPRINT_ANIMATION_KEYS);
                     }
                     if (!SystemProperties.getBoolean(PROP_CUSTOM_UDFPS, false)) {
                         keys.add(MATRIXX_UDFPS_CUSTOM_CATEGORY);
