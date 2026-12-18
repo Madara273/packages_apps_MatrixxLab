@@ -51,6 +51,12 @@
             android:summary="@string/font_settings_summary"
             android:fragment="com.matrixx.settings.fragments.ui.fonts.FontSettingsFragment"/>
 
+        <Preference
+            android:key="system_blur_settings"
+            android:title="@string/system_blur_settings_title"
+            android:summary="@string/system_blur_settings_summary"
+            android:fragment="com.matrixx.settings.fragments.ui.SystemBlurSettings" />
+
         <!-- Themes -->
         <Preference
             android:key="custom_system_theme"

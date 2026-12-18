@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright (C) 2026 Lunaris AOSP
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="dialog_blur_title">Dialog and toast blur</string>
+    <string name="dialog_blur_summary">Blur the background of system dialogs and toasts</string>
+    <string name="system_blur_settings_title">System blur</string>
+    <string name="system_blur_settings_summary">Customize the tint, radius and glass rim of system blur</string>
+    <string name="system_blur_tint_category">Tint</string>
+    <string name="system_blur_tint_override_title">Override tint</string>
+    <string name="system_blur_tint_override_summary">Use the same tint for all system blur surfaces</string>
+    <string name="system_blur_tint_mode_title">Tint color</string>
+    <string name="system_blur_custom_color_title">Custom color</string>
+    <string name="system_blur_tint_alpha_title">Tint alpha</string>
+    <string name="system_blur_tint_alpha_summary" formatted="false">0% is transparent; 100% is opaque</string>
+    <string name="system_blur_radius_category">Blur radius</string>
+    <string name="system_blur_radius_override_title">Override blur radius</string>
+    <string name="system_blur_radius_override_summary">Use the same radius for all system blur surfaces</string>
+    <string name="system_blur_radius_title">Radius</string>
+    <string name="system_blur_rim_category">Glass rim</string>
+    <string name="system_blur_rim_title">Enable glass rim</string>
+    <string name="system_blur_rim_summary">Add soft edge highlights to system and launcher blur surfaces</string>
+    <string name="system_blur_rim_style_title">Rim style</string>
+    <string name="system_blur_rim_color_title">Rim color</string>
+    <string name="system_blur_rim_strength_title">Overall brightness</string>
+    <string name="system_blur_rim_top_title">Top edge brightness</string>
+    <string name="system_blur_rim_bottom_title">Bottom edge brightness</string>
+    <string name="system_blur_rim_side_title">Side edge brightness</string>
+    <string name="system_blur_rim_width_title">Edge width</string>
+    <string name="system_blur_rim_depth_title">Glow depth</string>
+    <string name="system_blur_rim_glow_title">Glow brightness</string>
+    <string name="system_blur_rim_corner_width_title">Corner width</string>
+    <string name="system_blur_rim_corner_width_summary" formatted="false">Lower values make corners thinner; 100% keeps the width uniform</string>
+    <string name="system_blur_rim_corner_brightness_title">Corner brightness</string>
+    <string name="system_blur_rim_taper_title">Corner taper</string>
+    <string name="system_blur_rim_taper_summary">Higher values concentrate thinning more narrowly in the corners</string>
+    <string name="system_blur_rim_light_angle_title">Light angle</string>
+    <string name="system_blur_rim_light_intensity_title">Primary light intensity</string>
+    <string name="system_blur_rim_opposite_intensity_title">Opposite rim bounce</string>
+    <string name="system_blur_rim_light_angle_range_title">Light spread</string>
+    <string name="system_blur_rim_glass_edge_width_title">Glass bevel depth</string>
+    <string name="system_blur_rim_glass_edge_pow_title">Edge sharpness</string>
+    <string name="system_blur_rim_glass_edge_pow_summary">Higher values concentrate the specular highlight closer to the outer edge</string>
+    <string name="system_blur_preview_title">Blur preview</string>
+    <string name="system_blur_preview_description">Live preview of system blur, tint and glass rim</string>
+    <string name="system_blur_preview_use_light_backdrop">Use light backdrop</string>
+    <string name="system_blur_preview_use_dark_backdrop">Use dark backdrop</string>
+    <string name="system_blur_preview_values_button">Values &amp; test</string>
+    <string name="system_blur_preview_dialog_title">Current blur values</string>
+    <string name="system_blur_preview_copy">Copy</string>
+    <string name="system_blur_preview_copied">Blur values copied to clipboard</string>
+    <string name="system_blur_preview_reset_rim">Reset rim</string>
+    <string name="system_blur_preview_rim_reset_done">Glass rim values reset to defaults</string>
+    <string name="system_blur_preview_state_on">On</string>
+    <string name="system_blur_preview_state_off">Off</string>
+    <string name="system_blur_preview_default_label">Default</string>
+    <string name="system_blur_preview_disabled_label">Disabled</string>
+    <string-array name="system_blur_tint_modes">
+        <item>Accent Color</item>
+        <item>Secondary Color</item>
+        <item>Custom Color</item>
+    </string-array>
+    <string-array name="system_blur_tint_mode_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+    <string-array name="system_blur_rim_styles">
+        <item>Classic frosted</item>
+        <item>Directional glass</item>
+    </string-array>
+    <string-array name="system_blur_rim_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+    </string-array>
+</resources>
