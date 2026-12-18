@@ -55,12 +55,14 @@
     <string name="system_blur_preview_state_off">Off</string>
     <string name="system_blur_preview_default_label">Default</string>
     <string name="system_blur_preview_disabled_label">Disabled</string>
+    <string name="system_blur_preview_directional_values">%1$s · %2$s · Brightness %3$d%% · Angle %4$d°\nLight %5$d/%6$d%% · Spread %7$d%% · Bevel %8$s dp (%9$s)</string>
+    <string name="system_blur_preview_classic_values">%1$s · %2$s · Brightness %3$d%% · Top %4$d%% · Bottom %5$d%% · Sides %6$d%%\nEdge %7$s dp · Glow %8$s dp (%9$d%%) · Corners %10$d/%11$d%% (%12$s)</string>
     <string-array name="system_blur_tint_modes">
         <item>Accent Color</item>
         <item>Secondary Color</item>
         <item>Custom Color</item>
     </string-array>
-    <string-array name="system_blur_tint_mode_values">
+    <string-array name="system_blur_tint_mode_values" translatable="false">
         <item>0</item>
         <item>1</item>
         <item>2</item>

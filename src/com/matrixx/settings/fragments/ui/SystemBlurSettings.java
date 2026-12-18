@@ -280,26 +280,20 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
         }
         final String styleLabel = formatRimStyle(requireContext(), rim.style);
         if (rim.style == AxBlurCustomization.RIM_STYLE_DIRECTIONAL_GLASS) {
-            return styleLabel + " · " + formatColorHex(rim.color)
-                    + " · Str " + Math.round(rim.strength * 100f) + "%"
-                    + " · Angle " + Math.round(rim.lightAngleDeg) + "°\n"
-                    + "Light " + Math.round(rim.lightIntensity * 100f) + "/"
-                    + Math.round(rim.oppositeLightIntensity * 100f) + "%"
-                    + " · Spread " + Math.round(rim.lightAngleRange * 100f) + "%"
-                    + " · Bevel " + formatDecimal(rim.glassEdgeWidthDp) + "dp ("
-                    + formatDecimal(rim.glassEdgePower) + ")";
+            return getString(R.string.system_blur_preview_directional_values,
+                    styleLabel, formatColorHex(rim.color), Math.round(rim.strength * 100f),
+                    Math.round(rim.lightAngleDeg), Math.round(rim.lightIntensity * 100f),
+                    Math.round(rim.oppositeLightIntensity * 100f),
+                    Math.round(rim.lightAngleRange * 100f),
+                    formatDecimal(rim.glassEdgeWidthDp), formatDecimal(rim.glassEdgePower));
         }
-        return styleLabel + " · " + formatColorHex(rim.color)
-                + " · Str " + Math.round(rim.strength * 100f) + "%"
-                + " · Top " + Math.round(rim.topAlpha * 100f) + "%"
-                + " · Btm " + Math.round(rim.bottomAlpha * 100f) + "%"
-                + " · Side " + Math.round(rim.sideAlpha * 100f) + "%\n"
-                + "Edge " + formatDecimal(rim.edgeWidthDp) + "dp"
-                + " · Glow " + formatDecimal(rim.glowDepthDp) + "dp ("
-                + Math.round(rim.glowAlpha * 100f) + "%)"
-                + " · Cnr " + Math.round(rim.cornerWidthScale * 100f) + "/"
-                + Math.round(rim.cornerAlphaScale * 100f) + "% ("
-                + formatDecimal(rim.cornerTaperPower) + ")";
+        return getString(R.string.system_blur_preview_classic_values,
+                styleLabel, formatColorHex(rim.color), Math.round(rim.strength * 100f),
+                Math.round(rim.topAlpha * 100f), Math.round(rim.bottomAlpha * 100f),
+                Math.round(rim.sideAlpha * 100f), formatDecimal(rim.edgeWidthDp),
+                formatDecimal(rim.glowDepthDp), Math.round(rim.glowAlpha * 100f),
+                Math.round(rim.cornerWidthScale * 100f), Math.round(rim.cornerAlphaScale * 100f),
+                formatDecimal(rim.cornerTaperPower));
     }
 
     private String formatRimStyle(Context context, int style) {
@@ -410,7 +404,8 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
                     final ClipboardManager clipboard =
                             context.getSystemService(ClipboardManager.class);
                     if (clipboard != null) {
-                        clipboard.setPrimaryClip(ClipData.newPlainText("System blur", details));
+                        clipboard.setPrimaryClip(ClipData.newPlainText(
+                                getText(R.string.system_blur_settings_title), details));
                         Toast.makeText(context, R.string.system_blur_preview_copied,
                                 Toast.LENGTH_SHORT).show();
                     }

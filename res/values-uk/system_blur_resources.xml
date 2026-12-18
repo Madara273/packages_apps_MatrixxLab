@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dialog_blur_title">Розмиття діалогів і спливних повідомлень</string>
+    <string name="dialog_blur_summary">Розмивати тло системних діалогів і спливних повідомлень</string>
+    <string name="system_blur_settings_title">Системне розмиття</string>
+    <string name="system_blur_settings_summary">Налаштуйте відтінок, радіус і скляний контур системного розмиття</string>
+    <string name="system_blur_tint_category">Відтінок</string>
+    <string name="system_blur_tint_override_title">Змінити відтінок</string>
+    <string name="system_blur_tint_override_summary">Використовувати однаковий відтінок для всіх елементів із системним розмиттям</string>
+    <string name="system_blur_tint_mode_title">Колір відтінку</string>
+    <string name="system_blur_custom_color_title">Власний колір</string>
+    <string name="system_blur_tint_alpha_title">Непрозорість відтінку</string>
+    <string name="system_blur_tint_alpha_summary" formatted="false">0% означає повну прозорість, а 100% — повну непрозорість</string>
+    <string name="system_blur_radius_category">Радіус розмиття</string>
+    <string name="system_blur_radius_override_title">Змінити радіус розмиття</string>
+    <string name="system_blur_radius_override_summary">Використовувати однаковий радіус для всіх елементів із системним розмиттям</string>
+    <string name="system_blur_radius_title">Радіус</string>
+    <string name="system_blur_rim_category">Скляний контур</string>
+    <string name="system_blur_rim_title">Увімкнути скляний контур</string>
+    <string name="system_blur_rim_summary">Додати м’яке підсвічування країв розмитих елементів системи та лаунчера</string>
+    <string name="system_blur_rim_style_title">Стиль контуру</string>
+    <string name="system_blur_rim_color_title">Колір контуру</string>
+    <string name="system_blur_rim_strength_title">Загальна яскравість</string>
+    <string name="system_blur_rim_top_title">Яскравість верхнього краю</string>
+    <string name="system_blur_rim_bottom_title">Яскравість нижнього краю</string>
+    <string name="system_blur_rim_side_title">Яскравість бічних країв</string>
+    <string name="system_blur_rim_width_title">Ширина краю</string>
+    <string name="system_blur_rim_depth_title">Глибина світіння</string>
+    <string name="system_blur_rim_glow_title">Яскравість світіння</string>
+    <string name="system_blur_rim_corner_width_title">Ширина контуру в кутах</string>
+    <string name="system_blur_rim_corner_width_summary" formatted="false">Менші значення звужують контур у кутах. За 100% ширина всюди однакова.</string>
+    <string name="system_blur_rim_corner_brightness_title">Яскравість кутів</string>
+    <string name="system_blur_rim_taper_title">Звуження контуру в кутах</string>
+    <string name="system_blur_rim_taper_summary">Що більше значення, то ближче до кутів зосереджене звуження</string>
+    <string name="system_blur_rim_light_angle_title">Кут освітлення</string>
+    <string name="system_blur_rim_light_intensity_title">Інтенсивність основного світла</string>
+    <string name="system_blur_rim_opposite_intensity_title">Відблиск на протилежному краї</string>
+    <string name="system_blur_rim_light_angle_range_title">Розсіювання світла</string>
+    <string name="system_blur_rim_glass_edge_width_title">Глибина скосу скла</string>
+    <string name="system_blur_rim_glass_edge_pow_title">Різкість краю</string>
+    <string name="system_blur_rim_glass_edge_pow_summary">Що більше значення, то ближче відблиск до зовнішнього краю</string>
+    <string name="system_blur_preview_title">Попередній перегляд розмиття</string>
+    <string name="system_blur_preview_description">Переглядайте зміни розмиття, відтінку й скляного контуру в реальному часі</string>
+    <string name="system_blur_preview_use_light_backdrop">Світле тло</string>
+    <string name="system_blur_preview_use_dark_backdrop">Темне тло</string>
+    <string name="system_blur_preview_values_button">Значення й перевірка</string>
+    <string name="system_blur_preview_dialog_title">Поточні значення розмиття</string>
+    <string name="system_blur_preview_copy">Копіювати</string>
+    <string name="system_blur_preview_copied">Значення розмиття скопійовано в буфер обміну</string>
+    <string name="system_blur_preview_reset_rim">Скинути контур</string>
+    <string name="system_blur_preview_rim_reset_done">Відновлено типові значення скляного контуру</string>
+    <string name="system_blur_preview_state_on">Увімкнено</string>
+    <string name="system_blur_preview_state_off">Вимкнено</string>
+    <string name="system_blur_preview_default_label">Типово</string>
+    <string name="system_blur_preview_disabled_label">Вимкнено</string>
+    <string name="system_blur_preview_directional_values">%1$s · %2$s · Яскравість %3$d%% · Кут %4$d°\nСвітло %5$d/%6$d%% · Розсіювання %7$d%% · Скіс %8$s dp (%9$s)</string>
+    <string name="system_blur_preview_classic_values">%1$s · %2$s · Яскравість %3$d%% · Верх %4$d%% · Низ %5$d%% · Боки %6$d%%\nКрай %7$s dp · Світіння %8$s dp (%9$d%%) · Кути %10$d/%11$d%% (%12$s)</string>
+    <string-array name="system_blur_tint_modes">
+        <item>Акцентний колір</item>
+        <item>Додатковий колір</item>
+        <item>Власний колір</item>
+    </string-array>
+    <string-array name="system_blur_rim_styles">
+        <item>Класичне матове скло</item>
+        <item>Скло зі спрямованим освітленням</item>
+    </string-array>
+</resources>
