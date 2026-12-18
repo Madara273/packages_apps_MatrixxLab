@@ -21,6 +21,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.core.graphics.ColorUtils;
 
 import com.android.internal.graphics.drawable.AxBlurCustomization;
 import com.android.internal.graphics.drawable.AxBlurRimPainter;
@@ -233,7 +234,10 @@ public class SystemBlurPreviewView extends LinearLayout {
         if (mState != null && mState.tintEnabled) {
             return mState.resolveTint(getContext(), 0);
         }
-        return mLightBackdrop ? 0x8AF4F6FA : 0x8A1E222B;
+        final int background = getContext().getColor(mLightBackdrop
+                ? android.R.color.system_surface_container_light
+                : android.R.color.system_background_dark);
+        return ColorUtils.setAlphaComponent(background, mLightBackdrop ? 0x8A : 0xCC);
     }
 
     private boolean isSurfaceLight() {
