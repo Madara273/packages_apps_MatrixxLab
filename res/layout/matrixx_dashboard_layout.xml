@@ -10,27 +10,26 @@
     <LinearLayout
         android:id="@+id/quick_access_widgets"
         android:layout_width="match_parent"
-        android:layout_height="320dp"
+        android:layout_height="328dp"
         android:layout_marginTop="12dp"
-        android:layout_marginBottom="10dp"
-        android:layout_weight="1">
+        android:layout_marginBottom="@dimen/matrixx_dashboard_tile_spacing"
+        android:layout_weight="1"
+        android:paddingTop="10dp">
 
         <!-- System Themes -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1.5"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingEnd="@dimen/matrixx_dashboard_tile_spacing">
 
             <RelativeLayout
                 android:id="@+id/system_themes"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
-                android:layout_marginStart="0dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
+                android:layout_marginBottom="@dimen/matrixx_dashboard_tile_spacing"
                 android:background="@drawable/custom_preference_background"
                 android:clickable="true"
                 android:clipChildren="true"
@@ -85,10 +84,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
                 android:layout_weight="1"
-                android:layout_marginStart="0dp"
-                android:layout_marginEnd="24dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginBottom="10dp"
                 android:background="@drawable/custom_preference_background"
                 android:clickable="true"
                 android:clipChildren="true"
@@ -146,9 +141,6 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1.2"
-            android:layout_marginEnd="0dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="10dp"
             android:background="@*android:color/transparent"
             android:clickable="true"
             android:clipToOutline="true"
@@ -223,6 +215,7 @@
         android:id="@+id/clock_face_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/matrixx_dashboard_tile_spacing"
         android:orientation="horizontal">
 
         <RelativeLayout
@@ -230,9 +223,6 @@
             android:layout_width="match_parent"
             android:layout_height="110dp"
             android:background="@drawable/custom_preference_background"
-            android:layout_marginBottom="8dp"
-            android:layout_marginStart="0dp"
-            android:layout_marginEnd="0dp"
             android:clickable="true"
             android:clipChildren="true"
             android:clipToPadding="true"
@@ -320,6 +310,7 @@
         android:id="@+id/spoof_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/matrixx_dashboard_tile_spacing"
         android:orientation="horizontal">
 
         <RelativeLayout
@@ -327,9 +318,6 @@
             android:layout_width="match_parent"
             android:layout_height="110dp"
             android:background="@drawable/custom_preference_background"
-            android:layout_marginBottom="10dp"
-            android:layout_marginStart="0dp"
-            android:layout_marginEnd="0dp"
             android:clickable="true"
             android:clipChildren="true"
             android:clipToPadding="true"
@@ -394,6 +382,7 @@
         android:id="@+id/colors_font"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="@dimen/matrixx_dashboard_tile_spacing"
         android:orientation="horizontal">
 
         <RelativeLayout
@@ -401,9 +390,7 @@
             android:layout_width="0dp"
             android:layout_height="85dp"
             android:layout_weight="1"
-            android:layout_marginStart="0dp"
-            android:layout_marginEnd="6dp"
-            android:layout_marginBottom="12dp"
+            android:layout_marginEnd="@dimen/matrixx_dashboard_tile_spacing"
             android:background="@drawable/custom_preference_background"
             android:clickable="true"
             android:clipChildren="true"
@@ -460,9 +447,6 @@
             android:layout_width="0dp"
             android:layout_height="85dp"
             android:layout_weight="1"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="0dp"
-            android:layout_marginBottom="12dp"
             android:background="@drawable/custom_preference_background"
             android:clickable="true"
             android:clipChildren="true"
@@ -520,6 +504,7 @@
         android:id="@+id/colors_font_second"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="12dp"
         android:orientation="horizontal">
 
         <RelativeLayout
@@ -527,9 +512,7 @@
             android:layout_width="0dp"
             android:layout_height="85dp"
             android:layout_weight="1"
-            android:layout_marginStart="0dp"
-            android:layout_marginEnd="6dp"
-            android:layout_marginBottom="12dp"
+            android:layout_marginEnd="@dimen/matrixx_dashboard_tile_spacing"
             android:background="@drawable/custom_preference_background"
             android:clickable="true"
             android:clipChildren="true"
@@ -586,9 +569,6 @@
             android:layout_width="0dp"
             android:layout_height="85dp"
             android:layout_weight="1"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="0dp"
-            android:layout_marginBottom="12dp"
             android:background="@drawable/custom_preference_background"
             android:clickable="true"
             android:clipChildren="true"
