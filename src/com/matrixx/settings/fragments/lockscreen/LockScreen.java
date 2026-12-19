@@ -58,6 +58,8 @@ public class LockScreen extends SettingsPreferenceFragment
     private static final String KEY_KG_USER_SWITCHER = "kg_user_switcher_enabled";
     private static final String MATRIXX_UDFPS_CUSTOM_CATEGORY = "lockscreen_custom_category";
 
+    private static final String KEY_LOCK_SCREEN_NOTIFICATIONS = "lock_screen_notifications_settings";
+
     private static final String KEY_FP_SUCCESS = "fp_success_vibrate";
     private static final String KEY_FP_ERROR = "fp_error_vibrate";
 
@@ -78,6 +80,9 @@ public class LockScreen extends SettingsPreferenceFragment
 
         addPreferencesFromResource(R.xml.matrixx_settings_lockscreen);
         final Context context = getContext();
+
+        findPreference(KEY_LOCK_SCREEN_NOTIFICATIONS).setVisible(
+                com.android.server.notification.Flags.notificationLockScreenSettings());
 
         PreferenceCategory gestCategory = (PreferenceCategory) findPreference(LOCKSCREEN_GESTURES_CATEGORY);
         PreferenceCategory matrixxUdfpsCategory = (PreferenceCategory) findPreference(MATRIXX_UDFPS_CUSTOM_CATEGORY);
@@ -165,6 +170,10 @@ public class LockScreen extends SettingsPreferenceFragment
                 @Override
                 public List<String> getNonIndexableKeys(Context context) {
                     List<String> keys = super.getNonIndexableKeys(context);
+
+                    if (!com.android.server.notification.Flags.notificationLockScreenSettings()) {
+                        keys.add(KEY_LOCK_SCREEN_NOTIFICATIONS);
+                    }
 
                     boolean hasFingerprint = DeviceUtils.hasFingerprint(context);
                     if (!hasFingerprint) {
