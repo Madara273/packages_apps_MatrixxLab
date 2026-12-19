@@ -20,6 +20,8 @@ import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.content.om.OverlayInfo;
 import android.graphics.Typeface;
+import android.os.UserHandle;
+import android.provider.Settings;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -31,6 +33,8 @@ import com.android.internal.util.matrixx.ThemeUtils;
 public class FontManager {
 
     private final static String DEFAULT_FONT_PACKAGE = "android";
+    static final String SAMSUNG_ONE_FONT_PACKAGE = "com.android.theme.font.samsungone";
+    private static final String EXTERNAL_FONT_PACKAGE = "com.android.theme.font.extfont";
     private final static String FONT_OVERLAY_CATEGORY = "android.theme.customization.font";
     private final static String LOCKSCREEN_FONT_OVERLAY_CATEGORY = "android.theme.customization.lockscreen_clock_font";
     private final static String THEME_RESOURCE_FONT_FAMILY = "config_bodyFontFamily";
@@ -40,6 +44,7 @@ public class FontManager {
     private static final Set<String> HEADLINE_FONT_LABEL_MAP = new HashSet<>();
 
     private ThemeUtils mThemeUtils;
+    private final Context mContext;
     private boolean isLockscreen;
 
     static {
@@ -47,6 +52,7 @@ public class FontManager {
     }
 
     public FontManager(Context context, boolean lockscreen) {
+        mContext = context;
         mThemeUtils = ThemeUtils.getInstance(context);
         isLockscreen = lockscreen;
     }
@@ -81,11 +87,21 @@ public class FontManager {
      * Enable a selected font package.
      */
     public void enableFontPackage(int position) {
-        if (position < 0 || position >= getAllFontPackages().size()) {
+        List<String> fontPackages = getAllFontPackages();
+        if (position < 0 || position >= fontPackages.size()) {
             throw new IllegalArgumentException("Invalid font package position: " + position);
         }
-        String selectedPackage = getAllFontPackages().get(position);
-        mThemeUtils.setOverlayEnabled(isLockscreen ? LOCKSCREEN_FONT_OVERLAY_CATEGORY : FONT_OVERLAY_CATEGORY, selectedPackage, DEFAULT_FONT_PACKAGE);
+        String selectedPackage = fontPackages.get(position);
+        if (isLockscreen) {
+            mThemeUtils.setOverlayEnabled(LOCKSCREEN_FONT_OVERLAY_CATEGORY, selectedPackage,
+                    DEFAULT_FONT_PACKAGE);
+            return;
+        }
+        if (new FontOverlayManager(mContext).applyOverlay(selectedPackage)
+                && !EXTERNAL_FONT_PACKAGE.equals(selectedPackage)) {
+            Settings.Secure.putStringForUser(mContext.getContentResolver(), "custom_font_name",
+                    "", UserHandle.USER_CURRENT);
+        }
     }
 
     /**

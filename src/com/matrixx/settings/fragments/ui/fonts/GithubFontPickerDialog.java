@@ -145,10 +145,17 @@ public class GithubFontPickerDialog extends Dialog {
 
                 JSONArray jsonArray = new JSONArray(response.toString());
                 List<FontItem> fonts = new ArrayList<>();
+                boolean hasSamsungOneOverlay = new FontManager(getContext(), false)
+                        .getAllFontPackages().contains(FontManager.SAMSUNG_ONE_FONT_PACKAGE);
 
                 for (int i = 0; i < jsonArray.length(); i++) {
                     JSONObject fontObject = jsonArray.getJSONObject(i);
                     String name = fontObject.getString("name");
+                    if (hasSamsungOneOverlay
+                            && ("SamsungOne-400.ttf".equals(name)
+                                    || "SamsungOne-700.ttf".equals(name))) {
+                        continue;
+                    }
                     
                     if (name.endsWith(".ttf") || name.endsWith(".otf")) {
                         String downloadUrl = GITHUB_RAW_URL + name;
