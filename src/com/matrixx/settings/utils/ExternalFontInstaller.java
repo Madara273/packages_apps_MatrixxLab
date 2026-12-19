@@ -155,16 +155,6 @@ public class ExternalFontInstaller {
         }
     }
 
-    public void resetFontUpdates() {
-        try {
-            mFontManager.clearUpdates();
-        } catch (Exception e) {
-            Log.e(TAG, "Failed to clear FontManager updates", e);
-        }
-        SystemProperties.set(PROP_OVERLAY_FONTS, "");
-        cleanupPreviewFont();
-    }
-
     private void setOverlayFontProp() {
         String prop = DEFAULT_FONT_FAMILY + ":" + DEFAULT_FONT_FAMILY
                 + ":" + DEFAULT_FONT_FAMILY + ":" + DEFAULT_FONT_FAMILY;

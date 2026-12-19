@@ -154,17 +154,6 @@ public class FontSettingsFragment extends SettingsPreferenceFragment {
                 UserHandle.USER_CURRENT);
     }
 
-    public void applyPrebuiltOverlay(String overlayPackage) {
-        mFontInstaller.resetFontUpdates();
-        setCustomFontName("");
-        boolean ok = mOverlayManager.applyOverlay(overlayPackage);
-        if (!ok) {
-            Toast.makeText(requireContext(),
-                    R.string.custom_font_install_failed, Toast.LENGTH_SHORT).show();
-        }
-        updateUiState();
-    }
-
     private void launchFontFilePicker(int requestCode) {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
@@ -224,16 +213,17 @@ public class FontSettingsFragment extends SettingsPreferenceFragment {
     }
 
     private void resetCustomFont() {
+        final Activity activity = requireActivity();
         new Thread(() -> {
-            mFontInstaller.resetFontUpdates();
-            setCustomFontName("");
-            mOverlayManager.resetToDefault();
-            requireActivity().runOnUiThread(() -> {
+            final boolean restored = mOverlayManager.resetToDefault();
+            activity.runOnUiThread(() -> {
+                if (!isAdded()) return;
                 updateUiState();
-                Toast.makeText(requireContext(),
-                        R.string.custom_font_reset_success, Toast.LENGTH_SHORT).show();
+                Toast.makeText(activity, restored ? R.string.custom_font_reset_success
+                        : R.string.custom_font_install_failed, Toast.LENGTH_SHORT).show();
+                if (restored) showRebootDialog();
             });
-        }).start();
+        }, "MatrixxFontReset").start();
     }
 
     private void showRebootDialog() {
