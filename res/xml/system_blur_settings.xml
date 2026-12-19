@@ -14,7 +14,7 @@
         android:key="dialog_blur_enabled"
         android:title="@string/dialog_blur_title"
         android:summary="@string/dialog_blur_summary"
-        android:defaultValue="true" />
+        android:defaultValue="false" />
 
     <PreferenceCategory android:title="@string/system_blur_tint_category">
         <com.matrixx.settings.preferences.GlobalSettingSwitchPreference

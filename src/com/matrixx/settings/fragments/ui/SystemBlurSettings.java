@@ -305,7 +305,7 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
         final ContentResolver resolver = context.getContentResolver();
         final AxBlurCustomization.State state = mCustomization.getState();
         final boolean dialogBlur = Settings.System.getInt(
-                resolver, Settings.System.DIALOG_BLUR_ENABLED, 1) != 0;
+                resolver, Settings.System.DIALOG_BLUR_ENABLED, 0) != 0;
         final boolean blurDisabled = isGlobalWindowBlurDisabled(context);
         final float density = context.getResources().getDisplayMetrics().density;
         final float defaultRadiusDp = readDefaultSystemBlurRadiusPx(context) / density;
