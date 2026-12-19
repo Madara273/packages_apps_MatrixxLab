@@ -217,8 +217,6 @@ public class ExternalFontInstaller {
 
     private boolean applyFontToSystem(File fontFile, String postScriptName) {
         try {
-            mFontManager.clearUpdates();
-
             ParcelFileDescriptor pfd = ParcelFileDescriptor.open(
                     fontFile, ParcelFileDescriptor.MODE_READ_ONLY);
             FontFileUpdateRequest fileRequest = new FontFileUpdateRequest(pfd, new byte[0]);

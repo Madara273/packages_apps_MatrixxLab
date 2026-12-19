@@ -309,7 +309,6 @@ public class GithubFontPickerDialog extends Dialog {
 
             private void installFont(File fontFile, String displayName) {
             new Thread(() -> {
-                mFontInstaller.resetFontUpdates(); // ADD THIS
                 String postScriptName = mFontInstaller.installFontFromFile(fontFile);
                     
                     if (postScriptName != null) {

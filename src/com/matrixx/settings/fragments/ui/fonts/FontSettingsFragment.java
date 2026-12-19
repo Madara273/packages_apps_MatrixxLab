@@ -188,7 +188,6 @@ public class FontSettingsFragment extends SettingsPreferenceFragment
 
     private void installCustomFont(Uri fontUri) {
         new Thread(() -> {
-            mFontInstaller.resetFontUpdates();
             String postScriptName = mFontInstaller.installFontFromUri(fontUri);
             requireActivity().runOnUiThread(() -> {
                 if (postScriptName != null) {
