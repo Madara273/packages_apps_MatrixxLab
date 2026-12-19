@@ -59,6 +59,8 @@
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
+            android:paddingHorizontal="4dp"
+            android:textSize="16sp"
             android:text="@string/system_blur_preview_use_light_backdrop" />
 
         <com.google.android.material.button.MaterialButton
@@ -68,6 +70,8 @@
             android:layout_weight="1"
             android:layout_height="wrap_content"
             android:minHeight="48dp"
+            android:paddingHorizontal="4dp"
+            android:textSize="16sp"
             android:text="@string/system_blur_preview_values_button" />
     </LinearLayout>
 </LinearLayout>

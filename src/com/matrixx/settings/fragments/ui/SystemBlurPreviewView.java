@@ -177,17 +177,59 @@ public class SystemBlurPreviewView extends LinearLayout {
         mPaint.setAntiAlias(true);
         mPaint.setStyle(Paint.Style.FILL);
         final int[] baseColors = mLightBackdrop
-                ? new int[]{0xFFD7E6FF, 0xFFF1E3FA, 0xFFD2F2EC}
-                : new int[]{0xFF0C1220, 0xFF1A1633, 0xFF0E1D28};
+                ? new int[]{0xFFF5F2F3, 0xFFF0E5E8, 0xFFE5E7EC}
+                : new int[]{0xFF0B0D12, 0xFF1A1016, 0xFF300E18};
         mPaint.setShader(new LinearGradient(0f, 0f, w, h, baseColors, null, Shader.TileMode.CLAMP));
         canvas.drawRect(0f, 0f, w, h, mPaint);
 
-        // The edges of the wallpaper bands show how much detail the blur removes.
+        // A low-contrast angular M watermark keeps the preview tied to Matrixx branding.
         mPaint.setShader(null);
-        mPaint.setColor(mLightBackdrop ? 0xFFADC7DD : 0xFF344C68);
-        canvas.drawOval(-0.40f * w, 0.28f * h, 1.14f * w, 1.72f * h, mPaint);
-        mPaint.setColor(mLightBackdrop ? 0xFF83BAB1 : 0xFF427873);
-        canvas.drawOval(0.30f * w, 0.54f * h, 1.74f * w, 1.68f * h, mPaint);
+        final Path mark = new Path();
+        mark.moveTo(0.55f * w, 0.15f * h);
+        mark.lineTo(0.69f * w, 0.78f * h);
+        mark.lineTo(0.79f * w, 0.38f * h);
+        mark.lineTo(0.91f * w, 0.77f * h);
+        mark.lineTo(1.06f * w, 0.16f * h);
+        mPaint.setStyle(Paint.Style.STROKE);
+        mPaint.setStrokeCap(Paint.Cap.ROUND);
+        mPaint.setStrokeJoin(Paint.Join.ROUND);
+        mPaint.setStrokeWidth(2.2f * getResources().getDisplayMetrics().density);
+        mPaint.setColor(mLightBackdrop ? 0x1E650D20 : 0x30FF536A);
+        canvas.drawPath(mark, mPaint);
+
+        // Layered crimson ribbons give the live blur sample a distinct Matrixx identity.
+        final Path ribbon = new Path();
+        ribbon.moveTo(-0.16f * w, 0.96f * h);
+        ribbon.cubicTo(0.12f * w, 0.34f * h, 0.40f * w, 0.20f * h,
+                0.64f * w, 0.62f * h);
+        ribbon.cubicTo(0.83f * w, 0.96f * h, 0.99f * w, 0.90f * h,
+                1.16f * w, 0.36f * h);
+        ribbon.lineTo(1.16f * w, 0.70f * h);
+        ribbon.cubicTo(0.98f * w, 1.10f * h, 0.80f * w, 1.10f * h,
+                0.59f * w, 0.78f * h);
+        ribbon.cubicTo(0.35f * w, 0.42f * h, 0.14f * w, 0.48f * h,
+                -0.16f * w, 1.14f * h);
+        ribbon.close();
+        mPaint.setStyle(Paint.Style.FILL);
+        mPaint.setShader(new LinearGradient(0f, 0.35f * h, w, 0.8f * h,
+                mLightBackdrop
+                        ? new int[]{0x00A31632, 0xB8B82942, 0xD77A2638}
+                        : new int[]{0x003E0A16, 0xE8BE1834, 0xC85A1025},
+                null, Shader.TileMode.CLAMP));
+        canvas.drawPath(ribbon, mPaint);
+
+        // A fine highlight along the ribbon adds a glass-like edge without competing with text.
+        final Path highlight = new Path();
+        highlight.moveTo(-0.08f * w, 0.84f * h);
+        highlight.cubicTo(0.20f * w, 0.28f * h, 0.42f * w, 0.28f * h,
+                0.66f * w, 0.66f * h);
+        highlight.cubicTo(0.86f * w, 0.98f * h, 1.02f * w, 0.82f * h,
+                1.12f * w, 0.48f * h);
+        mPaint.setShader(null);
+        mPaint.setStyle(Paint.Style.STROKE);
+        mPaint.setStrokeWidth(1.1f * getResources().getDisplayMetrics().density);
+        mPaint.setColor(mLightBackdrop ? 0x70FFFFFF : 0xAFFF8290);
+        canvas.drawPath(highlight, mPaint);
     }
 
     private void drawGlassSurface(
