@@ -44,6 +44,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="lock_screen_custom_clock_size_scale"
         android:title="@string/clock_size_title"
+        android:icon="@drawable/ic_matrixx_resize"
         android:summary="@string/clock_size_summary"
         android:defaultValue="100"
         android:max="150"
@@ -60,6 +61,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="lock_screen_custom_clock_opacity"
         android:title="@string/lockscreen_custom_clock_opacity_title"
+        android:icon="@drawable/ic_matrixx_contrast_inverse"
         android:summary="@string/lockscreen_custom_clock_opacity_summary"
         android:defaultValue="100"
 	    android:max="100"
@@ -76,6 +78,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="lock_screen_custom_clock_margin_top"
         android:title="@string/lockscreen_custom_clock_frame_margin_top_title"
+        android:icon="@drawable/ic_matrixx_vertical_align_top"
         android:summary="@string/lockscreen_custom_clock_frame_margin_top_summary"
         android:defaultValue="15"
         android:max="200"
@@ -99,6 +102,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="lock_screen_home_clock_size"
         android:title="@string/clock_size_title"
+        android:icon="@drawable/ic_matrixx_view_real_size"
         android:dependency="lock_screen_home_clock_enabled"
         android:defaultValue="100"
         android:max="150"
@@ -108,6 +112,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="lock_screen_home_clock_margin_top"
         android:title="@string/lockscreen_custom_clock_frame_margin_top_title"
+        android:icon="@drawable/ic_matrixx_align_vertical_top"
         android:dependency="lock_screen_home_clock_enabled"
         android:defaultValue="15"
         android:max="200"
@@ -117,6 +122,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="lock_screen_home_clock_margin_start"
         android:title="@string/home_screen_clock_margin_start"
+        android:icon="@drawable/ic_matrixx_align_start"
         android:dependency="lock_screen_home_clock_enabled"
         android:defaultValue="0"
         android:max="200"

@@ -36,6 +36,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="udfps_anim_size"
         android:title="@string/udfps_animation_size_title"
+        android:icon="@drawable/ic_matrixx_resize_window"
         android:summary="@string/udfps_animation_size_summary"
         android:max="100"
         android:min="10"
@@ -47,6 +48,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="udfps_anim_offset"
         android:title="@string/udfps_animation_offset_title"
+        android:icon="@drawable/ic_matrixx_arrows_up_down_circle"
         android:summary="@string/udfps_animation_offset_summary"
         android:max="50"
         settings:min="-50"

@@ -27,6 +27,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="statusbar_battery_bar_thickness"
         android:title="@string/battery_bar_thickness_title"
+        android:icon="@drawable/ic_matrixx_battery_horiz_075"
         android:defaultValue="2"
         android:max="4"
         settings:min="1"

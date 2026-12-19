@@ -38,6 +38,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="ls_media_art_aod_dim_level"
         android:title="@string/aod_brightness_title"
+        android:icon="@drawable/ic_matrixx_backlight_low"
         android:max="100"
         android:min="0"
         android:defaultValue="35"
@@ -56,6 +57,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="ls_media_art_pixel_size"
         android:title="@string/lockscreen_media_art_pixel_size_title"
+        android:icon="@drawable/ic_matrixx_background_grid_small"
         android:summary="@string/lockscreen_media_art_pixel_size_summary"
         android:max="45"
         android:min="5"
@@ -65,6 +67,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="ls_media_art_fade_level"
         android:title="@string/lockscreen_media_art_fade_level_title"
+        android:icon="@drawable/ic_matrixx_wb_twilight_2"
         android:summary="@string/lockscreen_media_art_fade_level_summary"
         android:max="100"
         android:min="0"
@@ -74,6 +77,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="ls_media_art_blur_level"
         android:title="@string/lockscreen_media_art_blur_level_title"
+        android:icon="@drawable/ic_matrixx_cinematic_blur"
         android:summary="@string/lockscreen_media_art_blur_level_summary"
         android:max="200"
         android:min="0"

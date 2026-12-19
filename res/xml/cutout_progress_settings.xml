@@ -60,6 +60,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="cutout_progress_opacity"
         android:title="@string/cutout_progress_opacity_title"
+        android:icon="@drawable/ic_matrixx_contrast_circle"
         android:max="100"
         settings:min="0"
         settings:interval="1"
@@ -69,6 +70,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="cutout_progress_stroke_width_dp10"
         android:title="@string/cutout_progress_stroke_width_title"
+        android:icon="@drawable/ic_matrixx_pen_size_2"
         android:max="80"
         settings:min="5"
         settings:interval="5"
@@ -78,6 +80,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="cutout_progress_ring_gap_x1000"
         android:title="@string/cutout_progress_ring_gap_title"
+        android:icon="@drawable/ic_matrixx_line_end_circle"
         android:max="2000"
         settings:min="1000"
         settings:interval="10"
@@ -146,6 +149,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_music_opacity"
             android:title="@string/cutout_progress_music_opacity_title"
+            android:icon="@drawable/ic_matrixx_music_note_2"
             android:max="100"
             settings:min="0"
             settings:interval="1"
@@ -156,6 +160,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_music_stroke_dp10"
             android:title="@string/cutout_progress_music_stroke_title"
+            android:icon="@drawable/ic_matrixx_pen_size_4"
             android:max="80"
             settings:min="5"
             settings:interval="5"
@@ -194,6 +199,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_min_vis_ms"
             android:title="@string/cutout_progress_min_vis_ms_title"
+            android:icon="@drawable/ic_matrixx_clock_loader_20"
             android:max="3000"
             settings:min="100"
             settings:interval="100"
@@ -235,6 +241,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_bg_ring_opacity"
             android:title="@string/cutout_progress_bg_ring_opacity_title"
+            android:icon="@drawable/ic_matrixx_adjust"
             android:max="100"
             settings:min="0"
             settings:interval="1"
@@ -261,6 +268,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_finish_hold_ms"
             android:title="@string/cutout_progress_finish_hold_title"
+            android:icon="@drawable/ic_matrixx_timer_pause"
             android:max="2000"
             settings:min="0"
             settings:interval="50"
@@ -270,6 +278,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_finish_exit_ms"
             android:title="@string/cutout_progress_finish_exit_title"
+            android:icon="@drawable/ic_matrixx_timer_arrow_down"
             android:max="2000"
             settings:min="0"
             settings:interval="50"
@@ -307,6 +316,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_ring_scale_x_x1000"
             android:title="@string/cutout_progress_scale_x_title"
+            android:icon="@drawable/ic_matrixx_width_wide"
             android:max="3000"
             settings:min="500"
             settings:interval="50"
@@ -316,6 +326,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_ring_scale_y_x1000"
             android:title="@string/cutout_progress_scale_y_title"
+            android:icon="@drawable/ic_matrixx_fit_page_height"
             android:max="3000"
             settings:min="500"
             settings:interval="50"
@@ -325,6 +336,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_ring_offset_x_dp10"
             android:title="@string/cutout_progress_offset_x_title"
+            android:icon="@drawable/ic_matrixx_move_selection_right"
             android:max="200"
             settings:min="-200"
             settings:interval="5"
@@ -334,6 +346,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_ring_offset_y_dp10"
             android:title="@string/cutout_progress_offset_y_title"
+            android:icon="@drawable/ic_matrixx_move_selection_up"
             android:max="200"
             settings:min="-200"
             settings:interval="5"
@@ -357,6 +370,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_percent_size_sp10"
             android:title="@string/cutout_progress_percent_size_title"
+            android:icon="@drawable/ic_matrixx_format_h1"
             android:max="200"
             settings:min="60"
             settings:interval="5"
@@ -391,6 +405,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_filename_size_sp10"
             android:title="@string/cutout_progress_filename_size_title"
+            android:icon="@drawable/ic_matrixx_text_fields_alt"
             android:max="180"
             settings:min="50"
             settings:interval="5"
@@ -418,6 +433,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_filename_max_chars"
             android:title="@string/cutout_progress_filename_max_chars_title"
+            android:icon="@drawable/ic_matrixx_format_letter_spacing_2"
             android:max="60"
             settings:min="5"
             settings:interval="1"
@@ -451,6 +467,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_badge_text_size_sp10"
             android:title="@string/cutout_progress_badge_size_title"
+            android:icon="@drawable/ic_matrixx_badge"
             android:max="180"
             settings:min="60"
             settings:interval="5"
@@ -461,6 +478,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_badge_offset_x_dp10"
             android:title="@string/cutout_progress_badge_offset_x_title"
+            android:icon="@drawable/ic_matrixx_align_horizontal_left"
             android:max="100"
             settings:min="-100"
             settings:interval="5"
@@ -471,6 +489,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="cutout_progress_badge_offset_y_dp10"
             android:title="@string/cutout_progress_badge_offset_y_title"
+            android:icon="@drawable/ic_matrixx_align_vertical_center"
             android:max="100"
             settings:min="-100"
             settings:interval="5"

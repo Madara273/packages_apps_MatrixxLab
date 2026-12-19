@@ -23,6 +23,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_pulse_count"
         android:title="@string/edge_light_pulse_count_title"
+        android:icon="@drawable/ic_matrixx_repeat"
         android:summary="@string/edge_light_pulse_count_summary"
         android:defaultValue="3"
         android:max="5"
@@ -34,6 +35,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="edge_light_stroke_width"
         android:title="@string/edge_light_stroke_width_title"
+        android:icon="@drawable/ic_matrixx_line_weight"
         android:summary="@string/edge_light_stroke_width_summary"
         android:defaultValue="8"
         android:max="32"

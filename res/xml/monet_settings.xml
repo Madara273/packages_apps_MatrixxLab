@@ -95,6 +95,7 @@
         <com.matrixx.settings.preferences.CustomSeekBarPreference
             android:key="contrast_level"
             android:title="@string/contrast_level_title"
+            android:icon="@drawable/ic_matrixx_contrast_square"
             android:max="100"
             settings:min="-100"
             settings:interval="1"
@@ -105,6 +106,7 @@
         <com.matrixx.settings.preferences.CustomSeekBarPreference
             android:key="chroma_boost"
             android:title="@string/chroma_boost_title"
+            android:icon="@drawable/ic_matrixx_colorize"
             android:max="100"
             settings:min="0"
             settings:interval="1"
@@ -115,6 +117,7 @@
         <com.matrixx.settings.preferences.CustomSeekBarPreference
             android:key="chroma_boost_accent1"
             android:title="@string/chroma_accent1_title"
+            android:icon="@drawable/ic_matrixx_counter_1"
             android:max="100"
             settings:min="0"
             settings:interval="1"
@@ -125,6 +128,7 @@
         <com.matrixx.settings.preferences.CustomSeekBarPreference
            android:key="chroma_boost_accent2"
            android:title="@string/chroma_accent2_title"
+           android:icon="@drawable/ic_matrixx_counter_2"
            android:max="100"
            settings:min="0"
            settings:interval="1"
@@ -135,6 +139,7 @@
        <com.matrixx.settings.preferences.CustomSeekBarPreference
            android:key="chroma_boost_accent3"
            android:title="@string/chroma_accent3_title"
+           android:icon="@drawable/ic_matrixx_counter_3"
            android:max="100"
            settings:min="0"
            settings:interval="1"
@@ -145,6 +150,7 @@
        <com.matrixx.settings.preferences.CustomSeekBarPreference
            android:key="chroma_boost_neutral1"
            android:title="@string/chroma_neutral1_title"
+           android:icon="@drawable/ic_matrixx_counter_4"
            android:max="100"
            settings:min="0"
            settings:interval="1"
@@ -155,6 +161,7 @@
        <com.matrixx.settings.preferences.CustomSeekBarPreference
            android:key="chroma_boost_neutral2"
            android:title="@string/chroma_neutral2_title"
+           android:icon="@drawable/ic_matrixx_filter_5"
            android:max="100"
            settings:min="0"
            settings:interval="1"
@@ -171,6 +178,7 @@
        <com.matrixx.settings.preferences.CustomSeekBarPreference
            android:key="hue_shift"
            android:title="@string/hue_shift_title"
+           android:icon="@drawable/ic_matrixx_reset_colors"
            android:summary="@string/hue_shift_desc"
            android:max="180"
            settings:min="-180"
@@ -182,6 +190,7 @@
        <com.matrixx.settings.preferences.CustomSeekBarPreference
            android:key="tone_shift_light"
            android:title="@string/tone_shift_light_title"
+           android:icon="@drawable/ic_matrixx_exposure_plus_1"
            android:summary="@string/tone_shift_light_desc"
            android:max="50"
            settings:min="-50"
@@ -193,6 +202,7 @@
        <com.matrixx.settings.preferences.CustomSeekBarPreference
            android:key="tone_shift_dark"
            android:title="@string/tone_shift_dark_title"
+           android:icon="@drawable/ic_matrixx_exposure_neg_1"
            android:summary="@string/tone_shift_dark_desc"
            android:max="50"
            settings:min="-50"

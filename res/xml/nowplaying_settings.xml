@@ -38,6 +38,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="nowplaying_icon_size"
         android:title="@string/nowplaying_icon_size_title"
+        android:icon="@drawable/ic_matrixx_image_aspect_ratio"
         android:summary="@string/nowplaying_icon_size_summary"
         android:dependency="nowplaying_enabled"
         android:max="40"
@@ -73,6 +74,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="nowplaying_vertical_position"
         android:title="@string/nowplaying_vertical_position_title"
+        android:icon="@drawable/ic_matrixx_move"
         android:summary="@string/nowplaying_vertical_position_summary"
         android:dependency="nowplaying_enabled"
         android:max="100"
@@ -84,6 +86,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="nowplaying_track_text_size"
         android:title="@string/nowplaying_track_text_size_title"
+        android:icon="@drawable/ic_matrixx_text_format"
         android:summary="@string/nowplaying_track_text_size_summary"
         android:dependency="nowplaying_enabled"
         android:max="24"
@@ -95,6 +98,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="nowplaying_artist_text_size"
         android:title="@string/nowplaying_artist_text_size_title"
+        android:icon="@drawable/ic_matrixx_artist"
         android:summary="@string/nowplaying_artist_text_size_summary"
         android:dependency="nowplaying_enabled"
         android:max="20"

@@ -23,6 +23,7 @@
         <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
             android:key="status_bar_dynamic_island_width_scale"
             android:title="@string/dynamic_island_width_scale_title"
+            android:icon="@drawable/ic_matrixx_fit_page_width"
             settings:min="70"
             android:max="140"
             settings:units="%"
@@ -31,6 +32,7 @@
         <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
             android:key="status_bar_dynamic_island_height_scale"
             android:title="@string/dynamic_island_height_scale_title"
+            android:icon="@drawable/ic_matrixx_crop_9_16"
             settings:min="70"
             android:max="140"
             settings:units="%"

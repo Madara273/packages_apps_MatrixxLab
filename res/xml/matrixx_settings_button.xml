@@ -106,6 +106,7 @@
         <com.matrixx.settings.preferences.LineageSystemSettingSeekBarPreference
             android:key="torch_long_press_power_timeout"
             android:title="@string/torch_long_press_power_timeout_title"
+            android:icon="@drawable/ic_matrixx_shutter_speed"
             android:defaultValue="0"
             android:dependency="torch_long_press_power_gesture"
             settings:defaultValueText="@string/never"

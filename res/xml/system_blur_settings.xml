@@ -45,6 +45,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_tint_override_alpha"
             android:title="@string/system_blur_tint_alpha_title"
+            android:icon="@drawable/ic_matrixx_filter_frames"
             android:summary="@string/system_blur_tint_alpha_summary"
             android:min="0"
             android:max="100"
@@ -65,6 +66,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_radius_override_dp"
             android:title="@string/system_blur_radius_title"
+            android:icon="@drawable/ic_matrixx_motion_blur"
             android:min="0"
             android:max="60"
             android:defaultValue="34"
@@ -100,6 +102,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_strength"
             android:title="@string/system_blur_rim_strength_title"
+            android:icon="@drawable/ic_matrixx_border_all"
             android:max="100"
             android:defaultValue="100"
             settings:units="%"
@@ -109,6 +112,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_top_alpha"
             android:title="@string/system_blur_rim_top_title"
+            android:icon="@drawable/ic_matrixx_border_horizontal"
             android:max="100"
             android:defaultValue="14"
             settings:units="%"
@@ -118,6 +122,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_bottom_alpha"
             android:title="@string/system_blur_rim_bottom_title"
+            android:icon="@drawable/ic_matrixx_border_bottom"
             android:max="100"
             android:defaultValue="50"
             settings:units="%"
@@ -127,6 +132,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_side_alpha"
             android:title="@string/system_blur_rim_side_title"
+            android:icon="@drawable/ic_matrixx_border_vertical"
             android:max="100"
             android:defaultValue="0"
             settings:units="%"
@@ -136,6 +142,7 @@
         <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
             android:key="ax_blur_rim_edge_width"
             android:title="@string/system_blur_rim_width_title"
+            android:icon="@drawable/ic_matrixx_width_normal"
             android:max="200"
             android:defaultValue="8"
             settings:units="dp"
@@ -145,6 +152,7 @@
         <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
             android:key="ax_blur_rim_glow_depth"
             android:title="@string/system_blur_rim_depth_title"
+            android:icon="@drawable/ic_matrixx_mirror_stack"
             android:max="300"
             android:defaultValue="125"
             settings:units="dp"
@@ -154,6 +162,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_glow_alpha"
             android:title="@string/system_blur_rim_glow_title"
+            android:icon="@drawable/ic_matrixx_brightness_alert"
             android:max="100"
             android:defaultValue="30"
             settings:units="%"
@@ -163,6 +172,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_corner_width_scale"
             android:title="@string/system_blur_rim_corner_width_title"
+            android:icon="@drawable/ic_matrixx_crop_free"
             android:summary="@string/system_blur_rim_corner_width_summary"
             android:max="100"
             android:defaultValue="100"
@@ -173,6 +183,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_corner_alpha_scale"
             android:title="@string/system_blur_rim_corner_brightness_title"
+            android:icon="@drawable/ic_matrixx_brightness_7"
             android:max="100"
             android:defaultValue="80"
             settings:units="%"
@@ -182,6 +193,7 @@
         <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
             android:key="ax_blur_rim_corner_taper_power"
             android:title="@string/system_blur_rim_taper_title"
+            android:icon="@drawable/ic_matrixx_polyline"
             android:summary="@string/system_blur_rim_taper_summary"
             android:min="1"
             android:max="80"
@@ -192,6 +204,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_light_angle"
             android:title="@string/system_blur_rim_light_angle_title"
+            android:icon="@drawable/ic_matrixx_rotate_90_degrees_cw"
             settings:min="0"
             android:max="360"
             android:defaultValue="131"
@@ -202,6 +215,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_light_intensity"
             android:title="@string/system_blur_rim_light_intensity_title"
+            android:icon="@drawable/ic_matrixx_backlight_high"
             settings:min="0"
             android:max="250"
             android:defaultValue="180"
@@ -212,6 +226,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_opposite_intensity"
             android:title="@string/system_blur_rim_opposite_intensity_title"
+            android:icon="@drawable/ic_matrixx_wb_twilight"
             settings:min="0"
             android:max="250"
             android:defaultValue="120"
@@ -222,6 +237,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_light_angle_range"
             android:title="@string/system_blur_rim_light_angle_range_title"
+            android:icon="@drawable/ic_matrixx_arrows_outward"
             settings:min="15"
             android:max="100"
             android:defaultValue="70"
@@ -232,6 +248,7 @@
         <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
             android:key="ax_blur_rim_glass_edge_width"
             android:title="@string/system_blur_rim_glass_edge_width_title"
+            android:icon="@drawable/ic_matrixx_texture_add"
             settings:min="10"
             android:max="240"
             android:defaultValue="80"
@@ -242,6 +259,7 @@
         <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
             android:key="ax_blur_rim_glass_edge_pow"
             android:title="@string/system_blur_rim_glass_edge_pow_title"
+            android:icon="@drawable/ic_matrixx_shape_line"
             android:summary="@string/system_blur_rim_glass_edge_pow_summary"
             settings:min="5"
             android:max="80"

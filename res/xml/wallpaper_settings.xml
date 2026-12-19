@@ -74,6 +74,7 @@
         <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
             android:key="persist.sys.wallpaper.saturation_level"
             android:title="@string/wallpaper_saturation_title"
+            android:icon="@drawable/ic_matrixx_settings_brightness"
             android:summary="@string/wallpaper_saturation_summary"
             android:defaultValue="100"
             settings:interval="5"
@@ -84,6 +85,7 @@
         <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
             android:key="persist.sys.wallpaper.pixelation_size"
             android:title="@string/wallpaper_pixelation_size_title"
+            android:icon="@drawable/ic_matrixx_density_small"
             android:summary="@string/wallpaper_pixelation_size_summary"
             android:defaultValue="8"
             settings:interval="1"
@@ -94,6 +96,7 @@
         <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
             android:key="persist.sys.wallpaper.vignette_intensity"
             android:title="@string/wallpaper_vignette_intensity_title"
+            android:icon="@drawable/ic_matrixx_photo_frame"
             android:summary="@string/wallpaper_vignette_intensity_summary"
             android:defaultValue="50"
             settings:interval="5"
@@ -104,6 +107,7 @@
         <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
             android:key="persist.sys.wallpaper.posterize_levels"
             android:title="@string/wallpaper_posterize_levels_title"
+            android:icon="@drawable/ic_matrixx_density_medium"
             android:summary="@string/wallpaper_posterize_levels_summary"
             android:defaultValue="8"
             settings:interval="1"
@@ -128,6 +132,7 @@
         <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
             android:key="persist.sys.wallpaper.dim_level"
             android:title="@string/wallpaper_dim_level_title"
+            android:icon="@drawable/ic_matrixx_exposure_neg_2"
             android:summary="@string/wallpaper_dim_level_summary"
             android:defaultValue="10"
             settings:interval="1"

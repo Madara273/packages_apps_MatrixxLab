@@ -63,6 +63,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="lockscreen_widgets_transparency"
         android:title="@string/lockscreen_widgets_transparency_title"
+        android:icon="@drawable/ic_matrixx_flip_to_back"
         android:summary="@string/lockscreen_widgets_transparency_summary"
         android:defaultValue="100"
         settings:interval="1"

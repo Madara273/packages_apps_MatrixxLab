@@ -141,6 +141,7 @@
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="doze_gesture_vibrate"
             android:title="@string/doze_vibrate"
+            android:icon="@drawable/ic_matrixx_mobile_vibrate"
             android:summary="@string/doze_vibrate_summary"
             android:defaultValue="0"
             settings:defaultValueText="@string/disabled"

@@ -95,6 +95,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="pulse_bar_count"
         android:title="@string/pulse_bar_count_title"
+        android:icon="@drawable/ic_matrixx_multiline_chart"
         android:summary="@string/pulse_bar_count_summary"
         settings:units="@string/pulse_bar_count_units"
         android:defaultValue="32"
@@ -106,6 +107,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="pulse_height_multiplier"
         android:title="@string/pulse_height_multiplier_title"
+        android:icon="@drawable/ic_matrixx_stacked_line_chart"
         android:summary="@string/pulse_height_multiplier_summary"
         settings:units="%"
         android:defaultValue="100"

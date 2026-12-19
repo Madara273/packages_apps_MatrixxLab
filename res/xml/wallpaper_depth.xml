@@ -37,6 +37,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="depth_wallpaper_opacity"
         android:title="@string/depthwall_wallpaper_opacity_title"
+        android:icon="@drawable/ic_matrixx_flip_to_front"
         android:max="100"
         settings:min="1"
         settings:interval="1"

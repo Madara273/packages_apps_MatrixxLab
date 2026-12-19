@@ -27,6 +27,7 @@
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="smart_pixel_filter_percent"
         android:title="@string/smart_pixels_percent"
+        android:icon="@drawable/ic_matrixx_percent_discount"
         android:defaultValue="25"
         android:max="75"
         settings:min="10"

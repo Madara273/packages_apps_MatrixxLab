@@ -65,6 +65,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="status_bar_custom_header_height"
         android:title="@string/qs_header_offset_title"
+        android:icon="@drawable/ic_matrixx_expand"
         android:summary="@string/qs_header_offset_summary"
         android:max="200"
         settings:min="100"
@@ -74,6 +75,7 @@
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="status_bar_custom_header_shadow"
         android:title="@string/qs_header_shadow_title"
+        android:icon="@drawable/ic_matrixx_format_image_front"
         android:summary="@string/qs_header_shadow_summary"
         android:max="200"
         android:min="0"

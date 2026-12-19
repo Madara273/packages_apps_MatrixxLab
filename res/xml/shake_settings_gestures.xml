@@ -45,6 +45,7 @@
          <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
             android:key="shake_gestures_intensity"
             android:title="@string/shake_gestures_intensity_title"
+            android:icon="@drawable/ic_matrixx_motion_sensor_alert"
             android:summary="@string/shake_gestures_intensity_summary"
             android:dependency="shake_gestures_enabled"
             android:defaultValue="3"

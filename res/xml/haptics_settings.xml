@@ -24,6 +24,7 @@
     <com.matrixx.settings.preferences.CustomSeekBarPreference
         android:key="edge_scrolling_haptics_intensity"
         android:title="@string/edge_scrolling_haptics_intensity_title"
+        android:icon="@drawable/ic_matrixx_motion_sensor_active"
         android:max="5"
         settings:min="0"
         android:defaultValue="1"
