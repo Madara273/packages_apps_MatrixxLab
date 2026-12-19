@@ -1871,4 +1871,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
 
     <string name="compose_homepage_title">Compose homepage</string>
     <string name="compose_homepage_summary">Use the new Compose-based Settings homepage. Restart Settings to apply.</string>
+    <string name="import_custom_emoji_title">Import emoji font</string>
+    <string name="import_custom_emoji_summary">Choose an emoji font file from this device</string>
+    <string name="reset_custom_emoji_title">Restore Android emoji</string>
 </resources>

@@ -1677,4 +1677,7 @@
     <string name="lockscreen_lock_icon_top_summary">Показувати піктограму замка вгорі екрана блокування. Якщо активне розпізнавання обличчя, воно має пріоритет</string>
     <string name="doze_fp_only_title">Лише відбиток пальця</string>
     <string name="doze_fp_only_summary">Показувати на екрані очікування лише піктограму відбитка пальця, зокрема під час AOD Peek</string>
+    <string name="import_custom_emoji_title">Імпортувати шрифт емодзі</string>
+    <string name="import_custom_emoji_summary">Виберіть файл шрифту емодзі на пристрої</string>
+    <string name="reset_custom_emoji_title">Відновити емодзі Android</string>
 </resources>

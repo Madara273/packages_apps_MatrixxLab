@@ -111,13 +111,6 @@
         <item>Власний шрифт зі сховища</item>
         <item>Завантажити з GitHub</item>
     </string-array>
-    <string-array name="emoji_style_entries">
-        <item>Стандартні</item>
-        <item>iOS</item>
-        <item>Samsung</item>
-        <item>SwiftUI</item>
-        <item>Facebook</item>
-    </string-array>
     <string-array name="doze_peek_duration_entries">
         <item>5 секунд</item>
         <item>7 секунд</item>

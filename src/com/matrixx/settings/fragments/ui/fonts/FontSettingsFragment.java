@@ -17,11 +17,13 @@ package com.matrixx.settings.fragments.ui.fonts;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.fonts.FontManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.SystemProperties;
+import android.os.ParcelFileDescriptor;
 import android.os.UserHandle;
 import android.provider.Settings;
+import android.util.Log;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
@@ -35,12 +37,12 @@ import com.android.settingslib.search.SearchIndexable;
 
 import com.android.internal.util.matrixx.VibrationUtils;
 
-import com.matrixx.settings.preferences.SystemSettingListPreference;
 import com.matrixx.settings.utils.ExternalFontInstaller;
 
+import java.io.IOException;
+
 @SearchIndexable
-public class FontSettingsFragment extends SettingsPreferenceFragment
-        implements Preference.OnPreferenceChangeListener {
+public class FontSettingsFragment extends SettingsPreferenceFragment {
 
     private static final String TAG = "FontSettingsFragment";
 
@@ -50,11 +52,13 @@ public class FontSettingsFragment extends SettingsPreferenceFragment
     private static final String KEY_CUSTOM_FONT_INFO = "custom_font_info";
     private static final String KEY_RESET_CUSTOM_FONT = "reset_custom_font";
     private static final String KEY_REBOOT_FOR_FONT = "reboot_for_font";
-    private static final String KEY_EMOJI_STYLE = "emoji_style";
+    private static final String KEY_IMPORT_EMOJI = "import_custom_emoji";
+    private static final String KEY_RESET_EMOJI = "reset_custom_emoji";
 
     private static final String SETTING_CUSTOM_FONT_NAME = "custom_font_name";
 
     private static final int REQUEST_PICK_FONT = 1001;
+    private static final int REQUEST_PICK_EMOJI = 1002;
 
     private Preference mPrebuiltFontsPref;
     private Preference mCustomFontPickerPref;
@@ -62,7 +66,7 @@ public class FontSettingsFragment extends SettingsPreferenceFragment
     private Preference mCustomFontInfoPref;
     private Preference mResetCustomFontPref;
     private Preference mRebootForFontPref;
-    private SystemSettingListPreference mEmojiStylePref;
+    private boolean mUpdatingEmoji;
 
     private FontOverlayManager mOverlayManager;
     private ExternalFontInstaller mFontInstaller;
@@ -84,7 +88,7 @@ public class FontSettingsFragment extends SettingsPreferenceFragment
 
         mCustomFontPickerPref = findPreference(KEY_CUSTOM_FONT_PICKER);
         mCustomFontPickerPref.setOnPreferenceClickListener(p -> {
-            launchFontFilePicker();
+            launchFontFilePicker(REQUEST_PICK_FONT);
             return true;
         });
 
@@ -108,10 +112,14 @@ public class FontSettingsFragment extends SettingsPreferenceFragment
             return true;
         });
 
-        mEmojiStylePref = findPreference(KEY_EMOJI_STYLE);
-        if (mEmojiStylePref != null) {
-            mEmojiStylePref.setOnPreferenceChangeListener(this);
-        }
+        findPreference(KEY_IMPORT_EMOJI).setOnPreferenceClickListener(p -> {
+            if (!mUpdatingEmoji) launchFontFilePicker(REQUEST_PICK_EMOJI);
+            return true;
+        });
+        findPreference(KEY_RESET_EMOJI).setOnPreferenceClickListener(p -> {
+            updateEmoji(null);
+            return true;
+        });
     }
 
     private void updateUiState() {
@@ -157,23 +165,26 @@ public class FontSettingsFragment extends SettingsPreferenceFragment
         updateUiState();
     }
 
-    private void launchFontFilePicker() {
+    private void launchFontFilePicker(int requestCode) {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("*/*");
         intent.putExtra(Intent.EXTRA_MIME_TYPES,
                 new String[]{"font/ttf", "font/otf",
                         "application/x-font-ttf", "application/x-font-otf"});
-        startActivityForResult(intent, REQUEST_PICK_FONT);
+        startActivityForResult(intent, requestCode);
     }
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == REQUEST_PICK_FONT
-                && resultCode == Activity.RESULT_OK
-                && data != null && data.getData() != null) {
+        if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) {
+            return;
+        }
+        if (requestCode == REQUEST_PICK_FONT) {
             showPreviewAndInstall(data.getData());
+        } else if (requestCode == REQUEST_PICK_EMOJI) {
+            updateEmoji(data.getData());
         }
     }
 
@@ -243,14 +254,39 @@ public class FontSettingsFragment extends SettingsPreferenceFragment
         return super.onPreferenceTreeClick(preference);
     }
 
-    @Override
-    public boolean onPreferenceChange(Preference preference, Object newValue) {
-        if (mEmojiStylePref != null && preference == mEmojiStylePref) {
-            SystemProperties.set("persist.sys.ax_emoji_style", (String) newValue);
-            showRebootDialog();
-            return true;
-        }
-        return false;
+    private void updateEmoji(Uri fontUri) {
+        if (mUpdatingEmoji) return;
+        final Activity activity = requireActivity();
+        final FontManager manager = activity.getSystemService(FontManager.class);
+        if (manager == null) return;
+        mUpdatingEmoji = true;
+        new Thread(() -> {
+            boolean success = false;
+            try {
+                if (fontUri == null) {
+                    success = manager.clearCustomEmoji() == FontManager.RESULT_SUCCESS;
+                } else {
+                    try (ParcelFileDescriptor font = activity.getContentResolver()
+                            .openFileDescriptor(fontUri, "r")) {
+                        success = font != null
+                                && manager.installCustomEmoji(font) == FontManager.RESULT_SUCCESS;
+                    }
+                }
+            } catch (IOException | RuntimeException e) {
+                Log.e(TAG, "Could not update the emoji font", e);
+            }
+            final boolean applied = success;
+            activity.runOnUiThread(() -> {
+                mUpdatingEmoji = false;
+                if (!isAdded()) return;
+                if (applied) {
+                    showRebootDialog();
+                } else {
+                    Toast.makeText(activity, R.string.custom_font_install_failed,
+                            Toast.LENGTH_SHORT).show();
+                }
+            });
+        }, "MatrixxEmojiUpdate").start();
     }
 
     @Override
