@@ -1868,4 +1868,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="lockscreen_lock_icon_top_summary">Show the lock icon at the top of the lockscreen. Face unlock takes priority when active.</string>
     <string name="doze_fp_only_title">FP only</string>
     <string name="doze_fp_only_summary">Show only the fingerprint icon on ambient display, including AOD Peek</string>
+
+    <string name="compose_homepage_title">Compose homepage</string>
+    <string name="compose_homepage_summary">Use the new Compose-based Settings homepage. Restart Settings to apply.</string>
 </resources>
