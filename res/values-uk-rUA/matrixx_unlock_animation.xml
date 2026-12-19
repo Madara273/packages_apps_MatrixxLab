@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="matrixx_unlock_animation_title">Анімація розблокування відбитком пальця</string>
+    <string name="matrixx_unlock_effect_hfr_title">Використовувати частоту оновлення екрана</string>
+    <string name="matrixx_water_ripple_fullscreen_title">Повноекранна водяна хвиля</string>
+    <string name="matrixx_water_ripple_title">Водяна хвиля</string>
+
+    <string-array name="matrixx_unlock_animation_entries">
+        <item>Типова</item>
+        <item>@string/matrixx_water_ripple_title</item>
+        <item>Акварель</item>
+        <item>М’яке сяйво</item>
+        <item>Райдужне сяйво</item>
+    </string-array>
+</resources>

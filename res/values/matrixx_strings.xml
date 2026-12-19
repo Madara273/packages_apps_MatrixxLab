@@ -43,6 +43,15 @@
     <string name="about_device_name">Device</string>
     <string name="matrixx_update_title">Updates</string>
     <string name="matrixx_update_summary">Check and download latest update</string>
+    <string name="matrixx_about_title">About Matrixx</string>
+    <string name="matrixx_about_maintainer">By Madara273</string>
+    <string name="matrixx_about_try_build">Try My Build</string>
+    <string name="matrixx_about_github">View my GitHub</string>
+    <string name="matrixx_about_license">Open Source License</string>
+    <string name="matrixx_about_donate">Donate</string>
+    <string name="matrixx_about_donate_summary">Binance ID: 494297309</string>
+    <string name="browse_all_clocks">Browse All Clocks</string>
+    <string name="udfps_custom_icon_file_not_accessible">File not accessible</string>
 
     <!-- Color Picker -->
     <string name="dialog_color_picker">Color Picker</string>
@@ -457,6 +466,8 @@
     <string name="qs_classic_tile_icon_size_summary">Adjust the icon size for classic QS tiles</string>
     <string name="qs_classic_tile_row_spacing_title">Classic tile row spacing</string>
     <string name="qs_classic_tile_row_spacing_summary">Adjust the vertical spacing between rows in classic mode</string>
+    <string name="qs_tile_active_color_darkening_title">Active tile color darkening</string>
+    <string name="qs_tile_active_color_darkening_summary">Adjust active tile darkness; 0% keeps the palette color</string>
     <string name="lockscreen_quick_setting_summary">Swipe down on Lock screen to view Quick Settings</string>
     <string name="lockscreen_quick_setting_title">Quick Settings</string>
 
@@ -1283,8 +1294,8 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <!-- Custom Font Picker -->
     <string name="custom_font_picker_title">Pick custom font</string>
     <string name="custom_font_picker_summary">Select a font file from storage</string>
-    <string name="github_font_picker_title">Browse GitHub fonts</string>
-    <string name="github_font_picker_summary">Download and preview fonts from repository</string>
+    <string name="github_font_picker_title">Browse online fonts</string>
+    <string name="github_font_picker_summary">Download and preview fonts from the Lunaris font collection</string>
     <string name="custom_font_installed_title">Current font</string>
     <string name="custom_font_installed_summary">%s</string>
     <string name="reset_custom_font_title">Reset to default</string>
@@ -1769,7 +1780,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="doze_peek_duration_title">Peek duration</string>
 
     <!-- Themes -->
-    <string name="custom_system_theme_title">Themes store</string>
+    <string name="custom_system_theme_title">AX Theme Store</string>
     <string name="custom_system_theme_summary">Customize system appearance with themes and icon packs</string>
 
     <!-- Statusbar logo color -->

@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="perapp_spoof_profile_labels">
+        <item>Black Shark 4 (China)</item>
+        <item>Poco F5</item>
+        <item>Samsung Galaxy Z Fold 5</item>
+        <item>Honor Magic V2 RSR</item>
+        <item>Lenovo Legion Y700</item>
+        <item>Lenovo Legion Y700 (2023)</item>
+        <item>Xiaomi 11T Pro</item>
+        <item>Xiaomi 13</item>
+        <item>Xiaomi 13 Pro</item>
+        <item>Xiaomi 14 Pro</item>
+        <item>OnePlus 12</item>
+        <item>OnePlus 13</item>
+        <item>OnePlus 8 Pro 5G</item>
+        <item>Pixel XL</item>
+        <item>Pixel 10 Pro XL</item>
+        <item>REDMAGIC 9 Pro</item>
+        <item>RedMagic 10 Pro</item>
+        <item>Realme 15 Pro 5G</item>
+        <item>Realme 14</item>
+        <item>Realme P3 5G</item>
+        <item>ROG Phone 6D Ultimate</item>
+        <item>Asus ROG Phone 8 Pro</item>
+        <item>Asus ROG Phone 9 Pro</item>
+        <item>Samsung Galaxy S25 Ultra</item>
+        <item>Немає</item>
+    </string-array>
+    <string-array name="udfps_icon_type_entries">
+        <item>Вбудовані піктограми</item>
+        <item>Власна піктограма</item>
+    </string-array>
+    <string-array name="lockscreen_media_art_filter_entries">
+        <item>Немає</item>
+        <item>Розмиття</item>
+        <item>Відтінки сірого</item>
+        <item>Сепія</item>
+        <item>Власний відтінок</item>
+        <item>Інверсія</item>
+        <item>Відтінки сірого й розмиття</item>
+        <item>Пікселізація або мозаїка</item>
+    </string-array>
+    <string-array name="ripple_shape_entries">
+        <item>Коло</item>
+        <item>Заокруглений квадрат</item>
+        <item>Без анімації</item>
+        <item>@string/matrixx_water_ripple_title</item>
+    </string-array>
+    <string-array name="nowplaying_icon_style_entries">
+        <item>Вимкнено</item>
+        <item>Піктограма додатка</item>
+        <item>Нота</item>
+    </string-array>
+    <string-array name="nowplaying_color_mode_entries">
+        <item>Білий</item>
+        <item>Акцентний колір</item>
+        <item>Обкладинка альбому</item>
+    </string-array>
+    <string-array name="wallpaper_effect_entries">
+        <item>Немає</item>
+        <item>Зернисте розмиття</item>
+        <item>Хроматична аберація</item>
+        <item>Віньєтування</item>
+        <item>Пікселізація</item>
+        <item>Насиченість</item>
+        <item>Сепія</item>
+        <item>Підвищення різкості</item>
+        <item>Відтінки сірого</item>
+        <item>Негатив</item>
+        <item>Радіальне розмиття</item>
+        <item>Постеризація</item>
+    </string-array>
+    <string-array name="playback_speed_entries">
+        <item>0,25× (дуже повільно)</item>
+        <item>0,5× (повільно)</item>
+        <item>0,75× (трохи повільніше)</item>
+        <item>1,0× (звичайна швидкість)</item>
+        <item>1,25× (трохи швидше)</item>
+        <item>1,5× (швидко)</item>
+        <item>2,0× (дуже швидко)</item>
+    </string-array>
+    <string-array name="cutout_progress_finish_style_entries">
+        <item>Стрибок</item>
+        <item>Каскад із сегментів</item>
+        <item>Миттєво</item>
+    </string-array>
+    <string-array name="cutout_progress_easing_entries">
+        <item>Лінійно</item>
+        <item>Прискорення</item>
+        <item>Уповільнення</item>
+        <item>Плавний початок і кінець</item>
+    </string-array>
+    <string-array name="cutout_progress_position_entries">
+        <item>Праворуч</item>
+        <item>Ліворуч</item>
+        <item>Угорі</item>
+        <item>Унизу</item>
+        <item>Угорі праворуч</item>
+        <item>Угорі ліворуч</item>
+        <item>Унизу праворуч</item>
+        <item>Унизу ліворуч</item>
+    </string-array>
+    <string-array name="cutout_progress_truncate_entries">
+        <item>Посередині</item>
+        <item>На початку</item>
+        <item>У кінці</item>
+    </string-array>
+    <string-array name="font_mode_entries">
+        <item>Вбудовані шрифти</item>
+        <item>Власний шрифт зі сховища</item>
+        <item>Завантажити з GitHub</item>
+    </string-array>
+    <string-array name="emoji_style_entries">
+        <item>Стандартні</item>
+        <item>iOS</item>
+        <item>Samsung</item>
+        <item>SwiftUI</item>
+        <item>Facebook</item>
+    </string-array>
+    <string-array name="doze_peek_duration_entries">
+        <item>5 секунд</item>
+        <item>7 секунд</item>
+        <item>10 секунд</item>
+    </string-array>
+    <string-array name="dynamic_bar_chip_style_entries">
+        <item>Капсула</item>
+        <item>Коло</item>
+    </string-array>
+</resources>

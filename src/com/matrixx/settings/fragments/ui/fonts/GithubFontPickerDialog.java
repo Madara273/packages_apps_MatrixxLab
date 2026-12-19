@@ -56,8 +56,8 @@ import org.json.JSONObject;
 public class GithubFontPickerDialog extends Dialog {
 
     private static final String TAG = "GithubFontPickerDialog";
-    private static final String GITHUB_API_URL = "https://api.github.com/repos/Matrixx-CLO/font_prebuilt/contents/fonts?ref=16";
-    private static final String GITHUB_RAW_URL = "https://raw.githubusercontent.com/Matrixx-CLO/font_prebuilt/16/fonts/";
+    private static final String GITHUB_API_URL = "https://api.github.com/repos/Lunaris-CLO/font_prebuilt/contents/fonts?ref=16";
+    private static final String GITHUB_RAW_URL = "https://raw.githubusercontent.com/Lunaris-CLO/font_prebuilt/16/fonts/";
 
     public interface OnFontSelectedListener {
         void onFontInstalled(String fontName);

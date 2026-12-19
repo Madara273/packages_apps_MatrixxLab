@@ -14,12 +14,12 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tenx="http://schemas.android.com/apk/res-auto"
     xmlns:settings="http://schemas.android.com/apk/res-auto"
-    android:title="About Matrixx">
+    android:title="@string/matrixx_about_title">
 
     <Preference
         android:key="matrixx_maintainer"
-        android:title="By Madara273"
-        android:summary="Try My Build"
+        android:title="@string/matrixx_about_maintainer"
+        android:summary="@string/matrixx_about_try_build"
         android:icon="@drawable/ic_maintainer"
         android:selectable="true">
         <intent
@@ -29,7 +29,7 @@
 
     <Preference
         android:key="matrixx_github"
-        android:title="View my GitHub"
+        android:title="@string/matrixx_about_github"
         android:summary="github.com/Madara273"
         settings:allowDividerAbove="true">
         <intent
@@ -39,7 +39,7 @@
 
     <Preference
         android:key="matrixx_license"
-        android:title="Open Source License"
+        android:title="@string/matrixx_about_license"
         settings:allowDividerAbove="true">
         <intent
             android:action="android.intent.action.VIEW"
@@ -48,8 +48,8 @@
 
     <Preference
         android:key="matrixx_donate"
-        android:title="Donate"
-        android:summary="Binance ID: 494297309"
+        android:title="@string/matrixx_about_donate"
+        android:summary="@string/matrixx_about_donate_summary"
         android:icon="@drawable/ic_donate"
         settings:allowDividerAbove="true">
         <intent

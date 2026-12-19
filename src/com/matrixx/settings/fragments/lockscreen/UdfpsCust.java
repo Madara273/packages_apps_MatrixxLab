@@ -177,7 +177,8 @@ public class UdfpsCust extends SettingsPreferenceFragment implements
                     File checkFile = new File(savedPath);
                     if (!checkFile.exists() || !checkFile.canRead()) {
                         Log.w(TAG, "Saved file not accessible: " + savedPath);
-                        Toast.makeText(getActivity(), "File not accessible", Toast.LENGTH_LONG).show();
+                        Toast.makeText(getActivity(), R.string.udfps_custom_icon_file_not_accessible,
+                                Toast.LENGTH_LONG).show();
                         return;
                     }
 

@@ -69,6 +69,16 @@
         android:defaultValue="64" />
 
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
+        android:key="qs_tile_active_color_darkening"
+        android:title="@string/qs_tile_active_color_darkening_title"
+        android:summary="@string/qs_tile_active_color_darkening_summary"
+        android:max="20"
+        settings:min="0"
+        settings:interval="1"
+        settings:units="%"
+        android:defaultValue="5" />
+
+    <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="qs_classic_tile_row_spacing"
         android:title="@string/qs_classic_tile_row_spacing_title"
         android:summary="@string/qs_classic_tile_row_spacing_summary"
