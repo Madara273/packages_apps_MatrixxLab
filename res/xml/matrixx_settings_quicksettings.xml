@@ -27,6 +27,7 @@
         <Preference
             android:key="qs_header_image"
             android:title="@string/qs_header_image_title"
+            android:icon="@drawable/ic_matrixx_image_inset"
             android:summary="@string/qs_header_image_summary"
             android:fragment="com.matrixx.settings.fragments.quicksettings.QsHeaderImageSettings" />
 
@@ -34,36 +35,42 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_show_data_usage"
             android:title="@string/quick_settings_data_usage_title"
+            android:icon="@drawable/ic_matrixx_data_usage"
             android:summary="@string/quick_settings_data_usage_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="qs_show_data_usage_tile"
             android:title="@string/qs_show_data_usage_title"
+            android:icon="@drawable/ic_matrixx_find_in_page"
             android:summary="@string/qs_show_data_usage_summary"
             android:defaultValue="true" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_tile_haptic"
             android:title="@string/qs_brightness_slider_haptic_title"
+            android:icon="@drawable/ic_matrixx_ads_click"
             android:summary="@string/quick_settings_tile_haptic_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="enable_lockscreen_quick_settings"
             android:title="@string/lockscreen_quick_setting_title"
+            android:icon="@drawable/ic_matrixx_lock_clock"
             android:summary="@string/lockscreen_quick_setting_summary"
             android:defaultValue="true" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_compact_media_player_mode"
             android:title="@string/qs_compact_media_player_mode_title"
+            android:icon="@drawable/ic_matrixx_view_compact"
             android:summary="@string/qs_compact_media_player_mode_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.OverlaySwitchPreference
             android:key="com.android.system.qs.qsmedia"
             android:title="@string/qs_media_stock_title"
+            android:icon="@drawable/ic_matrixx_stock_media"
             android:summary="@string/qs_media_stock_summary"
             android:defaultValue="false" />
 
@@ -75,12 +82,14 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_brightness_slider_style"
             android:title="@string/qs_brightness_slider_style_title"
+            android:icon="@drawable/ic_matrixx_linear_scale"
             android:summary="@string/qs_brightness_slider_style_summary"
             android:defaultValue="false" />
 
         <lineageos.preference.LineageSecureSettingListPreference
             android:key="qs_show_brightness_slider"
             android:title="@string/qs_show_brightness_slider_title"
+            android:icon="@drawable/ic_matrixx_light_mode"
             android:entries="@array/qs_show_brightness_slider_entries"
             android:entryValues="@array/qs_show_brightness_slider_values"
             android:defaultValue="1" />
@@ -88,12 +97,14 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_brightness_slider_haptic"
             android:title="@string/qs_brightness_slider_haptic_title"
+            android:icon="@drawable/ic_matrixx_feedback"
             android:summary="@string/qs_brightness_slider_haptic_summary"/>
 
         <!-- Brightness Slider Style -->
         <com.matrixx.settings.preferences.SystemSettingListPreference
             android:key="qs_brightness_slider_shape"
             android:title="@string/qs_brightness_slider_shape_title"
+            android:icon="@drawable/ic_matrixx_brightness_4"
             android:entries="@array/qs_brightness_slider_shape_entries"
             android:entryValues="@array/qs_brightness_slider_shape_values"
             android:defaultValue="0" />
@@ -101,6 +112,7 @@
         <lineageos.preference.LineageSecureSettingListPreference
             android:key="qs_brightness_slider_position"
             android:title="@string/qs_brightness_slider_position_title"
+            android:icon="@drawable/ic_matrixx_vertical_align_center"
             android:entries="@array/qs_brightness_slider_position_entries"
             android:entryValues="@array/qs_brightness_slider_position_values"
             android:defaultValue="0" />
@@ -108,6 +120,7 @@
         <lineageos.preference.LineageSecureSettingSwitchPreference
             android:key="qs_show_auto_brightness"
             android:title="@string/qs_show_auto_brightness_title"
+            android:icon="@drawable/ic_matrixx_brightness_auto"
             android:summary="@string/qs_show_auto_brightness_summary"
             android:defaultValue="true" />
 
@@ -121,18 +134,21 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="single_qs_tone_enabled"
             android:title="@string/qs_single_tone_title"
+            android:icon="@drawable/ic_matrixx_monochrome_photos"
             android:summary="@string/qs_single_tone_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="dual_target_tile_style"
             android:title="@string/dual_target_tile_style_title"
+            android:icon="@drawable/ic_matrixx_splitscreen"
             android:summary="@string/dual_target_tile_style_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_tile_alternate_color"
             android:title="@string/qs_tile_alternate_color_title"
+            android:icon="@drawable/ic_matrixx_contrast_rtl_off"
             android:summary="@string/qs_tile_alternate_color_summary"
             android:defaultValue="false" />
 
@@ -145,35 +161,41 @@
         <com.matrixx.settings.preferences.SystemSettingListPreference
             android:key="qs_panel_style"
             android:title="@string/qs_panel_style_title"
+            android:icon="@drawable/ic_matrixx_dashboard_customize"
             android:entries="@array/qs_panel_style_entries"
             android:entryValues="@array/qs_panel_style_values"
             android:defaultValue="0" />
 
         <com.matrixx.settings.preferences.QSTileIconShapePreference
             android:key="qs_tile_icon_shape"
-            android:title="@string/quick_settings_tile_shape_title" />
+            android:title="@string/quick_settings_tile_shape_title"
+            android:icon="@drawable/ic_matrixx_category" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_tile_label_hide"
             android:title="@string/qs_tile_label_hide_title"
+            android:icon="@drawable/ic_matrixx_label_off"
             android:summary="@string/qs_tile_label_hide_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_tile_style_minimal"
             android:title="@string/qs_tile_style_minimal_title"
+            android:icon="@drawable/ic_matrixx_grid_view"
             android:summary="@string/qs_tile_style_minimal_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_tile_style_minimal_invert"
             android:title="@string/qs_tile_style_minimal_invert_title"
+            android:icon="@drawable/ic_matrixx_invert_colors"
             android:summary="@string/qs_tile_style_minimal_invert_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SystemSettingListPreference
             android:key="qs_tile_shape"
             android:title="@string/quick_settings_tile_shape_title"
+            android:icon="@drawable/ic_matrixx_interests"
             android:entries="@array/quick_settings_tile_shape_entries"
             android:entryValues="@array/quick_settings_tile_shape_values"
             android:defaultValue="0" />
@@ -181,12 +203,14 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_use_modified_tile_spacing"
             android:title="@string/qs_use_modified_tile_spacing_title"
+            android:icon="@drawable/ic_matrixx_space_bar"
             android:summary="@string/qs_use_modified_tile_spacing_summary"
             android:defaultValue="false" />
 
         <Preference
             android:key="qs_layout_columns_rows"
             android:title="@string/qs_layout_columns_rows_title"
+            android:icon="@drawable/ic_matrixx_grid_on"
             android:summary="@string/qs_layout_columns_rows_summary"
             android:fragment="com.matrixx.settings.fragments.quicksettings.LayoutSettings" />
     </PreferenceCategory>

@@ -22,46 +22,54 @@
     <Preference
         android:key="import_custom_emoji"
         android:title="@string/import_custom_emoji_title"
+        android:icon="@drawable/ic_matrixx_emoji_symbols"
         android:summary="@string/import_custom_emoji_summary" />
 
     <Preference
         android:key="reset_custom_emoji"
-        android:title="@string/reset_custom_emoji_title" />
+        android:title="@string/reset_custom_emoji_title"
+        android:icon="@drawable/ic_matrixx_restore_from_trash" />
 
     <!-- Prebuilt Fonts -->
     <com.matrixx.settings.preferences.FontsPickerPreference
         android:key="system_font"
         android:title="@string/theme_customization_font_title"
+        android:icon="@drawable/ic_matrixx_match_case"
         android:summary="@string/theme_customization_font_summary" />
 
     <!-- Custom Font Picker -->
     <Preference
         android:key="custom_font_picker"
         android:title="@string/custom_font_picker_title"
+        android:icon="@drawable/ic_matrixx_font_download_off"
         android:summary="@string/custom_font_picker_summary" />
 
     <!-- GitHub Font Picker -->
     <Preference
         android:key="github_font_picker"
         android:title="@string/github_font_picker_title"
+        android:icon="@drawable/ic_matrixx_download_for_offline"
         android:summary="@string/github_font_picker_summary" />
 
     <!-- Custom Font Info -->
     <Preference
         android:key="custom_font_info"
         android:title="@string/custom_font_installed_title"
+        android:icon="@drawable/ic_matrixx_text_fields"
         android:selectable="false" />
 
     <!-- Reset Custom Font Button -->
     <Preference
         android:key="reset_custom_font"
         android:title="@string/reset_custom_font_title"
+        android:icon="@drawable/ic_matrixx_settings_backup_restore"
         android:summary="@string/reset_custom_font_summary" />
 
     <!-- Reboot Button for Custom Font -->
     <Preference
         android:key="reboot_for_font"
         android:title="@string/reboot_device"
+        android:icon="@drawable/ic_matrixx_autorenew"
         android:summary="@string/reboot_required_custom_font_desc" />
 
 </PreferenceScreen>

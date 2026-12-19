@@ -18,9 +18,10 @@
         android:key="notification_lights"
         android:title="@string/notification_light_title">
 
-    <lineageos.preference.SystemSettingMainSwitchPreference
+    <com.matrixx.settings.preferences.MatrixxSystemMainSwitchPreference
         android:key="notification_light_pulse"
-        android:title="@string/notification_light_enable_title" />
+        android:title="@string/notification_light_enable_title"
+        android:icon="@drawable/ic_matrixx_light" />
 
     <PreferenceCategory
         android:key="general_section"
@@ -29,18 +30,21 @@
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="notification_light_color_auto"
             android:title="@string/notification_light_automagic"
+            android:icon="@drawable/ic_matrixx_light_mode_auto"
             android:dependency="notification_light_pulse"
             android:defaultValue="true" />
 
         <com.matrixx.settings.fragments.notifications.notificationlight.ApplicationLightPreference
             android:key="default"
             android:title="@string/notification_light_default_value"
+            android:icon="@drawable/ic_matrixx_circle_notifications"
             android:persistent="false"
             android:dependency="notification_light_pulse" />
 
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="notification_light_pulse_override"
             android:title="@string/notification_light_override"
+            android:icon="@drawable/ic_matrixx_apps"
             android:dependency="notification_light_pulse" />
 
     </PreferenceCategory>
@@ -69,11 +73,13 @@
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="notification_light_screen_on_enable"
             android:title="@string/notification_light_screen_on"
+            android:icon="@drawable/ic_matrixx_on_device_training"
             android:dependency="notification_light_pulse" />
 
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="notification_light_pulse_custom_enable"
             android:title="@string/notification_light_use_custom"
+            android:icon="@drawable/ic_matrixx_waves"
             android:dependency="notification_light_pulse" />
 
     </PreferenceCategory>
@@ -85,12 +91,14 @@
         <com.matrixx.settings.fragments.notifications.notificationlight.ApplicationLightPreference
             android:key="missed_call"
             android:title="@string/notification_light_missed_call_title"
+            android:icon="@drawable/ic_matrixx_phone_missed"
             android:persistent="false"
             android:dependency="notification_light_pulse_custom_enable" />
 
         <com.matrixx.settings.fragments.notifications.notificationlight.ApplicationLightPreference
             android:key="voicemail"
             android:title="@string/notification_light_voicemail_title"
+            android:icon="@drawable/ic_matrixx_voicemail"
             android:persistent="false"
             android:dependency="notification_light_pulse_custom_enable" />
 
@@ -104,7 +112,7 @@
         <Preference
             android:key="custom_apps_add"
             android:title="@string/add"
-            android:icon="@drawable/ic_add_24dp" />
+            android:icon="@drawable/ic_matrixx_add_ad" />
 
     </PreferenceCategory>
 

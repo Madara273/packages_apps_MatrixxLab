@@ -24,6 +24,7 @@
     <com.matrixx.settings.preferences.SystemSettingSwitchPreference
         android:key="screenshot_shutter_sound"
         android:title="@string/screenshot_shutter_sound_title"
+        android:icon="@drawable/ic_matrixx_photo_camera_front"
         android:summary="@string/screenshot_shutter_sound_summary"
         android:defaultValue="true" />
 
@@ -34,7 +35,8 @@
 
         <lineageos.preference.LineageSecureSettingSwitchPreference
             android:key="volume_panel_on_left"
-            android:title="@string/volume_panel_on_left_title" />
+            android:title="@string/volume_panel_on_left_title"
+            android:icon="@drawable/ic_matrixx_left_panel_open" />
 
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
             android:key="volume_dialog_dismiss_timeout"
@@ -48,11 +50,13 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="volume_dialog_haptic_feedback"
             android:title="@string/volume_dialog_haptic_feedback_title"
+            android:icon="@drawable/ic_matrixx_volume_mute"
             android:defaultValue="true" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="show_volume_percentage"
             android:title="@string/show_volume_percentage_title"
+            android:icon="@drawable/ic_matrixx_percent"
             android:summary="@string/show_volume_percentage_summary"
             android:defaultValue="false" />
     </PreferenceCategory>
@@ -60,6 +64,7 @@
     <Preference
         android:key="adaptive_playback_settings"
         android:title="@string/adaptive_playback_title"
+        android:icon="@drawable/ic_matrixx_smart_display"
         android:summary="@string/adaptive_playback_summary"
         android:fragment="com.matrixx.settings.fragments.sound.AdaptivePlayback" />
 
@@ -71,6 +76,7 @@
         <Preference
             android:key="haptics_settings"
             android:title="@string/haptics_settings_title"
+            android:icon="@drawable/ic_matrixx_watch_vibration"
             android:summary="@string/haptics_settings_summary"
             android:fragment="com.matrixx.settings.fragments.sound.HapticsPreferenceFragment"/>
     </PreferenceCategory>
@@ -83,16 +89,19 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="vibrate_on_connect"
             android:title="@string/incall_vibrate_connect_title"
+            android:icon="@drawable/ic_matrixx_phone_callback"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="vibrate_on_callwaiting"
             android:title="@string/incall_vibrate_call_wait_title"
+            android:icon="@drawable/ic_matrixx_phone_in_talk"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="vibrate_on_disconnect"
             android:title="@string/incall_vibrate_disconnect_title"
+            android:icon="@drawable/ic_matrixx_phone_disabled"
             android:defaultValue="false" />
     </PreferenceCategory>
 </PreferenceScreen>

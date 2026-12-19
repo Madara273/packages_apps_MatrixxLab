@@ -10,36 +10,42 @@
     <Preference
         android:key="lockscreen_custom_clock_style"
         android:title="@string/lockscreen_custom_clock_style_title"
+        android:icon="@drawable/ic_matrixx_av_timer"
         android:summary="@string/lockscreen_custom_clock_style_summary"
         android:fragment="com.matrixx.settings.fragments.lockscreen.CustomClockPreview" />
 
     <Preference
         android:key="lockscreen_widgets"
         android:title="@string/lockscreen_widgets_title"
+        android:icon="@drawable/ic_matrixx_widget_menu"
         android:summary="@string/lockscreen_widgets_enabled_summary"
         android:fragment="com.matrixx.settings.fragments.lockscreen.LockScreenWidgets"/>
 
     <com.matrixx.settings.preferences.SystemSettingSwitchPreference
         android:key="custom_aod_image_enabled"
         android:title="@string/lockscreen_custom_image_enabled_title"
+        android:icon="@drawable/ic_matrixx_aod_tablet"
         android:summary="@string/lockscreen_custom_image_summary"
         android:defaultValue="false" />
 
     <Preference
         android:key="depth_wallpaper"
         android:title="@string/depthwall_wallpaper_enabled_title"
+        android:icon="@drawable/ic_matrixx_image"
         android:summary="@string/depthwall_wallpaper_enabled_summary"
         android:fragment="com.matrixx.settings.fragments.lockscreen.WallpaperDepth" />
 
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
         android:key="custom_clock_weather"
         android:title="@string/custom_clock_weather_title"
+        android:icon="@drawable/ic_matrixx_timer_off"
         android:summary="@string/custom_clock_weather_summary"
         android:defaultValue="false" />
 
     <Preference
         android:key="lockscreen_custom_image"
         android:title="@string/lockscreen_custom_image_title"
+        android:icon="@drawable/ic_matrixx_30fps_select"
         android:summary="@string/lockscreen_custom_image_pick_summary"
         android:dependency="custom_aod_image_enabled" />
 

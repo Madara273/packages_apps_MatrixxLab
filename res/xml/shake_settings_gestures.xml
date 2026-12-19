@@ -27,12 +27,14 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="shake_gestures_enabled"
             android:title="@string/shake_gestures_enabled_title"
+            android:icon="@drawable/ic_matrixx_gesture_select"
             android:summary="@string/shake_gestures_enabled_summary"
             android:defaultValue="false" />
 
         <lineageos.preference.LineageSystemSettingListPreference
             android:key="shake_gestures_action"
             android:title="@string/shake_gestures_action_title"
+            android:icon="@drawable/ic_matrixx_call_to_action"
             android:summary="%s"
             android:dialogTitle="@string/shake_gestures_action_title"
             android:entries="@array/hardware_keys_action_entries"

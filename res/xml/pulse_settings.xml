@@ -20,13 +20,15 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/pulse_settings_title" >
 
-    <lineageos.preference.SecureSettingMainSwitchPreference
+    <com.matrixx.settings.preferences.MatrixxSecureMainSwitchPreference
         android:key="lockscreen_pulse_enabled"
-        android:title="@string/enable" />
+        android:title="@string/enable"
+        android:icon="@drawable/ic_matrixx_equalizer" />
 
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
         android:key="pulse_show_on_ambient"
         android:title="@string/pulse_show_on_ambient_title"
+        android:icon="@drawable/ic_matrixx_chat_display"
         android:summary="@string/pulse_show_on_ambient_summary"
         android:defaultValue="true" 
         android:dependency="lockscreen_pulse_enabled" />
@@ -34,6 +36,7 @@
     <com.matrixx.settings.preferences.SecureSettingListPreference
         android:key="pulse_capture_mode"
         android:title="@string/pulse_capture_mode_title"
+        android:icon="@drawable/ic_matrixx_audio_capture"
         android:summary="%s"
         android:dialogTitle="@string/pulse_capture_mode_title"
         android:entries="@array/pulse_capture_mode_entries"
@@ -44,6 +47,7 @@
     <com.matrixx.settings.preferences.SecureSettingListPreference
         android:key="pulse_bass_haptics"
         android:title="@string/pulse_bass_haptics_title"
+        android:icon="@drawable/ic_matrixx_headphones"
         android:summary="%s"
         android:dialogTitle="@string/pulse_bass_haptics_title"
         android:entries="@array/pulse_bass_haptics_entries"
@@ -54,6 +58,7 @@
     <com.matrixx.settings.preferences.SecureSettingListPreference
         android:key="pulse_renderer"
         android:title="@string/pulse_renderer"
+        android:icon="@drawable/ic_matrixx_key_visualizer"
         android:summary="%s"
         android:dialogTitle="@string/pulse_renderer"
         android:entries="@array/pulse_renderer_entries"
@@ -64,6 +69,7 @@
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
         android:key="pulse_rounded_bars"
         android:title="@string/pulse_rounded_bars_title"
+        android:icon="@drawable/ic_matrixx_rounded_corner"
         android:summary="@string/pulse_rounded_bars_summary"
         android:defaultValue="false"
         android:dependency="lockscreen_pulse_enabled" />
@@ -71,6 +77,7 @@
     <com.matrixx.settings.preferences.SecureSettingListPreference
         android:key="pulse_color"
         android:title="@string/pulse_color"
+        android:icon="@drawable/ic_matrixx_chromecast_2"
         android:summary="%s"
         android:dialogTitle="@string/pulse_color"
         android:entries="@array/pulse_color_entries"
@@ -81,6 +88,7 @@
     <com.matrixx.settings.preferences.colorpicker.SecureSettingColorPickerPreference
         android:key="pulse_custom_color"
         android:title="@string/custom_color"
+        android:icon="@drawable/ic_matrixx_ink_highlighter"
         android:defaultValue="#FFFFFF"
         android:dependency="lockscreen_pulse_enabled" />
 

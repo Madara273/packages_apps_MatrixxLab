@@ -21,16 +21,19 @@
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
         android:key="doze_enabled"
         android:title="@string/doze_title"
+        android:icon="@drawable/ic_matrixx_nightlight"
         android:summary="@string/doze_summary" />
 
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
         android:key="doze_always_on"
         android:title="@string/doze_always_on_title"
+        android:icon="@drawable/ic_matrixx_brightness_3"
         android:summary="@string/doze_always_on_summary" />
 
     <Preference
         android:key="always_on_display_schedule"
         android:title="@string/always_on_display_schedule_title"
+        android:icon="@drawable/ic_matrixx_event_repeat"
         android:summary="@string/always_on_display_schedule_summary"
         android:fragment="com.matrixx.settings.fragments.ui.doze.AODSchedule"
         android:dependency="doze_always_on" />
@@ -38,18 +41,21 @@
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
         android:key="doze_fp_only"
         android:title="@string/doze_fp_only_title"
+        android:icon="@drawable/ic_matrixx_fingerprint_off"
         android:summary="@string/doze_fp_only_summary"
         android:defaultValue="false" />
 
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="doze_peek"
             android:title="@string/doze_peek_title"
+            android:icon="@drawable/ic_matrixx_visibility"
             android:summary="@string/doze_peek_summary"
             android:defaultValue="false" />
 
     <com.matrixx.settings.preferences.SecureSettingListPreference
             android:key="doze_peek_duration"
             android:title="@string/doze_peek_duration_title"
+            android:icon="@drawable/ic_matrixx_hourglass_top"
             android:entries="@array/doze_peek_duration_entries"
             android:entryValues="@array/doze_peek_duration_values"
             android:defaultValue="5"
@@ -59,11 +65,13 @@
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
         android:key="doze_on_charge"
         android:title="@string/doze_on_charge_title"
+        android:icon="@drawable/ic_matrixx_battery_charging_90"
         android:summary="@string/doze_on_charge_summary" />
 
     <lineageos.preference.RemotePreference
         android:key="doze_device_settings"
         android:title="@string/doze_additional_settings_title"
+        android:icon="@drawable/ic_matrixx_display_settings"
         android:summary="@string/doze_additional_settings_summary">
         <intent
             android:action="org.lineageos.settings.device.DOZE_SETTINGS" />
@@ -76,6 +84,7 @@
         <com.matrixx.settings.preferences.SystemSettingListPreference
             android:key="ambient_show_settings"
             android:title="@string/ambient_bottom_title"
+            android:icon="@drawable/ic_matrixx_settings_accessibility"
             android:entries="@array/ambient_bottom_entries"
             android:entryValues="@array/ambient_bottom_values"
             android:summary="%s"
@@ -84,6 +93,7 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="ambient_show_settings_icons"
             android:title="@string/display_icon_title"
+            android:icon="@drawable/ic_matrixx_app_badging"
             android:summary="@string/display_icon_summary"
             android:defaultValue="false" />
 
@@ -97,30 +107,35 @@
             android:key="doze_tilt_gesture"
             android:defaultValue="false"
             android:title="@string/tilt_title"
+            android:icon="@drawable/ic_matrixx_tilt_arrow_down"
             android:summary="@string/tilt_summary" />
 
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="doze_pick_up_gesture"
             android:defaultValue="false"
             android:title="@string/pickup_title"
+            android:icon="@drawable/ic_matrixx_thumb_up"
             android:summary="@string/pickup_summary" />
 
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="doze_handwave_gesture"
             android:defaultValue="false"
             android:title="@string/handwave_title"
+            android:icon="@drawable/ic_matrixx_waving_hand"
             android:summary="@string/handwave_summary" />
 
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="doze_pocket_gesture"
             android:defaultValue="false"
             android:title="@string/pocket_title"
+            android:icon="@drawable/ic_matrixx_hand_gesture"
             android:summary="@string/pocket_summary" />
 
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="raise_to_wake_gesture"
             android:defaultValue="false"
             android:title="@string/raise_to_wake_title"
+            android:icon="@drawable/ic_matrixx_thumbs_up_down"
             android:summary="@string/raise_to_wake_summary" />
 
         <com.matrixx.settings.preferences.SecureSettingSeekBarPreference

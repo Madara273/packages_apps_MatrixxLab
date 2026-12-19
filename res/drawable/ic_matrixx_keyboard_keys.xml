@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright Google LLC. SPDX-License-Identifier: Apache-2.0 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="960"
+    android:viewportHeight="960"
+    android:tint="?android:attr/colorControlNormal">
+    <group android:translateY="960">
+        <path
+            android:fillColor="@android:color/white"
+            android:pathData="M287-285v-60h387v60H287ZM123-450v-60h60v60h-60Zm164 0v-60h60v60h-60Zm163 0v-60h60v60h-60Zm164 0v-60h60v60h-60Zm163 0v-60h60v60h-60ZM123-615v-60h60v60h-60Zm164 0v-60h60v60h-60Zm163 0v-60h60v60h-60Zm164 0v-60h60v60h-60Zm163 0v-60h60v60h-60Z" />
+    </group>
+</vector>

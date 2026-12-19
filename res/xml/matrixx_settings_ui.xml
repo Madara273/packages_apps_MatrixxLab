@@ -28,6 +28,7 @@
         <Preference
             android:key="quickswitch"
             android:title="@string/quickswitch_launcher_title"
+            android:icon="@drawable/ic_matrixx_cottage"
             android:summary="@string/quickswitch_launcher_summary"
             android:fragment="com.matrixx.settings.fragments.ui.QuickSwitch" />
 
@@ -35,6 +36,7 @@
         <Preference
             android:key="monet_settings"
             android:title="@string/monet_settings_title"
+            android:icon="@drawable/ic_matrixx_palette"
             android:summary="@string/monet_settings_summary"
             android:fragment="com.matrixx.settings.fragments.ui.ColorsSettingsFragment" />
 
@@ -42,18 +44,21 @@
         <Preference
             android:key="gradient_settings"
             android:title="@string/gradient_settings_title"
+            android:icon="@drawable/ic_matrixx_gradient"
             android:summary="@string/gradient_settings_summary"
             android:fragment="com.matrixx.settings.fragments.ui.GradientSettings" />
 
         <Preference
             android:key="font_settings"
             android:title="@string/font_settings_title"
+            android:icon="@drawable/ic_matrixx_font_download"
             android:summary="@string/font_settings_summary"
             android:fragment="com.matrixx.settings.fragments.ui.fonts.FontSettingsFragment"/>
 
         <Preference
             android:key="system_blur_settings"
             android:title="@string/system_blur_settings_title"
+            android:icon="@drawable/ic_matrixx_blur_on"
             android:summary="@string/system_blur_settings_summary"
             android:fragment="com.matrixx.settings.fragments.ui.SystemBlurSettings" />
 
@@ -61,6 +66,7 @@
         <Preference
             android:key="custom_system_theme"
             android:title="@string/custom_system_theme_title"
+            android:icon="@drawable/ic_matrixx_theater_comedy"
             android:summary="@string/custom_system_theme_summary">
             <intent
                 android:action="android.intent.action.MAIN"
@@ -71,6 +77,7 @@
         <Preference
             android:key="android.theme.customization.navbar"
             android:title="@string/theme_customization_navbar_title"
+            android:icon="@drawable/ic_matrixx_navigation"
             android:summary="@string/theme_customization_navbar_summary"
             android:fragment="com.matrixx.settings.fragments.ui.NavbarStyles"/>
 
@@ -83,12 +90,14 @@
         <Preference
             android:key="settings_scroll_bounce"
             android:title="@string/settings_scroll_bounce_title"
+            android:icon="@drawable/ic_matrixx_swap_vert"
             android:summary="@string/settings_scroll_bounce_summary"
             android:fragment="com.android.settings.display.ScrollBounceSettings" />
 
         <com.matrixx.settings.preferences.SystemPropertySwitchPreference
             android:key="persist.sys.activity_anim_perf_override"
             android:title="@string/activity_anim_perf_override_title"
+            android:icon="@drawable/ic_matrixx_motion_photos_auto"
             android:summary="@string/activity_anim_perf_override_summary"
             android:defaultValue="false" />
 
@@ -96,12 +105,14 @@
         <Preference
             android:key="doze_fragment"
             android:title="@string/doze_display_title"
+            android:icon="@drawable/ic_matrixx_bedtime"
             android:summary="@string/doze_display_summary"
             android:fragment="com.matrixx.settings.fragments.ui.DozeSettings" />
 
         <Preference
             android:key="edge_light_settings"
             android:title="@string/edge_light_title"
+            android:icon="@drawable/ic_matrixx_border_outer"
             android:summary="@string/edge_light_summary"
             android:fragment="com.matrixx.settings.fragments.ui.EdgeLightSettings" />
 
@@ -109,12 +120,14 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="pulse_on_new_tracks"
             android:title="@string/pulse_on_new_tracks_title"
+            android:icon="@drawable/ic_matrixx_music_off"
             android:summary="@string/pulse_on_new_tracks_summary" />
 
         <!-- Display Cutout -->
         <Preference
             android:key="display_cutout_force_fullscreen_settings"
             android:title="@string/display_cutout_force_fullscreen_title"
+            android:icon="@drawable/ic_matrixx_close_fullscreen"
             android:summary="@string/display_cutout_force_fullscreen_summary">
             <intent android:action="android.intent.action.MAIN"
                 android:targetPackage="com.android.settings"
@@ -131,6 +144,7 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="charging_animation"
             android:title="@string/charging_animation_title"
+            android:icon="@drawable/ic_matrixx_electric_bolt"
             android:summary="@string/charging_animation_summary"
             android:defaultValue="true" />
 
@@ -138,6 +152,7 @@
         <com.matrixx.settings.preferences.SystemSettingListPreference
             android:key="wireless_charging_ripple_shape"
             android:title="@string/ripple_shape_title"
+            android:icon="@drawable/ic_matrixx_format_shapes"
             android:summary="%s"
             android:entries="@array/ripple_shape_entries"
             android:entryValues="@array/ripple_shape_values"
@@ -147,6 +162,7 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="wireless_charging_dynamic_color"
             android:title="@string/wireless_charging_dynamic_color_title"
+            android:icon="@drawable/ic_matrixx_battery_charging_60_2"
             android:summary="@string/wireless_charging_dynamic_color_summary"
             android:defaultValue="true" />
     </PreferenceCategory>
@@ -158,12 +174,14 @@
         <Preference
             android:key="video_wallpaper"
             android:title="@string/video_wallpaper_category_title"
+            android:icon="@drawable/ic_matrixx_video_library"
             android:summary="@string/video_wallpaper_category_summary"
             android:fragment="com.matrixx.settings.fragments.ui.VideoWallpaperFragment" />
 
         <Preference
             android:key="wallpaper_settings"
             android:title="@string/wallpaper_settings_title"
+            android:icon="@drawable/ic_matrixx_wallpaper"
             android:summary="@string/wallpaper_settings_summary"
             android:fragment="com.matrixx.settings.fragments.ui.Wallpaper" />
     </PreferenceCategory>

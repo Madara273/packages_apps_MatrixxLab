@@ -25,16 +25,19 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_tile_gradient"
             android:title="@string/qs_tile_gradient_title"
+            android:icon="@drawable/ic_matrixx_tile_large"
             android:summary="@string/qs_tile_gradient_summary" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_brightness_slider_gradient"
             android:title="@string/qs_brightness_slider_gradient_title"
+            android:icon="@drawable/ic_matrixx_brightness_5"
             android:summary="@string/qs_brightness_slider_gradient_summary" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="volume_slider_gradient"
             android:title="@string/volume_slider_gradient_title"
+            android:icon="@drawable/ic_matrixx_sliders"
             android:summary="@string/volume_slider_gradient_summary" />
     </PreferenceCategory>
 
@@ -45,6 +48,7 @@
         <com.matrixx.settings.preferences.SystemSettingListPreference
             android:key="custom_gradient_color_mode"
             android:title="@string/custom_gradient_color_mode_title"
+            android:icon="@drawable/ic_matrixx_vignette"
             android:entries="@array/custom_gradient_color_mode_entries"
             android:entryValues="@array/custom_gradient_color_mode_values"
             android:summary="%s"
@@ -53,11 +57,13 @@
         <com.matrixx.settings.preferences.colorpicker.SystemSettingColorPickerPreference
             android:key="custom_gradient_start_color"
             android:title="@string/custom_gradient_start_color_title"
+            android:icon="@drawable/ic_matrixx_format_paint"
             android:defaultValue="#ff0000" />
 
         <com.matrixx.settings.preferences.colorpicker.SystemSettingColorPickerPreference
             android:key="custom_gradient_end_color"
             android:title="@string/custom_gradient_end_color_title"
+            android:icon="@drawable/ic_matrixx_format_color_reset"
             android:defaultValue="#ff0000" />
     </PreferenceCategory>
 

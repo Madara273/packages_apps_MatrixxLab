@@ -17,6 +17,7 @@
         <Preference
             android:key="tricky_store"
             android:title="@string/tricky_store_title"
+            android:icon="@drawable/ic_matrixx_settings_applications"
             android:summary="@string/tricky_store_summary"
             android:fragment="com.matrixx.settings.fragments.misc.TrickyStore" />
 
@@ -24,6 +25,7 @@
         <Preference
             android:key="play_integrity_fix"
             android:title="@string/play_integrity_fix_title"
+            android:icon="@drawable/ic_matrixx_verified_user"
             android:summary="@string/play_integrity_fix_summary"
             android:fragment="com.matrixx.settings.fragments.misc.PlayIntegrityFix" />
 
@@ -38,6 +40,7 @@
         <Preference
             android:key="user_selectable_app_spoofing"
             android:title="@string/user_selectable_app_spoofing_title"
+            android:icon="@drawable/ic_matrixx_select_all"
             android:summary="@string/user_selectable_app_spoofing_summary"
             android:fragment="com.matrixx.settings.fragments.misc.UserSelectedAppSpoofSettings" />
 
@@ -45,6 +48,7 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="pi_pp_spoof"
             android:title="@string/spoofing_pixel_props_title"
+            android:icon="@drawable/ic_matrixx_comedy_mask"
             android:summary="@string/spoofing_pixel_props_summary"
             android:defaultValue="true" />
     </PreferenceCategory>
@@ -58,6 +62,7 @@
         <Preference
             android:key="tensor_targets_settings"
             android:title="@string/tensor_spoof_title"
+            android:icon="@drawable/ic_matrixx_feature_search"
             android:summary="@string/tensor_spoof_summary"
             android:fragment="com.matrixx.settings.fragments.misc.TensorTargetsSettings" />
     </PreferenceCategory>
@@ -70,6 +75,7 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="pi_photos_spoof"
             android:title="@string/spoofing_photos_title"
+            android:icon="@drawable/ic_matrixx_photo_library"
             android:summary="@string/spoofing_photos_summary"
             android:defaultValue="true" />
 
@@ -77,6 +83,7 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="pi_snapchat_spoof"
             android:title="@string/spoofing_snap_title"
+            android:icon="@drawable/ic_matrixx_photo_camera_back"
             android:summary="@string/spoofing_snap_summary"
             android:defaultValue="false" />
     </PreferenceCategory>

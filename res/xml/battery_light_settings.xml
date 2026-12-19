@@ -18,9 +18,10 @@
         android:key="battery_lights"
         android:title="@string/battery_light_title">
 
-    <lineageos.preference.LineageSystemSettingMainSwitchPreference
+    <com.matrixx.settings.preferences.MatrixxLineageSystemMainSwitchPreference
         android:key="battery_light_enabled"
-        android:title="@string/battery_light_enable_title" />
+        android:title="@string/battery_light_enable_title"
+        android:icon="@drawable/ic_matrixx_lightbulb" />
 
     <PreferenceCategory
         android:key="general_section"
@@ -29,11 +30,13 @@
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="battery_light_pulse"
             android:title="@string/battery_low_pulse_title"
+            android:icon="@drawable/ic_matrixx_flare"
             android:dependency="battery_light_enabled" />
 
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="battery_light_full_charge_disabled"
             android:title="@string/battery_light_full_charge_disabled_title"
+            android:icon="@drawable/ic_matrixx_battery_charging_full_2"
             android:dependency="battery_light_enabled" />
 
     </PreferenceCategory>
@@ -46,21 +49,25 @@
         <com.matrixx.settings.fragments.notifications.notificationlight.ApplicationLightPreference
             android:key="low_color"
             android:title="@string/battery_light_low_color_title"
+            android:icon="@drawable/ic_matrixx_battery_low"
             android:persistent="false" />
 
         <com.matrixx.settings.fragments.notifications.notificationlight.ApplicationLightPreference
             android:key="medium_color"
             android:title="@string/battery_light_medium_color_title"
+            android:icon="@drawable/ic_matrixx_battery_charging_30"
             android:persistent="false" />
 
         <com.matrixx.settings.fragments.notifications.notificationlight.ApplicationLightPreference
             android:key="full_color"
             android:title="@string/battery_light_full_color_title"
+            android:icon="@drawable/ic_matrixx_battery_full_alt"
             android:persistent="false" />
 
         <com.matrixx.settings.fragments.notifications.notificationlight.ApplicationLightPreference
             android:key="really_full_color"
             android:title="@string/battery_light_really_full_color_title"
+            android:icon="@drawable/ic_matrixx_battery_android_frame_full"
             android:persistent="false" />
     </PreferenceCategory>
 

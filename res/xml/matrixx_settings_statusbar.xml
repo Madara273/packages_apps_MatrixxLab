@@ -28,6 +28,7 @@
         <Preference
             android:key="status_bar_icons"
             android:title="@string/status_bar_tuner_title"
+            android:icon="@drawable/ic_matrixx_signal_cellular_4_bar"
             android:summary="@string/status_bar_tuner_summary">
                 <intent android:action="com.android.settings.action.STATUS_BAR_TUNER" />
         </Preference>
@@ -36,6 +37,7 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="bluetooth_show_battery"
             android:title="@string/status_bar_bluetooth_battery_title"
+            android:icon="@drawable/ic_matrixx_bluetooth_connected"
             android:summary="@string/status_bar_bluetooth_battery_summary"
             android:defaultValue="true" />
 
@@ -43,35 +45,41 @@
         <Preference
             android:key="clock"
             android:title="@string/status_bar_clock_and_date_title"
+            android:icon="@drawable/ic_matrixx_more_time"
             android:summary="@string/status_bar_clock_and_date_summary"
             android:fragment="com.matrixx.settings.fragments.statusbar.Clock" />
 
         <com.matrixx.settings.preferences.ClockBackgroundChipPreference
             android:key="statusbar_clock_chip"
             android:title="@string/status_bar_clock_chip_title"
+            android:icon="@drawable/ic_matrixx_avg_time"
             android:summary="@string/status_bar_clock_chip_summary" />
 
         <Preference
             android:key="status_bar_lyric_settings"
             android:title="@string/status_bar_lyric_title"
+            android:icon="@drawable/ic_matrixx_subtitles"
             android:summary="@string/status_bar_lyric_summary"
             android:fragment="com.matrixx.settings.fragments.statusbar.StatusbarLyricSettings"/>
 
         <Preference
             android:key="status_bar_dynamic_island"
             android:title="@string/status_bar_dynamic_island_title"
+            android:icon="@drawable/ic_matrixx_pill"
             android:summary="@string/status_bar_dynamic_island_summary"
             android:fragment="com.matrixx.settings.fragments.statusbar.DynamicIslandSettings" />
 			
         <Preference
             android:key="dynamic_bar"
             android:title="@string/dynamic_bar"
+            android:icon="@drawable/ic_matrixx_dynamic_feed"
             android:summary="@string/dynamic_bar_enable_summary"
             android:fragment="com.matrixx.settings.fragments.statusbar.DynamicBar" />
 
         <Preference
             android:key="cutout_progress"
             android:title="@string/cutout_progress_title"
+            android:icon="@drawable/ic_matrixx_progress_activity"
             android:summary="@string/cutout_progress_summary"
             android:fragment="com.matrixx.settings.fragments.statusbar.CutoutProgressSettingsFragment" />
 
@@ -79,6 +87,7 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="statusbar_notif_count"
             android:title="@string/status_bar_notif_count_title"
+            android:icon="@drawable/ic_matrixx_counter_5"
             android:summary="@string/status_bar_notif_count_summary"
             android:defaultValue="false" />
 
@@ -86,18 +95,21 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="statusbar_colored_icons"
             android:title="@string/status_bar_colored_icons_title"
+            android:icon="@drawable/ic_matrixx_filter_vintage"
             android:summary="@string/status_bar_colored_icons_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
 	        android:key="statusbar_notif_count"
 	        android:title="@string/statusbar_notif_count_title"
+	        android:icon="@drawable/ic_matrixx_123"
 	        android:summary="@string/statusbar_notif_count_summary"
 	        android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="tint_statusbar_icons_with_accent"
             android:title="@string/status_bar_tint_icons_title"
+            android:icon="@drawable/ic_matrixx_exposure"
             android:summary="@string/status_bar_tint_icons_summary"
             android:defaultValue="false" />
      </PreferenceCategory>
@@ -109,6 +121,7 @@
         <lineageos.preference.LineageSystemSettingListPreference
             android:key="status_bar_battery_style"
             android:title="@string/status_bar_battery_style_title"
+            android:icon="@drawable/ic_matrixx_battery_2_bar"
             android:entries="@array/status_bar_battery_style_entries"
             android:entryValues="@array/status_bar_battery_style_values"
             android:defaultValue="0" />
@@ -116,6 +129,7 @@
         <lineageos.preference.LineageSystemSettingListPreference
             android:key="status_bar_show_battery_percent"
             android:title="@string/status_bar_battery_percent_title"
+            android:icon="@drawable/ic_matrixx_battery_5_bar"
             android:entries="@array/status_bar_battery_percent_entries"
             android:entryValues="@array/status_bar_battery_percent_values"
             android:defaultValue="0" />
@@ -124,6 +138,7 @@
         <Preference
             android:key="batterybar"
             android:title="@string/battery_bar_title"
+            android:icon="@drawable/ic_matrixx_battery_4_bar"
             android:summary="@string/battery_bar_summary"
             android:fragment="com.matrixx.settings.fragments.statusbar.BatteryBar" />
 
@@ -137,6 +152,7 @@
             <com.matrixx.settings.preferences.SystemSettingSwitchPreference
                 android:key="status_bar_logo"
                 android:title="@string/status_bar_logo_title"
+                android:icon="@drawable/ic_matrixx_android"
                 android:summary="@string/status_bar_logo_summary"
                 android:defaultValue="false" />
 
@@ -144,6 +160,7 @@
             <com.matrixx.settings.preferences.SystemSettingListPreference
                 android:key="status_bar_logo_position"
                 android:title="@string/status_bar_logo_position_title"
+                android:icon="@drawable/ic_matrixx_move_to_inbox"
                 android:entries="@array/status_bar_logo_position_entries"
                 android:entryValues="@array/status_bar_logo_position_values"
                 android:defaultValue="0"
@@ -153,6 +170,7 @@
             <com.matrixx.settings.preferences.SystemSettingListPreference
                 android:key="status_bar_logo_style"
                 android:title="@string/status_bar_logo_style_title"
+                android:icon="@drawable/ic_matrixx_token"
                 android:entries="@array/status_bar_logo_style_entries"
                 android:entryValues="@array/status_bar_logo_style_values"
                 android:defaultValue="0"
@@ -162,6 +180,7 @@
             <com.matrixx.settings.preferences.SystemSettingListPreference
                 android:key="status_bar_logo_color"
                 android:title="@string/status_bar_logo_color_title"
+                android:icon="@drawable/ic_matrixx_flip_camera_android"
                 android:entries="@array/status_bar_logo_color_entries"
                 android:entryValues="@array/status_bar_logo_color_values"
                 android:dependency="status_bar_logo"
@@ -171,6 +190,7 @@
             <com.matrixx.settings.preferences.colorpicker.ColorPickerPreference
                 android:key="status_bar_logo_color_picker"
                 android:title="@string/status_bar_logo_color_custom"
+                android:icon="@drawable/ic_matrixx_signal_cellular_connected_no_internet_4_bar"
                 android:dependency="status_bar_logo"
                 settings:defaultValue="0xFFFFFFFF" />
 
@@ -184,6 +204,7 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="enable_camera_privacy_indicator"
             android:title="@string/status_bar_mic_camera_privacy_indicator_title"
+            android:icon="@drawable/ic_matrixx_photo_camera"
             android:summary="@string/status_bar_mic_camera_privacy_indicator_summary"
             android:defaultValue="true" />
 
@@ -191,6 +212,7 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="enable_location_privacy_indicator"
             android:title="@string/status_bar_location_privacy_indicator_title"
+            android:icon="@drawable/ic_matrixx_location_on"
             android:summary="@string/status_bar_location_privacy_indicator_summary"
             android:defaultValue="true" />
 
@@ -198,6 +220,7 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="enable_projection_privacy_indicator"
             android:title="@string/status_bar_projection_privacy_indicator_title"
+            android:icon="@drawable/ic_matrixx_cast"
             android:summary="@string/status_bar_projection_privacy_indicator_summary"
             android:defaultValue="true" />
     </PreferenceCategory>
@@ -208,6 +231,7 @@
         <lineageos.preference.LineageSystemSettingListPreference
             android:key="qs_quick_pulldown"
             android:title="@string/status_bar_quick_qs_pulldown_title"
+            android:icon="@drawable/ic_matrixx_keyboard_double_arrow_down"
             android:entries="@array/status_bar_quick_qs_pulldown_entries"
             android:entryValues="@array/status_bar_quick_qs_pulldown_values"
             android:defaultValue="0" />

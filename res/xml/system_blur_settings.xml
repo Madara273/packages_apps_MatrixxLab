@@ -13,6 +13,7 @@
     <com.matrixx.settings.preferences.SystemSettingSwitchPreference
         android:key="dialog_blur_enabled"
         android:title="@string/dialog_blur_title"
+        android:icon="@drawable/ic_matrixx_dialogs"
         android:summary="@string/dialog_blur_summary"
         android:defaultValue="false" />
 
@@ -20,12 +21,14 @@
         <com.matrixx.settings.preferences.GlobalSettingSwitchPreference
             android:key="ax_blur_tint_override_enabled"
             android:title="@string/system_blur_tint_override_title"
+            android:icon="@drawable/ic_matrixx_background_replace"
             android:summary="@string/system_blur_tint_override_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.GlobalSettingListPreference
             android:key="ax_blur_tint_override_mode"
             android:title="@string/system_blur_tint_mode_title"
+            android:icon="@drawable/ic_matrixx_blur_circular"
             android:entries="@array/system_blur_tint_modes"
             android:entryValues="@array/system_blur_tint_mode_values"
             android:summary="%s"
@@ -35,6 +38,7 @@
         <com.matrixx.settings.preferences.colorpicker.GlobalSettingColorPickerPreference
             android:key="ax_blur_tint_override_color"
             android:title="@string/system_blur_custom_color_title"
+            android:icon="@drawable/ic_matrixx_ink_marker"
             android:defaultValue="-12285185"
             android:dependency="ax_blur_tint_override_enabled" />
 
@@ -54,6 +58,7 @@
         <com.matrixx.settings.preferences.GlobalSettingSwitchPreference
             android:key="ax_blur_radius_override_enabled"
             android:title="@string/system_blur_radius_override_title"
+            android:icon="@drawable/ic_matrixx_blur_medium"
             android:summary="@string/system_blur_radius_override_summary"
             android:defaultValue="false" />
 
@@ -71,12 +76,14 @@
         <com.matrixx.settings.preferences.GlobalSettingSwitchPreference
             android:key="ax_blur_rim_enabled"
             android:title="@string/system_blur_rim_title"
+            android:icon="@drawable/ic_matrixx_border_clear"
             android:summary="@string/system_blur_rim_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.GlobalSettingListPreference
             android:key="ax_blur_rim_style"
             android:title="@string/system_blur_rim_style_title"
+            android:icon="@drawable/ic_matrixx_line_style"
             android:entries="@array/system_blur_rim_styles"
             android:entryValues="@array/system_blur_rim_style_values"
             android:summary="%s"
@@ -86,6 +93,7 @@
         <com.matrixx.settings.preferences.colorpicker.GlobalSettingColorPickerPreference
             android:key="ax_blur_rim_color"
             android:title="@string/system_blur_rim_color_title"
+            android:icon="@drawable/ic_matrixx_border_color"
             android:defaultValue="-1"
             android:dependency="ax_blur_rim_enabled" />
 

@@ -23,12 +23,14 @@
     <com.matrixx.settings.preferences.SystemSettingSwitchPreference
         android:key="lockscreen_info_widgets_enabled"
         android:title="@string/lockscreen_display_widgets_title"
+        android:icon="@drawable/ic_matrixx_phone_locked"
         android:summary="@string/lockscreen_display_widgets_summary"
         android:defaultValue="false" />
 
     <com.matrixx.settings.preferences.SystemSettingListPreference
         android:key="lockscreen_widgets_color_mode"
         android:title="@string/lockscreen_widgets_color_mode_title"
+        android:icon="@drawable/ic_matrixx_chat_info"
         android:entries="@array/lockscreen_custom_clock_color_mode_entries"
         android:entryValues="@array/lockscreen_custom_clock_color_mode_values"
         android:summary="%s"
@@ -38,12 +40,14 @@
     <com.matrixx.settings.preferences.colorpicker.SystemSettingColorPickerPreference
         android:key="lockscreen_widgets_custom_color"
         android:title="@string/custom_color"
+        android:icon="@drawable/ic_matrixx_imagesmode"
         android:defaultValue="0xFFFFFFFF"
         android:dependency="lockscreen_info_widgets_enabled" />
 
     <com.matrixx.settings.preferences.SystemSettingSwitchPreference
         android:key="lockscreen_widgets_enabled"
         android:title="@string/lockscreen_widgets_enabled_title"
+        android:icon="@drawable/ic_matrixx_widget_medium"
         android:summary="@string/lockscreen_widgets_enabled_summary"
         android:defaultValue="false"/>
 
@@ -51,6 +55,7 @@
         android:key="lockscreen_widgets_style"
         android:dependency="lockscreen_widgets_enabled"
         android:title="@string/lockscreen_widgets_style_title"
+        android:icon="@drawable/ic_matrixx_widget_small"
         android:entries="@array/lockscreen_widgets_style_entries"
         android:entryValues="@array/lockscreen_widgets_style_values" 
         android:summary="%s"/>
@@ -68,6 +73,7 @@
     <com.matrixx.settings.preferences.SystemSettingListPreference
         android:entries="@array/widget_entries"
         android:title="@string/main_custom_widgets1"
+        android:icon="@drawable/ic_matrixx_view_comfy"
         android:key="main_custom_widgets1"
         android:entryValues="@array/widget_values" 
         android:summary="%s"/>
@@ -76,6 +82,7 @@
         android:entries="@array/widget_entries"
         android:dependency="lockscreen_widgets_enabled"
         android:title="@string/main_custom_widgets2"
+        android:icon="@drawable/ic_matrixx_view_quilt"
         android:key="main_custom_widgets2"
         android:entryValues="@array/widget_values"
         android:summary="%s" />
@@ -84,6 +91,7 @@
         android:entries="@array/widget_entries"
         android:dependency="lockscreen_widgets_enabled"
         android:title="@string/custom_widgets1"
+        android:icon="@drawable/ic_matrixx_dashboard"
         android:key="custom_widgets1"
         android:entryValues="@array/widget_values" 
         android:summary="%s"/>
@@ -92,6 +100,7 @@
         android:entries="@array/widget_entries"
         android:dependency="lockscreen_widgets_enabled"
         android:title="@string/custom_widgets2"
+        android:icon="@drawable/ic_matrixx_dashboard_2"
         android:key="custom_widgets2"
         android:entryValues="@array/widget_values"
         android:summary="%s" />
@@ -100,6 +109,7 @@
         android:entries="@array/widget_entries"
         android:dependency="lockscreen_widgets_enabled"
         android:title="@string/custom_widgets3"
+        android:icon="@drawable/ic_matrixx_table_rows"
         android:key="custom_widgets3"
         android:entryValues="@array/widget_values" 
         android:summary="%s"/>
@@ -108,6 +118,7 @@
         android:entries="@array/widget_entries"
         android:dependency="lockscreen_widgets_enabled"
         android:title="@string/custom_widgets4"
+        android:icon="@drawable/ic_matrixx_view_column_2"
         android:key="custom_widgets4"
         android:entryValues="@array/widget_values" 
         android:summary="%s" />

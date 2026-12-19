@@ -7,6 +7,7 @@
     <com.matrixx.settings.preferences.SystemSettingListPreference
         android:key="udfps_icon_type"
         android:title="@string/udfps_icon_type_title"
+        android:icon="@drawable/ic_matrixx_gesture"
         android:summary="%s"
         android:entries="@array/udfps_icon_type_entries"
         android:entryValues="@array/udfps_icon_type_values"
@@ -15,17 +16,20 @@
     <Preference
         android:key="udfps_icon_picker"
         android:title="@string/udfps_icon_picker_title"
+        android:icon="@drawable/ic_matrixx_pan_tool_alt"
         android:summary="@string/udfps_icon_picker_summary"
         android:fragment="com.matrixx.settings.fragments.lockscreen.UdfpsIconPicker" />
 
     <Preference
         android:key="udfps_custom_icon_select"
         android:title="@string/udfps_custom_icon_select_title"
+        android:icon="@drawable/ic_matrixx_add_photo_alternate"
         android:summary="@string/udfps_custom_icon_select_summary" />
 
     <Preference
         android:key="udfps_recognizing_animation_preview"
         android:title="@string/udfps_recog_animation_effect_title"
+        android:icon="@drawable/ic_matrixx_motion_play"
         android:summary="@string/udfps_recog_animation_effect_summary"
         android:fragment="com.matrixx.settings.fragments.lockscreen.UdfpsAnimation" />
 

@@ -28,16 +28,19 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="hardware_keys_disable"
             android:title="@string/hwkeys_disabled_title"
+            android:icon="@drawable/ic_matrixx_keyboard_keys"
             android:summary="@string/hwkeys_disabled_summary" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="swap_capacitive_keys"
             android:title="@string/swap_capacitive_keys_title"
+            android:icon="@drawable/ic_matrixx_swap_horiz"
             android:summary="@string/swap_capacitive_keys_summary" />
 
         <lineageos.preference.RemotePreference
             android:key="additional_buttons"
             android:title="@string/additional_buttons_title"
+            android:icon="@drawable/ic_matrixx_buttons_alt"
             lineage:requiresAction="org.lineageos.settings.device.ADDITIONAL_BUTTONS_SETTINGS">
             <intent
                  android:action="org.lineageos.settings.device.ADDITIONAL_BUTTONS_SETTINGS" />
@@ -46,6 +49,7 @@
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="click_partial_screenshot"
             android:title="@string/click_partial_screenshot_title"
+            android:icon="@drawable/ic_matrixx_radio_button_partial"
             android:summary="@string/click_partial_screenshot_summary"
             android:defaultValue="false" />
 
@@ -59,6 +63,7 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="anbi_enabled"
             android:title="@string/anbi_title"
+            android:icon="@drawable/ic_matrixx_touch_app"
             android:summary="@string/anbi_summary"
             android:defaultValue="false" />
 
@@ -72,24 +77,28 @@
         <Preference
             android:key="power_menu_actions"
             android:title="@string/power_menu_actions_title"
+            android:icon="@drawable/ic_matrixx_power_settings_new"
             android:summary="@string/power_menu_actions_summary"
             android:fragment="com.matrixx.settings.fragments.buttons.PowerMenuActions" />
 
         <Preference
             android:key="power_off_verify"
             android:title="@string/power_off_verify_title"
+            android:icon="@drawable/ic_matrixx_power_off"
             android:summary="@string/power_off_verify_summary"
             android:fragment="com.matrixx.settings.fragments.buttons.PowerOffVerify" />
 
         <SwitchPreferenceCompat
             android:key="power_end_call"
             android:title="@string/power_end_call_title"
+            android:icon="@drawable/ic_matrixx_call_end"
             android:summary="@string/power_end_call_summary"
             android:persistent="false"/>
 
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="torch_long_press_power_gesture"
             android:title="@string/torch_long_press_power_gesture_title"
+            android:icon="@drawable/ic_matrixx_watch_button_press"
             android:summary="@string/torch_long_press_power_gesture_desc"
             android:defaultValue="false"
             lineage:requiresConfig="@*android:bool/config_supportLongPressPowerWhenNonInteractive" />
@@ -115,12 +124,14 @@
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="home_wake_screen"
             android:title="@string/button_wake_title"
+            android:icon="@drawable/ic_matrixx_home"
             android:summary="@string/button_wake_summary"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="home_answer_call"
             android:title="@string/home_answer_call_title"
+            android:icon="@drawable/ic_matrixx_call"
             android:summary="@string/home_answer_call_summary"
             android:persistent="false"/>
 
@@ -128,6 +139,7 @@
             android:key="hardware_keys_home_long_press"
             android:dialogTitle="@string/hardware_keys_long_press_title"
             android:title="@string/hardware_keys_long_press_title"
+            android:icon="@drawable/ic_matrixx_print_landscape_long"
             android:entries="@array/hardware_keys_action_entries"
             android:entryValues="@array/hardware_keys_action_values"
             android:persistent="false" />
@@ -136,6 +148,7 @@
             android:key="hardware_keys_home_double_tap"
             android:dialogTitle="@string/hardware_keys_double_tap_title"
             android:title="@string/hardware_keys_double_tap_title"
+            android:icon="@drawable/ic_matrixx_touch_double_2_hold"
             android:entries="@array/hardware_keys_action_entries"
             android:entryValues="@array/hardware_keys_action_values"
             android:persistent="false" />
@@ -148,6 +161,7 @@
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="back_wake_screen"
             android:title="@string/button_wake_title"
+            android:icon="@drawable/ic_matrixx_nest_wake_on_press"
             android:summary="@string/button_wake_summary"
             android:defaultValue="false" />
 
@@ -155,6 +169,7 @@
             android:key="hardware_keys_back_long_press"
             android:dialogTitle="@string/hardware_keys_long_press_title"
             android:title="@string/hardware_keys_long_press_title"
+            android:icon="@drawable/ic_matrixx_touch_long"
             android:entries="@array/hardware_keys_action_entries"
             android:entryValues="@array/hardware_keys_action_values"
             android:persistent="false" />
@@ -168,6 +183,7 @@
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="menu_wake_screen"
             android:title="@string/button_wake_title"
+            android:icon="@drawable/ic_matrixx_alarm_smart_wake"
             android:summary="@string/button_wake_summary"
             android:defaultValue="false" />
 
@@ -175,6 +191,7 @@
             android:key="hardware_keys_menu_press"
             android:dialogTitle="@string/hardware_keys_short_press_title"
             android:title="@string/hardware_keys_short_press_title"
+            android:icon="@drawable/ic_matrixx_action_key"
             android:entries="@array/hardware_keys_action_entries"
             android:entryValues="@array/hardware_keys_action_values"
             android:persistent="false" />
@@ -183,6 +200,7 @@
             android:key="hardware_keys_menu_long_press"
             android:dialogTitle="@string/hardware_keys_long_press_title"
             android:title="@string/hardware_keys_long_press_title"
+            android:icon="@drawable/ic_matrixx_print_portrait_long"
             android:entries="@array/hardware_keys_action_entries"
             android:entryValues="@array/hardware_keys_action_values"
             android:persistent="false" />
@@ -195,6 +213,7 @@
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="assist_wake_screen"
             android:title="@string/button_wake_title"
+            android:icon="@drawable/ic_matrixx_watch_wake"
             android:summary="@string/button_wake_summary"
             android:defaultValue="false" />
 
@@ -202,6 +221,7 @@
             android:key="hardware_keys_assist_press"
             android:dialogTitle="@string/hardware_keys_short_press_title"
             android:title="@string/hardware_keys_short_press_title"
+            android:icon="@drawable/ic_matrixx_blur_short"
             android:entries="@array/hardware_keys_action_entries"
             android:entryValues="@array/hardware_keys_action_values"
             android:persistent="false" />
@@ -210,6 +230,7 @@
             android:key="hardware_keys_assist_long_press"
             android:dialogTitle="@string/hardware_keys_long_press_title"
             android:title="@string/hardware_keys_long_press_title"
+            android:icon="@drawable/ic_matrixx_assistant_navigation"
             android:entries="@array/hardware_keys_action_entries"
             android:entryValues="@array/hardware_keys_action_values"
             android:persistent="false" />
@@ -223,6 +244,7 @@
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="app_switch_wake_screen"
             android:title="@string/button_wake_title"
+            android:icon="@drawable/ic_matrixx_nest_wake_on_approach"
             android:summary="@string/button_wake_summary"
             android:defaultValue="false" />
 
@@ -230,6 +252,7 @@
             android:key="hardware_keys_app_switch_press"
             android:dialogTitle="@string/hardware_keys_short_press_title"
             android:title="@string/hardware_keys_short_press_title"
+            android:icon="@drawable/ic_matrixx_switch_access_shortcut"
             android:entries="@array/hardware_keys_action_entries"
             android:entryValues="@array/hardware_keys_action_values"
             android:persistent="false" />
@@ -238,6 +261,7 @@
             android:key="hardware_keys_app_switch_long_press"
             android:dialogTitle="@string/hardware_keys_long_press_title"
             android:title="@string/hardware_keys_long_press_title"
+            android:icon="@drawable/ic_matrixx_receipt_long"
             android:entries="@array/hardware_keys_action_entries"
             android:entryValues="@array/hardware_keys_action_values"
             android:persistent="false" />
@@ -246,6 +270,7 @@
             android:key="hardware_keys_app_switch_double_tap"
             android:dialogTitle="@string/hardware_keys_double_tap_title"
             android:title="@string/hardware_keys_double_tap_title"
+            android:icon="@drawable/ic_matrixx_touch_double_2"
             android:entries="@array/hardware_keys_action_entries"
             android:entryValues="@array/hardware_keys_action_values"
             android:persistent="false" />
@@ -258,18 +283,21 @@
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="camera_wake_screen"
             android:title="@string/button_wake_title"
+            android:icon="@drawable/ic_matrixx_camera"
             android:summary="@string/button_wake_summary"
             android:defaultValue="false" />
 
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="camera_sleep_on_release"
             android:title="@string/camera_sleep_on_release_title"
+            android:icon="@drawable/ic_matrixx_no_photography"
             android:summary="@string/camera_sleep_on_release_summary"
             android:defaultValue="false" />
 
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="camera_launch"
             android:title="@string/camera_launch_title"
+            android:icon="@drawable/ic_matrixx_linked_camera"
             android:summary="@string/camera_launch_summary"
             android:defaultValue="false" />
     </PreferenceCategory>
@@ -281,18 +309,21 @@
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="volume_wake_screen"
             android:title="@string/button_wake_title"
+            android:icon="@drawable/ic_matrixx_ring_volume"
             android:summary="@string/button_wake_summary"
             android:defaultValue="false" />
 
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="volume_answer_call"
             android:title="@string/volume_answer_call_title"
+            android:icon="@drawable/ic_matrixx_call_received"
             android:summary="@string/volume_answer_call_summary"
             android:defaultValue="false" />
 
         <lineageos.preference.LineageSystemSettingSwitchPreference
             android:key="volbtn_music_controls"
             android:title="@string/volbtn_music_controls_title"
+            android:icon="@drawable/ic_matrixx_noise_control_off"
             android:summary="@string/volbtn_music_controls_summary"
             android:defaultValue="true" />
 
@@ -300,6 +331,7 @@
             android:key="volume_key_cursor_control"
             android:dialogTitle="@string/volbtn_cursor_control_title"
             android:title="@string/volbtn_cursor_control_title"
+            android:icon="@drawable/ic_matrixx_keyboard_control_key"
             android:entries="@array/volbtn_cursor_control_entries"
             android:entryValues="@array/volbtn_cursor_control_values"
             android:persistent="false" />
@@ -307,6 +339,7 @@
         <SwitchPreferenceCompat
             android:key="swap_volume_buttons"
             android:title="@string/swap_volume_buttons_title"
+            android:icon="@drawable/ic_matrixx_swap_horizontal_circle"
             android:summary="@string/swap_volume_buttons_summary" />
     </PreferenceCategory>
 </PreferenceScreen>

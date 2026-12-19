@@ -20,14 +20,16 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/cutout_progress_title">
 
-    <lineageos.preference.SecureSettingMainSwitchPreference
+    <com.matrixx.settings.preferences.MatrixxSecureMainSwitchPreference
         android:key="cutout_progress_enabled"
         android:title="@string/cutout_progress_enabled_title"
+        android:icon="@drawable/ic_matrixx_speed_4_progress"
         android:defaultValue="false" />
 
     <com.matrixx.settings.preferences.SecureSettingListPreference
         android:key="cutout_progress_ring_color_mode"
         android:title="@string/cutout_progress_ring_color_mode_title"
+        android:icon="@drawable/ic_matrixx_radio_button_checked"
         android:summary="%s"
         android:entries="@array/cutout_progress_ring_color_mode_entries"
         android:entryValues="@array/cutout_progress_ring_color_mode_values"
@@ -36,6 +38,7 @@
     <Preference
         android:key="cutout_progress_ring_color"
         android:title="@string/cutout_progress_ring_color_title"
+        android:icon="@drawable/ic_matrixx_brightness_1"
         android:summary="#2196F3"
         android:persistent="false"
         android:dependency="cutout_progress_enabled" />
@@ -43,12 +46,14 @@
     <Preference
         android:key="cutout_progress_error_color"
         android:title="@string/cutout_progress_error_color_title"
+        android:icon="@drawable/ic_matrixx_battery_error"
         android:summary="#F44336"
         android:persistent="false" />
 
     <Preference
         android:key="cutout_progress_finish_flash_color"
         android:title="@string/cutout_progress_finish_flash_color_title"
+        android:icon="@drawable/ic_matrixx_no_flash"
         android:summary="#FFFFFF"
         android:persistent="false" />
 
@@ -87,18 +92,21 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_battery_indicator_enabled"
             android:title="@string/cutout_progress_battery_indicator_title"
+            android:icon="@drawable/ic_matrixx_drag_indicator"
             android:summary="@string/cutout_progress_battery_indicator_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_charging_ring_enabled"
             android:title="@string/cutout_progress_charging_ring_title"
+            android:icon="@drawable/ic_matrixx_battery_charging_50"
             android:summary="@string/cutout_progress_charging_ring_summary"
             android:defaultValue="true" />
 
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_charging_pulse_enabled"
             android:title="@string/cutout_progress_charging_pulse_title"
+            android:icon="@drawable/ic_matrixx_battery_charging_50_2"
             android:summary="@string/cutout_progress_charging_pulse_summary"
             android:defaultValue="true"
             android:dependency="cutout_progress_charging_ring_enabled" />
@@ -113,12 +121,14 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_music_enabled"
             android:title="@string/cutout_progress_music_title"
+            android:icon="@drawable/ic_matrixx_playlist_add_check_circle"
             android:summary="@string/cutout_progress_music_summary"
             android:defaultValue="false" />
 
         <com.matrixx.settings.preferences.SecureSettingListPreference
             android:key="cutout_progress_music_color_mode"
             android:title="@string/cutout_progress_music_color_mode_title"
+            android:icon="@drawable/ic_matrixx_album"
             android:summary="%s"
             android:entries="@array/cutout_progress_music_color_mode_entries"
             android:entryValues="@array/cutout_progress_music_color_mode_values"
@@ -128,6 +138,7 @@
         <Preference
             android:key="cutout_progress_music_custom_color"
             android:title="@string/cutout_progress_music_custom_color_title"
+            android:icon="@drawable/ic_matrixx_ink_pen"
             android:summary="#9C27B0"
             android:persistent="false"
             android:dependency="cutout_progress_music_enabled" />
@@ -155,6 +166,7 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_music_clockwise"
             android:title="@string/cutout_progress_music_clockwise_title"
+            android:icon="@drawable/ic_matrixx_turn_right"
             android:defaultValue="true"
             android:dependency="cutout_progress_music_enabled" />
 
@@ -168,12 +180,14 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_clockwise"
             android:title="@string/cutout_progress_clockwise_title"
+            android:icon="@drawable/ic_matrixx_rotate_right"
             android:summary="@string/cutout_progress_clockwise_summary"
             android:defaultValue="true" />
 
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_min_vis_enabled"
             android:title="@string/cutout_progress_min_vis_title"
+            android:icon="@drawable/ic_matrixx_hourglass_bottom"
             android:summary="@string/cutout_progress_min_vis_summary"
             android:defaultValue="true" />
 
@@ -190,6 +204,7 @@
         <com.matrixx.settings.preferences.SecureSettingListPreference
             android:key="cutout_progress_easing"
             android:title="@string/cutout_progress_easing_title"
+            android:icon="@drawable/ic_matrixx_area_chart"
             android:summary="%s"
             android:entries="@array/cutout_progress_easing_entries"
             android:entryValues="@array/cutout_progress_easing_values"
@@ -205,12 +220,14 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_bg_ring_enabled"
             android:title="@string/cutout_progress_bg_ring_enabled_title"
+            android:icon="@drawable/ic_matrixx_background_dot_small"
             android:summary="@string/cutout_progress_bg_ring_enabled_summary"
             android:defaultValue="true" />
 
         <Preference
             android:key="cutout_progress_bg_ring_color"
             android:title="@string/cutout_progress_bg_ring_color_title"
+            android:icon="@drawable/ic_matrixx_circle_circle"
             android:summary="#808080"
             android:persistent="false"
             android:dependency="cutout_progress_bg_ring_enabled" />
@@ -235,6 +252,7 @@
         <com.matrixx.settings.preferences.SecureSettingListPreference
             android:key="cutout_progress_finish_style"
             android:title="@string/cutout_progress_finish_style_title"
+            android:icon="@drawable/ic_matrixx_animated_images"
             android:summary="%s"
             android:entries="@array/cutout_progress_finish_style_entries"
             android:entryValues="@array/cutout_progress_finish_style_values"
@@ -261,12 +279,14 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_finish_use_flash"
             android:title="@string/cutout_progress_finish_flash_title"
+            android:icon="@drawable/ic_matrixx_flash_on"
             android:summary="@string/cutout_progress_finish_flash_summary"
             android:defaultValue="true" />
 
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_completion_pulse"
             android:title="@string/cutout_progress_pulse_title"
+            android:icon="@drawable/ic_matrixx_pulse_alert"
             android:summary="@string/cutout_progress_pulse_summary"
             android:defaultValue="true" />
 
@@ -280,6 +300,7 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_path_mode"
             android:title="@string/cutout_progress_path_mode_title"
+            android:icon="@drawable/ic_matrixx_pill_off"
             android:summary="@string/cutout_progress_path_mode_summary"
             android:defaultValue="false" />
 
@@ -329,6 +350,7 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_percent_enabled"
             android:title="@string/cutout_progress_percent_enabled_title"
+            android:icon="@drawable/ic_matrixx_calculate"
             android:summary="@string/cutout_progress_percent_enabled_summary"
             android:defaultValue="false" />
 
@@ -345,12 +367,14 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_percent_bold"
             android:title="@string/cutout_progress_percent_bold_title"
+            android:icon="@drawable/ic_matrixx_text_increase"
             android:defaultValue="true"
             android:dependency="cutout_progress_percent_enabled" />
 
         <com.matrixx.settings.preferences.SecureSettingListPreference
             android:key="cutout_progress_percent_position"
             android:title="@string/cutout_progress_percent_position_title"
+            android:icon="@drawable/ic_matrixx_position_bottom_right"
             android:summary="%s"
             android:entries="@array/cutout_progress_position_entries"
             android:entryValues="@array/cutout_progress_position_values"
@@ -360,6 +384,7 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_filename_enabled"
             android:title="@string/cutout_progress_filename_enabled_title"
+            android:icon="@drawable/ic_matrixx_description"
             android:summary="@string/cutout_progress_filename_enabled_summary"
             android:defaultValue="false" />
 
@@ -376,12 +401,14 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_filename_bold"
             android:title="@string/cutout_progress_filename_bold_title"
+            android:icon="@drawable/ic_matrixx_format_bold"
             android:defaultValue="false"
             android:dependency="cutout_progress_filename_enabled" />
 
         <com.matrixx.settings.preferences.SecureSettingListPreference
             android:key="cutout_progress_filename_position"
             android:title="@string/cutout_progress_filename_position_title"
+            android:icon="@drawable/ic_matrixx_position_bottom_left"
             android:summary="%s"
             android:entries="@array/cutout_progress_position_entries"
             android:entryValues="@array/cutout_progress_position_values"
@@ -400,6 +427,7 @@
         <com.matrixx.settings.preferences.SecureSettingListPreference
             android:key="cutout_progress_filename_truncate"
             android:title="@string/cutout_progress_filename_truncate_title"
+            android:icon="@drawable/ic_matrixx_short_text"
             android:summary="%s"
             android:entries="@array/cutout_progress_truncate_entries"
             android:entryValues="@array/cutout_progress_truncate_values"
@@ -416,6 +444,7 @@
         <com.matrixx.settings.preferences.SecureSettingSwitchPreference
             android:key="cutout_progress_show_count_badge"
             android:title="@string/cutout_progress_badge_title"
+            android:icon="@drawable/ic_matrixx_badge_critical_battery"
             android:summary="@string/cutout_progress_badge_summary"
             android:defaultValue="false" />
 

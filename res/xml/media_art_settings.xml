@@ -20,14 +20,16 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/ls_media_art_title" >
 
-    <lineageos.preference.SystemSettingMainSwitchPreference
+    <com.matrixx.settings.preferences.MatrixxSystemMainSwitchPreference
         android:key="ls_media_art_enabled"
-        android:title="@string/enable" />
+        android:title="@string/enable"
+        android:icon="@drawable/ic_matrixx_perm_media" />
 
     <!-- AOD Toggle -->
     <com.matrixx.settings.preferences.SystemSettingSwitchPreference
         android:key="ls_media_art_aod_enabled"
         android:title="@string/show_on_aod_title"
+        android:icon="@drawable/ic_matrixx_media_bluetooth_on"
         android:summary="@string/show_on_aod_summary"
         android:defaultValue="false"
         android:dependency="ls_media_art_enabled" />
@@ -44,6 +46,7 @@
     <com.matrixx.settings.preferences.SystemSettingListPreference
         android:key="ls_media_art_filter"
         android:title="@string/lockscreen_media_art_filter_title"
+        android:icon="@drawable/ic_matrixx_art_track"
         android:summary="@string/lockscreen_media_art_filter_summary"
         android:entries="@array/lockscreen_media_art_filter_entries"
         android:entryValues="@array/lockscreen_media_art_filter_values"

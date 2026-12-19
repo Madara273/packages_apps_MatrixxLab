@@ -23,6 +23,7 @@
      <com.matrixx.settings.preferences.SystemPropertyListPreference
         android:key="persist.sys.default_launcher"
         android:title="@string/quickswitch_launcher_title"
+        android:icon="@drawable/ic_matrixx_language_chinese_quick"
         android:entries="@array/quickswitch_launcher_entries"
         android:entryValues="@array/quickswitch_launcher_values"
         android:summary="%s" />

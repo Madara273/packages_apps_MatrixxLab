@@ -17,9 +17,10 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/tricky_store_title">
 
-    <lineageos.preference.SystemSettingMainSwitchPreference
+    <com.matrixx.settings.preferences.MatrixxSystemMainSwitchPreference
         android:key="spoof_trickystore_enabled"
         android:title="@string/ts_master_switch_title"
+        android:icon="@drawable/ic_matrixx_domino_mask"
         android:defaultValue="true" />
 
     <PreferenceCategory
@@ -30,16 +31,19 @@
         <Preference
             android:key="ts_fetch_keybox"
             android:title="@string/ts_fetch_keybox"
+            android:icon="@drawable/ic_matrixx_gavel"
             android:summary="@string/ts_fetch_keybox_summary" />
 
         <Preference
             android:key="ts_import_keybox"
             android:title="@string/ts_import_keybox"
+            android:icon="@drawable/ic_matrixx_import_contacts"
             android:summary="@string/ts_no_keybox" />
 
         <Preference
             android:key="ts_delete_keybox"
             android:title="@string/ts_delete_keybox"
+            android:icon="@drawable/ic_matrixx_folder_delete"
             android:summary="@string/ts_delete_keybox_summary" />
 
         <Preference
@@ -57,17 +61,20 @@
         <Preference
             android:key="ts_manage_targets"
             android:title="@string/ts_manage_target_apps"
+            android:icon="@drawable/ic_matrixx_manage_accounts"
             android:summary="@string/ts_no_targets"
             android:fragment="com.matrixx.settings.fragments.misc.TrickyStoreAppSettings" />
 
         <Preference
             android:key="ts_import_targets"
             android:title="@string/ts_import_target_list"
+            android:icon="@drawable/ic_matrixx_target"
             android:summary="@string/ts_import_target_list_summary" />
 
         <Preference
             android:key="ts_verification_mode"
             android:title="@string/ts_verification_mode"
+            android:icon="@drawable/ic_matrixx_domain_verification"
             android:summary="@string/ts_verification_mode_auto"
             android:enabled="false"
             android:selectable="false" />
@@ -75,6 +82,7 @@
         <Preference
             android:key="ts_security_patch"
             android:title="@string/ts_security_patch"
+            android:icon="@drawable/ic_matrixx_security"
             android:summary="@string/ts_no_patch" />
     </PreferenceCategory>
 

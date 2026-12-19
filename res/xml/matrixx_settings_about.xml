@@ -20,7 +20,7 @@
         android:key="matrixx_maintainer"
         android:title="@string/matrixx_about_maintainer"
         android:summary="@string/matrixx_about_try_build"
-        android:icon="@drawable/ic_maintainer"
+        android:icon="@drawable/ic_matrixx_person"
         android:selectable="true">
         <intent
             android:action="android.intent.action.VIEW"
@@ -30,6 +30,7 @@
     <Preference
         android:key="matrixx_github"
         android:title="@string/matrixx_about_github"
+        android:icon="@drawable/ic_matrixx_code"
         android:summary="github.com/Madara273"
         settings:allowDividerAbove="true">
         <intent
@@ -40,6 +41,7 @@
     <Preference
         android:key="matrixx_license"
         android:title="@string/matrixx_about_license"
+        android:icon="@drawable/ic_matrixx_license"
         settings:allowDividerAbove="true">
         <intent
             android:action="android.intent.action.VIEW"
@@ -50,7 +52,7 @@
         android:key="matrixx_donate"
         android:title="@string/matrixx_about_donate"
         android:summary="@string/matrixx_about_donate_summary"
-        android:icon="@drawable/ic_donate"
+        android:icon="@drawable/ic_matrixx_volunteer_activism"
         settings:allowDividerAbove="true">
         <intent
             android:action="android.intent.action.VIEW"

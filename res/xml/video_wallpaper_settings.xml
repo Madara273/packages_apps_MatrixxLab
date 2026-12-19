@@ -26,23 +26,27 @@
         <Preference
             android:key="current_video_wallpaper"
             android:title="@string/video_wallpaper_current_title"
+            android:icon="@drawable/ic_matrixx_video_camera_front"
             android:summary="@string/video_wallpaper_current_summary"
             android:selectable="false" />
 
         <Preference
             android:key="pick_video_wallpaper"
             android:title="@string/video_wallpaper_pick_title"
+            android:icon="@drawable/ic_matrixx_video_file"
             android:summary="@string/video_wallpaper_pick_summary" />
 
         <SwitchPreferenceCompat
             android:key="enable_video_wallpaper"
             android:title="@string/video_wallpaper_enable_title"
+            android:icon="@drawable/ic_matrixx_video_camera_back"
             android:summary="@string/video_wallpaper_enable_summary"
             android:defaultValue="false" />
 
         <Preference
             android:key="clear_video_wallpaper"
             android:title="@string/video_wallpaper_clear_title"
+            android:icon="@drawable/ic_matrixx_delete"
             android:summary="@string/video_wallpaper_clear_summary" />
 
     </PreferenceCategory>
@@ -54,6 +58,7 @@
         <ListPreference
             android:key="playback_speed"
             android:title="@string/video_wallpaper_speed"
+            android:icon="@drawable/ic_matrixx_speed"
             android:summary="%s"
             android:entries="@array/playback_speed_entries"
             android:entryValues="@array/playback_speed_values"
@@ -62,6 +67,7 @@
         <SwitchPreferenceCompat
             android:key="pause_on_lock"
             android:title="@string/video_wallpaper_pause_lock"
+            android:icon="@drawable/ic_matrixx_pause_circle"
             android:summary="@string/video_wallpaper_pause_lock_summary"
             android:defaultValue="true" />
 
@@ -73,12 +79,14 @@
         <Preference
             android:key="video_wallpaper_info"
             android:title="@string/video_wallpaper_info_title"
+            android:icon="@drawable/ic_matrixx_format_image_back"
             android:summary="@string/video_wallpaper_info_summary"
             android:selectable="false" />
 
         <Preference
             android:key="video_wallpaper_tips"
             android:title="@string/video_wallpaper_tips_title"
+            android:icon="@drawable/ic_matrixx_emoji_objects"
             android:summary="@string/video_wallpaper_tips_summary"
             android:selectable="false" />
 

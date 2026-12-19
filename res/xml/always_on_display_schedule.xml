@@ -21,6 +21,7 @@
     <com.matrixx.settings.preferences.SecureSettingListPreference
         android:key="doze_always_on_auto_mode"
         android:title="@string/night_display_auto_mode_title"
+        android:icon="@drawable/ic_matrixx_night_sight_auto_off"
         android:dialogTitle="@string/night_display_auto_mode_title"
         android:entries="@array/doze_always_on_auto_mode_entries"
         android:entryValues="@array/doze_always_on_auto_mode_values"
@@ -28,10 +29,12 @@
 
     <Preference
         android:key="doze_always_on_auto_since"
-        android:title="@string/night_display_start_time_title" />
+        android:title="@string/night_display_start_time_title"
+        android:icon="@drawable/ic_matrixx_night_sight_auto" />
 
     <Preference
         android:key="doze_always_on_auto_till"
-        android:title="@string/night_display_end_time_title" />
+        android:title="@string/night_display_end_time_title"
+        android:icon="@drawable/ic_matrixx_time_auto" />
 
 </PreferenceScreen>

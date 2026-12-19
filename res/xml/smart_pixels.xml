@@ -19,9 +19,10 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/smart_pixels_title" >
 
-    <lineageos.preference.SecureSettingMainSwitchPreference
+    <com.matrixx.settings.preferences.MatrixxSecureMainSwitchPreference
         android:key="smart_pixel_filter_enabled"
-        android:title="@string/enable" />
+        android:title="@string/enable"
+        android:icon="@drawable/ic_matrixx_grid_4x4" />
 
     <com.matrixx.settings.preferences.SecureSettingSeekBarPreference
         android:key="smart_pixel_filter_percent"

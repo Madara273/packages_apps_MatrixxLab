@@ -18,6 +18,7 @@
     
     <Preference
         android:title="@string/atmosphereeffect_settings_title"
+        android:icon="@drawable/ic_matrixx_filter_b_and_w"
         android:summary="@string/atmosphereeffect_settings_summary">
         <intent
             android:action="android.intent.action.MAIN"
@@ -32,6 +33,7 @@
         <com.matrixx.settings.preferences.SystemPropertyListPreference
             android:key="persist.sys.wallpaper.blur_enabled"
             android:title="@string/wallpaper_blur_title"
+            android:icon="@drawable/ic_matrixx_blur_off"
             android:entries="@array/wallpaper_blur_entries"
             android:entryValues="@array/wallpaper_blur_values"
             android:summary="%s"
@@ -40,6 +42,7 @@
         <com.matrixx.settings.preferences.SystemPropertyListPreference
             android:key="persist.sys.wallpaper.blur_type"
             android:title="@string/wallpaper_blur_filter"
+            android:icon="@drawable/ic_matrixx_filter_tilt_shift"
             android:entries="@array/wallpaper_blur_filter_entries"
             android:entryValues="@array/wallpaper_blur_filter_values"
             android:summary="%s"
@@ -53,6 +56,7 @@
         <com.matrixx.settings.preferences.SystemPropertyListPreference
             android:key="persist.sys.wallpaper.effect_type"
             android:title="@string/wallpaper_effect_type_title"
+            android:icon="@drawable/ic_matrixx_deblur"
             android:entries="@array/wallpaper_effect_entries"
             android:entryValues="@array/wallpaper_effect_values"
             android:summary="%s"
@@ -61,6 +65,7 @@
         <com.matrixx.settings.preferences.SystemPropertyListPreference
             android:key="persist.sys.wallpaper.effect_target"
             android:title="@string/wallpaper_effect_target_title"
+            android:icon="@drawable/ic_matrixx_split_scene"
             android:entries="@array/wallpaper_effect_target_entries"
             android:entryValues="@array/wallpaper_effect_target_values"
             android:summary="%s"
@@ -114,6 +119,7 @@
         <com.matrixx.settings.preferences.SystemPropertyListPreference
             android:key="persist.sys.wallpaper.dim_enabled"
             android:title="@string/wallpaper_dim_title"
+            android:icon="@drawable/ic_matrixx_brightness_medium"
             android:entries="@array/wallpaper_blur_entries"
             android:entryValues="@array/wallpaper_blur_values"
             android:summary="%s"

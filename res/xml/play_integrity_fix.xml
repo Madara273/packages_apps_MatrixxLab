@@ -17,9 +17,10 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
     android:title="@string/play_integrity_fix_title">
 
-    <lineageos.preference.SystemSettingMainSwitchPreference
+    <com.matrixx.settings.preferences.MatrixxSystemMainSwitchPreference
         android:key="spoof_pif_enabled"
         android:title="@string/pif_master_switch_title"
+        android:icon="@drawable/ic_matrixx_play_disabled"
         android:defaultValue="true" />
 
     <PreferenceCategory
@@ -30,22 +31,26 @@
         <Preference
             android:key="pif_active_config"
             android:title="@string/pif_active_config"
+            android:icon="@drawable/ic_matrixx_toggle_off"
             android:summary="@string/pif_no_config"
             android:selectable="false" />
 
         <Preference
             android:key="pif_fetch_beta"
             android:title="@string/pif_fetch_pixel_beta"
+            android:icon="@drawable/ic_matrixx_cloud_download"
             android:summary="@string/pif_fetch_pixel_beta_summary" />
 
         <Preference
             android:key="pif_import_config"
             android:title="@string/pif_import_config"
+            android:icon="@drawable/ic_matrixx_upload_file"
             android:summary="@string/pif_import_config_summary" />
 
         <Preference
             android:key="pif_delete_config"
             android:title="@string/pif_delete_config"
+            android:icon="@drawable/ic_matrixx_toggle_on"
             android:summary="@string/pif_delete_config_summary" />
     </PreferenceCategory>
 

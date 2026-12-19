@@ -19,14 +19,16 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/nowplaying_title">
 
-    <lineageos.preference.SystemSettingMainSwitchPreference
+    <com.matrixx.settings.preferences.MatrixxSystemMainSwitchPreference
         android:key="nowplaying_enabled"
         android:title="@string/enable"
+        android:icon="@drawable/ic_matrixx_radio"
         android:defaultValue="false" />
 
     <com.matrixx.settings.preferences.SystemSettingListPreference
         android:key="nowplaying_icon_style"
         android:title="@string/nowplaying_icon_style_title"
+        android:icon="@drawable/ic_matrixx_brand_awareness"
         android:summary="@string/nowplaying_icon_style_summary"
         android:entries="@array/nowplaying_icon_style_entries"
         android:entryValues="@array/nowplaying_icon_style_values"
@@ -47,6 +49,7 @@
     <com.matrixx.settings.preferences.SystemSettingSwitchPreference
         android:key="nowplaying_lyrics_mode"
         android:title="@string/nowplaying_lyrics_mode_title"
+        android:icon="@drawable/ic_matrixx_comments_disabled"
         android:summary="@string/nowplaying_lyrics_mode_summary"
         android:dependency="nowplaying_enabled"
         android:defaultValue="false" />
@@ -54,6 +57,7 @@
     <com.matrixx.settings.preferences.SystemSettingSwitchPreference
         android:key="nowplaying_use_compact_style"
         android:title="@string/nowplaying_compact_style_title"
+        android:icon="@drawable/ic_matrixx_view_compact_alt"
         android:summary="@string/nowplaying_compact_style_summary"
         android:dependency="nowplaying_enabled"
         android:defaultValue="false" />
@@ -61,6 +65,7 @@
     <com.matrixx.settings.preferences.SystemSettingListPreference
         android:key="nowplaying_color_mode"
         android:title="@string/nowplaying_color_mode_title"
+        android:icon="@drawable/ic_matrixx_music_video"
         android:entries="@array/nowplaying_color_mode_entries"
         android:entryValues="@array/nowplaying_color_mode_values"
         android:defaultValue="0" />
@@ -106,12 +111,14 @@
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="nowplaying_show_on_lockscreen"
             android:title="@string/nowplaying_show_on_lockscreen_title"
+            android:icon="@drawable/ic_matrixx_repeat_one_on"
             android:summary="@string/nowplaying_show_on_lockscreen_summary"
             android:defaultValue="true" />
 
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="nowplaying_show_on_aod"
             android:title="@string/nowplaying_show_on_aod_title"
+            android:icon="@drawable/ic_matrixx_brightness_2"
             android:summary="@string/nowplaying_show_on_aod_summary"
             android:defaultValue="true" />
 

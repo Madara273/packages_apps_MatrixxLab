@@ -27,37 +27,44 @@
         <SwitchPreferenceCompat
             android:key="screenshot"
             android:title="@string/power_menu_screenshot_title"
+            android:icon="@drawable/ic_matrixx_screenshot_monitor"
             android:summary="@string/power_menu_screenshot_summary"
             android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="onthego"
             android:title="@string/power_menu_onthego_title"
+            android:icon="@drawable/ic_matrixx_content_paste_go"
             android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="airplane"
             android:title="@string/power_menu_airplane_title"
+            android:icon="@drawable/ic_matrixx_airplane_ticket"
             android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="users"
             android:title="@string/power_menu_users_title"
+            android:icon="@drawable/ic_matrixx_supervised_user_circle"
             android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="lockdown"
             android:title="@string/power_menu_lockdown_title"
+            android:icon="@drawable/ic_matrixx_enhanced_encryption"
             android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="emergency"
             android:title="@string/power_menu_emergency_title"
+            android:icon="@drawable/ic_matrixx_contact_emergency"
             android:defaultValue="false" />
 
         <SwitchPreferenceCompat
             android:key="devicecontrols"
             android:title="@string/power_menu_devicecontrols_title"
+            android:icon="@drawable/ic_matrixx_devices_fold"
             android:defaultValue="false"
             android:enabled="false" />
     </PreferenceCategory>
@@ -69,12 +76,14 @@
         <lineageos.preference.LineageSecureSettingSwitchPreference
             android:key="advanced_reboot"
             android:title="@string/advanced_reboot_title"
+            android:icon="@drawable/ic_matrixx_restart_alt"
             android:summary="@string/advanced_reboot_summary"
             android:defaultValue="true" />
 
         <lineageos.preference.LineageSecureSettingSwitchPreference
             android:key="advanced_reboot_secured"
             android:title="@string/advanced_reboot_secured_title"
+            android:icon="@drawable/ic_matrixx_lock_reset"
             android:summary="@string/advanced_reboot_secured_summary"
             android:dependency="advanced_reboot"
             android:defaultValue="true" />

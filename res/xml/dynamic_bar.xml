@@ -23,14 +23,16 @@
         android:layout="@layout/dynamic_bar_hero_banner"
         android:selectable="false" />
 
-    <lineageos.preference.SecureSettingMainSwitchPreference
+    <com.matrixx.settings.preferences.MatrixxSecureMainSwitchPreference
         android:key="ax_dynamic_bar_enabled"
         android:title="@string/dynamic_bar_enable"
+        android:icon="@drawable/ic_matrixx_activity_zone"
         android:defaultValue="false" />
 
     <com.matrixx.settings.preferences.SecureSettingListPreference
         android:key="ax_dynamic_bar_chip_style"
         android:title="@string/dynamic_bar_chip_style_title"
+        android:icon="@drawable/ic_matrixx_chips"
         android:summary="%s"
         android:entries="@array/dynamic_bar_chip_style_entries"
         android:entryValues="@array/dynamic_bar_chip_style_values"
@@ -39,6 +41,7 @@
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
         android:key="ax_dynamic_bar_keyguard_enabled"
         android:title="@string/dynamic_bar_keyguard_enable"
+        android:icon="@drawable/ic_matrixx_lock_open_right"
         android:summary="@string/dynamic_bar_keyguard_enable_summary"
         android:defaultValue="true"
         android:dependency="ax_dynamic_bar_enabled" />
@@ -46,6 +49,7 @@
     <com.matrixx.settings.preferences.SecureSettingListPreference
         android:key="ax_dynamic_bar_keyguard_battery_chip_mode"
         android:title="@string/dynamic_bar_keyguard_battery_chip"
+        android:icon="@drawable/ic_matrixx_battery_unknown"
         android:entries="@array/dynamic_bar_keyguard_battery_chip_entries"
         android:entryValues="@array/dynamic_bar_keyguard_battery_chip_values"
         android:defaultValue="1"
@@ -54,6 +58,7 @@
     <com.matrixx.settings.preferences.SecureSettingSwitchPreference
         android:key="ax_dynamic_bar_keyguard_music_pill"
         android:title="@string/dynamic_bar_keyguard_music_pill"
+        android:icon="@drawable/ic_matrixx_android_wifi_4_bar_lock"
         android:summary="@string/dynamic_bar_keyguard_music_pill_summary"
         android:defaultValue="false"
         android:dependency="ax_dynamic_bar_keyguard_enabled" />
@@ -67,119 +72,119 @@
             android:key="event_audio_recording"
             android:title="@string/dynamic_bar_event_audio_recording"
             android:summary="@string/dynamic_bar_event_audio_recording_summary"
-            android:icon="@drawable/ic_mic"
+            android:icon="@drawable/ic_matrixx_mic"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_media"
             android:title="@string/dynamic_bar_event_media"
             android:summary="@string/dynamic_bar_event_media_summary"
-            android:icon="@drawable/ic_music_note"
+            android:icon="@drawable/ic_matrixx_music_note"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_notification"
             android:title="@string/dynamic_bar_event_notification"
             android:summary="@string/dynamic_bar_event_notification_summary"
-            android:icon="@drawable/ic_notifications"
+            android:icon="@drawable/ic_matrixx_notifications"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_timer"
             android:title="@string/dynamic_bar_event_timer"
             android:summary="@string/dynamic_bar_event_timer_summary"
-            android:icon="@drawable/ic_timer"
+            android:icon="@drawable/ic_matrixx_timer"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_stopwatch"
             android:title="@string/dynamic_bar_event_stopwatch"
             android:summary="@string/dynamic_bar_event_stopwatch_summary"
-            android:icon="@drawable/ic_timer"
+            android:icon="@drawable/ic_matrixx_timer_3"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_alarm"
             android:title="@string/dynamic_bar_event_alarm"
             android:summary="@string/dynamic_bar_event_alarm_summary"
-            android:icon="@drawable/ic_alarm"
+            android:icon="@drawable/ic_matrixx_alarm"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_charging"
             android:title="@string/dynamic_bar_event_charging"
             android:summary="@string/dynamic_bar_event_charging_summary"
-            android:icon="@drawable/ic_battery_charging_full"
+            android:icon="@drawable/ic_matrixx_electric_meter"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_bluetooth"
             android:title="@string/dynamic_bar_event_bluetooth"
             android:summary="@string/dynamic_bar_event_bluetooth_summary"
-            android:icon="@drawable/ic_bluetooth"
+            android:icon="@drawable/ic_matrixx_bluetooth"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_hotspot"
             android:title="@string/dynamic_bar_event_hotspot"
             android:summary="@string/dynamic_bar_event_hotspot_summary"
-            android:icon="@drawable/ic_wifi_tethering"
+            android:icon="@drawable/ic_matrixx_wifi_tethering"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_ringer"
             android:title="@string/dynamic_bar_event_ringer"
             android:summary="@string/dynamic_bar_event_ringer_summary"
-            android:icon="@drawable/ic_vibration"
+            android:icon="@drawable/ic_matrixx_volume_down"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_vpn"
             android:title="@string/dynamic_bar_event_vpn"
             android:summary="@string/dynamic_bar_event_vpn_summary"
-            android:icon="@drawable/ic_vpn_key"
+            android:icon="@drawable/ic_matrixx_vpn_key"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_clipboard"
             android:title="@string/dynamic_bar_event_clipboard"
             android:summary="@string/dynamic_bar_event_clipboard_summary"
-            android:icon="@drawable/ic_content_copy"
+            android:icon="@drawable/ic_matrixx_content_copy"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_torch"
             android:title="@string/dynamic_bar_event_torch"
             android:summary="@string/dynamic_bar_event_torch_summary"
-            android:icon="@drawable/ic_flashlight"
+            android:icon="@drawable/ic_matrixx_flashlight_on"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_promoted_ongoing"
             android:title="@string/dynamic_bar_event_ongoing"
             android:summary="@string/dynamic_bar_event_ongoing_summary"
-            android:icon="@drawable/ic_notifications"
+            android:icon="@drawable/ic_matrixx_pending_actions"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_sports"
             android:title="@string/dynamic_bar_event_sports"
             android:summary="@string/dynamic_bar_event_sports_summary"
-            android:icon="@drawable/ic_sports_score"
+            android:icon="@drawable/ic_matrixx_sports_score"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_app_switch"
             android:title="@string/dynamic_bar_event_app_switch"
             android:summary="@string/dynamic_bar_event_app_switch_summary"
-            android:icon="@drawable/ic_swap_horiz"
+            android:icon="@drawable/ic_matrixx_recent_actors"
             android:defaultValue="true" />
 
         <SwitchPreferenceCompat
             android:key="event_biometric_unlock"
             android:title="@string/dynamic_bar_event_biometric"
             android:summary="@string/dynamic_bar_event_biometric_summary"
-            android:icon="@drawable/ic_fingerprint"
+            android:icon="@drawable/ic_matrixx_passkey"
             android:defaultValue="true" />
     </PreferenceCategory>
 
@@ -190,7 +195,7 @@
             android:key="dynamic_bar_guide"
             android:title="@string/dynamic_bar_guide_title"
             android:summary="@string/dynamic_bar_guide_chip"
-            android:icon="@drawable/ic_touch_app"
+            android:icon="@drawable/ic_matrixx_how_to_reg"
             android:fragment="com.matrixx.settings.fragments.statusbar.DynamicBarGuide" />
     </PreferenceCategory>
 
@@ -201,7 +206,7 @@
             android:key="dynamic_bar_footer"
             android:title="@string/dynamic_bar_footer_title"
             android:summary="@string/dynamic_bar_footer_body"
-            android:icon="@drawable/ic_info"
+            android:icon="@drawable/ic_matrixx_wifi_1_bar"
             android:selectable="false" />
     </PreferenceCategory>
 
