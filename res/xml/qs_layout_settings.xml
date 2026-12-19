@@ -76,7 +76,7 @@
         settings:min="0"
         settings:interval="1"
         settings:units="%"
-        android:defaultValue="5" />
+        android:defaultValue="12" />
 
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="qs_classic_tile_row_spacing"
