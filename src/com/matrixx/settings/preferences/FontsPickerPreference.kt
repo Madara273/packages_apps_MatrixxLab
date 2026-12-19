@@ -20,6 +20,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.Preference
 import androidx.preference.PreferenceManager
@@ -28,6 +29,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.android.internal.util.matrixx.ThemeUtils
 import com.android.internal.util.matrixx.ThemeUtils.FONT_KEY
 import com.android.settings.R
+import com.matrixx.settings.fragments.ui.fonts.FontOverlayManager
 import com.matrixx.settings.utils.SystemUtils
 import java.util.concurrent.Executors
 import kotlin.math.min
@@ -193,17 +195,10 @@ class FontsPickerPreference @JvmOverloads constructor(
                 showSystemUiRestartDialogWithAction(
                     ctx,
                     onConfirm = {
-                        applyOverlayInBackground(old, pending) {
-                            updateSummary()
-                            SystemUtils.restartSystemUI(ctx)
-                        }
+                        applyOverlayInBackground(pending, restartSystemUi = true)
                     },
                     onLater = {
-                        mainHandler.post {
-                            themeUtils.setOverlayEnabled(CATEGORY, old, old)
-                            themeUtils.setOverlayEnabled(CATEGORY, pending, "android")
-                            updateSummary()
-                        }
+                        applyOverlayInBackground(pending, restartSystemUi = false)
                     }
                 )
             }
@@ -211,17 +206,17 @@ class FontsPickerPreference @JvmOverloads constructor(
 
         override fun getItemCount(): Int = pkgs.size
 
-        private fun applyOverlayInBackground(
-            oldPkg: String,
-            newPkg: String,
-            onDone: () -> Unit
-        ) {
+        private fun applyOverlayInBackground(newPkg: String, restartSystemUi: Boolean) {
             overlayExecutor.execute {
-                try {
-                    themeUtils.setOverlayEnabled(CATEGORY, oldPkg, oldPkg)
-                    themeUtils.setOverlayEnabled(CATEGORY, newPkg, "android")
-                } finally {
-                    mainHandler.post { onDone() }
+                val applied = FontOverlayManager(ctx).applyOverlay(newPkg)
+                mainHandler.post {
+                    updateSummary()
+                    if (!applied) {
+                        Toast.makeText(ctx, R.string.custom_font_install_failed, Toast.LENGTH_SHORT)
+                            .show()
+                    } else if (restartSystemUi) {
+                        SystemUtils.restartSystemUI(ctx)
+                    }
                 }
             }
         }

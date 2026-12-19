@@ -33,6 +33,7 @@ public class FontOverlayManager {
     private static final String TAG = "FontOverlayManager";
 
     public static final String OVERLAY_CATEGORY_FONT = "android.theme.customization.font";
+    private static final String EXTERNAL_FONT_PACKAGE = "com.android.theme.font.extfont";
 
     private static final String PROP_OVERLAY_FONTS = "persist.sys.ax_overlay_fonts";
 
@@ -72,12 +73,17 @@ public class FontOverlayManager {
         final String pkg = isDefault ? "android" : overlayPackage;
 
         try {
+            final String config = isDefault ? "" : readOverlayFontConfig(pkg);
             mThemeUtils.setOverlayEnabled(OVERLAY_CATEGORY_FONT, pkg, "android");
+            final String active = getActiveOverlayPackage();
+            if (isDefault ? active != null : !pkg.equals(active)) {
+                return false;
+            }
+            SystemProperties.set(PROP_OVERLAY_FONTS, config);
 
-            if (isDefault) {
-                SystemProperties.set(PROP_OVERLAY_FONTS, "");
-            } else {
-                writeOverlayFontProp(overlayPackage);
+            if (!EXTERNAL_FONT_PACKAGE.equals(pkg)) {
+                Settings.Secure.putStringForUser(mContext.getContentResolver(),
+                        "custom_font_name", "", UserHandle.USER_CURRENT);
             }
 
             return true;
@@ -91,37 +97,17 @@ public class FontOverlayManager {
         return applyOverlay(null);
     }
 
-    private void writeOverlayFontProp(String overlayPackage) {
-        try {
-            Resources overlayRes = mPm.getResourcesForApplication(overlayPackage);
-
-            String body = readResString(overlayRes, overlayPackage, CONFIG_BODY);
-            String bodyMedium = readResString(overlayRes, overlayPackage, CONFIG_BODY_MEDIUM);
-            String headline = readResString(overlayRes, overlayPackage, CONFIG_HEADLINE);
-            String headlineMedium = readResString(overlayRes, overlayPackage, CONFIG_HEADLINE_MEDIUM);
-
-            String value = body + ":" + bodyMedium + ":" + headline + ":" + headlineMedium;
-            SystemProperties.set(PROP_OVERLAY_FONTS, value);
-            Log.d(TAG, PROP_OVERLAY_FONTS + "=" + value);
-
-        } catch (PackageManager.NameNotFoundException e) {
-            Log.w(TAG, "writeOverlayFontProp: package not found: " + overlayPackage);
-        } catch (Exception e) {
-            Log.w(TAG, "writeOverlayFontProp failed for " + overlayPackage, e);
-        }
+    private String readOverlayFontConfig(String overlayPackage)
+            throws PackageManager.NameNotFoundException {
+        final Resources res = mPm.getResourcesForApplication(overlayPackage);
+        return String.join(":", readResString(res, overlayPackage, CONFIG_BODY),
+                readResString(res, overlayPackage, CONFIG_BODY_MEDIUM),
+                readResString(res, overlayPackage, CONFIG_HEADLINE),
+                readResString(res, overlayPackage, CONFIG_HEADLINE_MEDIUM));
     }
 
     private String readResString(Resources overlayRes, String overlayPackage, String configName) {
-        try {
-            int resId = overlayRes.getIdentifier(configName, "string", overlayPackage);
-            if (resId == 0) {
-                Log.w(TAG, overlayPackage + " missing '" + configName + "', using pkg name");
-                return overlayPackage;
-            }
-            return overlayRes.getString(resId);
-        } catch (Exception e) {
-            Log.w(TAG, "readResString failed: " + configName, e);
-            return overlayPackage;
-        }
+        final int resId = overlayRes.getIdentifier(configName, "string", overlayPackage);
+        return resId == 0 ? "" : overlayRes.getString(resId);
     }
 }

@@ -20,8 +20,6 @@ import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.content.om.OverlayInfo;
 import android.graphics.Typeface;
-import android.os.UserHandle;
-import android.provider.Settings;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -34,7 +32,6 @@ public class FontManager {
 
     private final static String DEFAULT_FONT_PACKAGE = "android";
     static final String SAMSUNG_ONE_FONT_PACKAGE = "com.android.theme.font.samsungone";
-    private static final String EXTERNAL_FONT_PACKAGE = "com.android.theme.font.extfont";
     private final static String FONT_OVERLAY_CATEGORY = "android.theme.customization.font";
     private final static String LOCKSCREEN_FONT_OVERLAY_CATEGORY = "android.theme.customization.lockscreen_clock_font";
     private final static String THEME_RESOURCE_FONT_FAMILY = "config_bodyFontFamily";
@@ -97,11 +94,7 @@ public class FontManager {
                     DEFAULT_FONT_PACKAGE);
             return;
         }
-        if (new FontOverlayManager(mContext).applyOverlay(selectedPackage)
-                && !EXTERNAL_FONT_PACKAGE.equals(selectedPackage)) {
-            Settings.Secure.putStringForUser(mContext.getContentResolver(), "custom_font_name",
-                    "", UserHandle.USER_CURRENT);
-        }
+        new FontOverlayManager(mContext).applyOverlay(selectedPackage);
     }
 
     /**
