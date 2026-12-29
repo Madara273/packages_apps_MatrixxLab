@@ -56,10 +56,14 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     public static final String TAG = "QuickSettings";
 
     private static final String KEY_QS_COMPACT_PLAYER = "qs_compact_media_player_mode";
+    private static final String KEY_QS_DATA_USAGE_TILE = "qs_show_data_usage_tile";
     private static final String QS_BRIGHTNESS_CATEGORY = "qs_brightness_slider_category";
     private static final String QS_LAYOUT_CATEGORY = "qs_layout_category";
     private static final String KEY_SHOW_BRIGHTNESS_SLIDER = "qs_show_brightness_slider";
+    private static final String KEY_MATRIXX_SHOW_BRIGHTNESS = "qs_matrixx_show_brightness_slider";
+    private static final String KEY_MATRIXX_CONTROL_CENTER = "qs_split_shade";
     private static final String KEY_BRIGHTNESS_SLIDER_POSITION = "qs_brightness_slider_position";
+    private static final String KEY_BRIGHTNESS_SLIDER_SHAPE = "qs_brightness_slider_shape";
     private static final String KEY_BRIGHTNESS_SLIDER_HAPTIC = "qs_brightness_slider_haptic";
     private static final String KEY_SHOW_AUTO_BRIGHTNESS = "qs_show_auto_brightness";
     private static final String KEY_SINGLE_QS_TONE = "single_qs_tone_enabled";
@@ -68,27 +72,24 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private static final String KEY_QS_TILE_STYLE_MINIMAL = "qs_tile_style_minimal";
     private static final String KEY_QS_TILE_STYLE_MINIMAL_INVERT = "qs_tile_style_minimal_invert";
     private static final String KEY_QS_USE_MODIFIED_TILE_SPACING = "qs_use_modified_tile_spacing";
-    private static final String KEY_QS_TILE_SHAPE = "qs_tile_shape";
-    private static final String KEY_BRIGHTNESS_SLIDER_STYLE = "qs_brightness_slider_style";
-    private static final String KEY_BRIGHTNESS_SLIDER_SHAPE = "qs_brightness_slider_shape";
     private static final String KEY_QS_PANEL_STYLE = "qs_panel_style";
     private static final String KEY_QS_TILE_ICON_SHAPE = "qs_tile_icon_shape";
     private static final String KEY_QS_TILE_LABEL_HIDE = "qs_tile_label_hide";
 
     private Preference mQsCompactPlayer;
+    private SystemSettingSwitchPreference mMatrixxControlCenter;
     private ListPreference mShowBrightnessSlider;
+    private SwitchPreferenceCompat mMatrixxShowBrightness;
     private ListPreference mBrightnessSliderPosition;
+    private Preference mBrightnessSliderShape;
     private SwitchPreferenceCompat mBrightnessSliderHaptic;
     private SwitchPreferenceCompat mShowAutoBrightness;
-    private SystemSettingSwitchPreference mBrightnessSliderStyle;
-    private SystemSettingListPreference mBrightnessSliderShape;
     private SwitchPreferenceCompat mSingleQsTone;
     private Preference mDualTargetTileStyle;
     private SwitchPreferenceCompat mQsTileAlternateColor;
     private SystemSettingSwitchPreference mQsTileStyleMinimal;
     private SystemSettingSwitchPreference mQsTileStyleMinimalInvert;
     private SystemSettingSwitchPreference mQsUseModifiedTileSpacing;
-    private SystemSettingListPreference mQsTileShape;
     private SystemSettingListPreference mQsPanelStyle;
     private Preference mQsTileIconShape;
     private SystemSettingSwitchPreference mQsTileLabelHide;
@@ -97,21 +98,32 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        addPreferencesFromResource(R.xml.matrixx_settings_quicksettings);
-
         final Context context = getContext();
         final ContentResolver resolver = context.getContentResolver();
+        // Earlier versions saved this preference in Secure while the tiles read System.
+        if (Settings.System.getStringForUser(resolver, KEY_QS_DATA_USAGE_TILE,
+                UserHandle.USER_CURRENT) == null) {
+            final String previousValue = Settings.Secure.getStringForUser(resolver,
+                    KEY_QS_DATA_USAGE_TILE, UserHandle.USER_CURRENT);
+            if ("0".equals(previousValue) || "1".equals(previousValue)) {
+                Settings.System.putStringForUser(resolver, KEY_QS_DATA_USAGE_TILE,
+                        previousValue, UserHandle.USER_CURRENT);
+            }
+        }
+        addPreferencesFromResource(R.xml.matrixx_settings_quicksettings);
 
         PreferenceCategory brightnessCategory = (PreferenceCategory) findPreference(QS_BRIGHTNESS_CATEGORY);
         PreferenceCategory tileCategory = (PreferenceCategory) findPreference(QS_LAYOUT_CATEGORY);
 
         mShowBrightnessSlider = findPreference(KEY_SHOW_BRIGHTNESS_SLIDER);
         mShowBrightnessSlider.setOnPreferenceChangeListener(this);
-        boolean showSlider = LineageSettings.Secure.getIntForUser(resolver,
-                LineageSettings.Secure.QS_SHOW_BRIGHTNESS_SLIDER, 1, UserHandle.USER_CURRENT) > 0;
+        mMatrixxControlCenter = findPreference(KEY_MATRIXX_CONTROL_CENTER);
+        mMatrixxControlCenter.setOnPreferenceChangeListener(this);
+        mMatrixxShowBrightness = findPreference(KEY_MATRIXX_SHOW_BRIGHTNESS);
+        mMatrixxShowBrightness.setOnPreferenceChangeListener(this);
 
         mBrightnessSliderPosition = findPreference(KEY_BRIGHTNESS_SLIDER_POSITION);
-        mBrightnessSliderPosition.setEnabled(showSlider);
+        mBrightnessSliderShape = findPreference(KEY_BRIGHTNESS_SLIDER_SHAPE);
 
         mSingleQsTone = findPreference(KEY_SINGLE_QS_TONE);
         if (mSingleQsTone != null) {
@@ -135,7 +147,6 @@ public class QuickSettings extends SettingsPreferenceFragment implements
 
         mQsTileStyleMinimal = findPreference(KEY_QS_TILE_STYLE_MINIMAL);
         mQsTileStyleMinimalInvert = findPreference(KEY_QS_TILE_STYLE_MINIMAL_INVERT);
-        mQsTileShape = findPreference(KEY_QS_TILE_SHAPE);
 
         if (mQsTileStyleMinimal != null) {
             mQsTileStyleMinimal.setOnPreferenceChangeListener(this);
@@ -149,34 +160,25 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         mQsTileIconShape = findPreference(KEY_QS_TILE_ICON_SHAPE);
         mQsTileLabelHide = findPreference(KEY_QS_TILE_LABEL_HIDE);
 
-        updatePanelStyleDependencies();
-
-        mBrightnessSliderStyle = findPreference(KEY_BRIGHTNESS_SLIDER_STYLE);
-        mBrightnessSliderShape = findPreference(KEY_BRIGHTNESS_SLIDER_SHAPE);
-
-        if (mBrightnessSliderStyle != null) {
-            mBrightnessSliderStyle.setOnPreferenceChangeListener(this);
-            updateBrightnessSliderStyleDependencies();
-        }
+        updatePanelStyleDependencies(isPanelStyleClassic());
 
         mBrightnessSliderHaptic = findPreference(KEY_BRIGHTNESS_SLIDER_HAPTIC);
         boolean hapticAvailable = DeviceUtils.hasVibrator(context);
 
-        if (hapticAvailable) {
-            mBrightnessSliderHaptic.setEnabled(showSlider);
-        } else {
+        if (!hapticAvailable) {
             brightnessCategory.removePreference(mBrightnessSliderHaptic);
+            mBrightnessSliderHaptic = null;
         }
 
         mShowAutoBrightness = findPreference(KEY_SHOW_AUTO_BRIGHTNESS);
         boolean automaticAvailable = context.getResources().getBoolean(
                 com.android.internal.R.bool.config_automatic_brightness_available);
 
-        if (automaticAvailable) {
-            mShowAutoBrightness.setEnabled(showSlider);
-        } else {
+        if (!automaticAvailable) {
             brightnessCategory.removePreference(mShowAutoBrightness);
+            mShowAutoBrightness = null;
         }
+        updateBrightnessMode(mMatrixxControlCenter.isChecked());
 
         mQsCompactPlayer = (Preference) findPreference(KEY_QS_COMPACT_PLAYER);
         mQsCompactPlayer.setOnPreferenceChangeListener(this);
@@ -187,8 +189,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         return Settings.System.getInt(resolver, KEY_QS_PANEL_STYLE, 0) == 1;
     }
 
-    private void updatePanelStyleDependencies() {
-        boolean isClassic = isPanelStyleClassic();
+    private void updatePanelStyleDependencies(boolean isClassic) {
         boolean showClassicOffOptions = !isClassic;
 
         if (mQsTileStyleMinimal != null)
@@ -203,61 +204,49 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         if (mQsTileLabelHide != null)
             mQsTileLabelHide.setVisible(isClassic);
 
-        updateMinimalStyleDependencies(isClassic);
+        updateMinimalStyleDependencies(isClassic, mQsTileStyleMinimal != null
+                && mQsTileStyleMinimal.isChecked());
     }
 
-    private void updateMinimalStyleDependencies(boolean isClassic) {
-        if (mQsTileStyleMinimal == null) return;
-
-        ContentResolver resolver = getContext().getContentResolver();
-        boolean isMinimalEnabled = !isClassic &&
-                Settings.System.getInt(resolver, KEY_QS_TILE_STYLE_MINIMAL, 0) == 1;
+    private void updateMinimalStyleDependencies(boolean isClassic, boolean minimal) {
+        boolean isMinimalEnabled = !isClassic && minimal;
 
         if (mQsTileStyleMinimalInvert != null) {
             mQsTileStyleMinimalInvert.setVisible(isMinimalEnabled);
         }
 
-        if (mQsTileShape != null) {
-            mQsTileShape.setVisible(!isClassic && !isMinimalEnabled);
-        }
     }
 
-    private void updateBrightnessSliderStyleDependencies() {
-        if (mBrightnessSliderStyle == null) return;
+    private void updateBrightnessMode(boolean matrixxCenter) {
+        boolean showSlider = !"0".equals(mShowBrightnessSlider.getValue());
+        mMatrixxShowBrightness.setVisible(matrixxCenter);
+        mMatrixxShowBrightness.setChecked(showSlider);
+        mShowBrightnessSlider.setVisible(!matrixxCenter);
+        updateBrightnessControls(showSlider);
+    }
 
-        ContentResolver resolver = getContext().getContentResolver();
-        boolean isSliderStyleEnabled = Settings.System.getInt(resolver,
-                KEY_BRIGHTNESS_SLIDER_STYLE, 0) == 1;
-
-        if (mBrightnessSliderShape != null) {
-            mBrightnessSliderShape.setVisible(!isSliderStyleEnabled);
-        }
-
-        if (mShowAutoBrightness != null) {
-            boolean automaticAvailable = getContext().getResources().getBoolean(
-                    com.android.internal.R.bool.config_automatic_brightness_available);
-            if (automaticAvailable) {
-                mShowAutoBrightness.setVisible(!isSliderStyleEnabled);
-            }
-        }
+    private void updateBrightnessControls(boolean showSlider) {
+        mBrightnessSliderPosition.setEnabled(showSlider);
+        mBrightnessSliderShape.setEnabled(showSlider);
+        if (mBrightnessSliderHaptic != null) mBrightnessSliderHaptic.setEnabled(showSlider);
+        if (mShowAutoBrightness != null) mShowAutoBrightness.setEnabled(showSlider);
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        ContentResolver resolver = getContext().getContentResolver();
-
-        if (preference == mShowBrightnessSlider) {
-            int value = Integer.parseInt((String) newValue);
-            mBrightnessSliderPosition.setEnabled(value > 0);
-            if (mBrightnessSliderHaptic != null)
-                mBrightnessSliderHaptic.setEnabled(value > 0);
-            if (mShowAutoBrightness != null)
-                mShowAutoBrightness.setEnabled(value > 0);
-            updateBrightnessSliderStyleDependencies();
+        if (preference == mMatrixxControlCenter) {
+            updateBrightnessMode((Boolean) newValue);
+            return true;
+        } else if (preference == mMatrixxShowBrightness) {
+            boolean show = (Boolean) newValue;
+            mShowBrightnessSlider.setValue(show ? "1" : "0");
+            updateBrightnessControls(show);
+            return true;
+        } else if (preference == mShowBrightnessSlider) {
+            updateBrightnessControls(!"0".equals(newValue));
             return true;
         } else if (preference == mQsPanelStyle) {
-            updatePanelStyleDependencies();
-            SystemUtils.showSystemUiRestartDialog(getActivity());
+            updatePanelStyleDependencies("1".equals(newValue));
             return true;
         } else if (preference == mSingleQsTone) {
             SystemUtils.showSystemUiRestartDialog(getActivity());
@@ -272,15 +261,9 @@ public class QuickSettings extends SettingsPreferenceFragment implements
             SystemUtils.showSystemUiRestartDialog(getActivity());
             return true;
         } else if (preference == mQsUseModifiedTileSpacing) {
-            SystemUtils.showSystemUiRestartDialog(getActivity());
             return true;
         } else if (preference == mQsTileStyleMinimal) {
-            updateMinimalStyleDependencies(isPanelStyleClassic());
-            SystemUtils.showSystemUiRestartDialog(getActivity());
-            return true;
-        } else if (preference == mBrightnessSliderStyle) {
-            updateBrightnessSliderStyleDependencies();
-            SystemUtils.showSystemUiRestartDialog(getActivity());
+            updateMinimalStyleDependencies(isPanelStyleClassic(), (Boolean) newValue);
             return true;
         }
         return false;
@@ -328,11 +311,14 @@ public class QuickSettings extends SettingsPreferenceFragment implements
 
                     boolean isClassic = Settings.System.getInt(resolver,
                             KEY_QS_PANEL_STYLE, 0) == 1;
+                    boolean matrixxCenter = Settings.System.getIntForUser(resolver,
+                            KEY_MATRIXX_CONTROL_CENTER, 1, UserHandle.USER_CURRENT) != 0;
+                    keys.add(matrixxCenter ? KEY_SHOW_BRIGHTNESS_SLIDER
+                            : KEY_MATRIXX_SHOW_BRIGHTNESS);
 
                     if (isClassic) {
                         keys.add(KEY_QS_TILE_STYLE_MINIMAL);
                         keys.add(KEY_QS_TILE_STYLE_MINIMAL_INVERT);
-                        keys.add(KEY_QS_TILE_SHAPE);
                         keys.add(KEY_QS_USE_MODIFIED_TILE_SPACING);
                         keys.add(KEY_DUAL_TARGET_TILE_STYLE);
                     } else {
@@ -345,17 +331,6 @@ public class QuickSettings extends SettingsPreferenceFragment implements
                             keys.add(KEY_QS_TILE_STYLE_MINIMAL_INVERT);
                         }
 
-                        if (isMinimalEnabled) {
-                            keys.add(KEY_QS_TILE_SHAPE);
-                        }
-                    }
-
-                    boolean isSliderStyleEnabled = Settings.System.getInt(resolver,
-                            KEY_BRIGHTNESS_SLIDER_STYLE, 0) == 1;
-                    
-                    if (isSliderStyleEnabled) {
-                        keys.add(KEY_BRIGHTNESS_SLIDER_SHAPE);
-                        keys.add(KEY_SHOW_AUTO_BRIGHTNESS);
                     }
 
                     return keys;

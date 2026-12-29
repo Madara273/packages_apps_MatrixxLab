@@ -15,12 +15,10 @@
  */
 package com.matrixx.settings.fragments.quicksettings;
 
-import android.content.ContentResolver;
 import android.content.Context;
 import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
-import androidx.preference.Preference;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
@@ -34,6 +32,8 @@ import java.util.List;
 public class LayoutSettings extends SettingsPreferenceFragment {
 
     public static final String TAG = "LayoutSettings";
+    private static final String KEY_CLASSIC_ICON_SIZE = "qs_classic_tile_icon_size";
+    private static final String KEY_CLASSIC_ROW_SPACING = "qs_classic_tile_row_spacing";
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -42,8 +42,16 @@ public class LayoutSettings extends SettingsPreferenceFragment {
     }
 
     @Override
-    public boolean onPreferenceTreeClick(Preference preference) {
-        return super.onPreferenceTreeClick(preference);
+    public void onResume() {
+        super.onResume();
+        final boolean classic = usesClassicTiles(requireContext());
+        findPreference(KEY_CLASSIC_ICON_SIZE).setVisible(classic);
+        findPreference(KEY_CLASSIC_ROW_SPACING).setVisible(classic);
+    }
+
+    private static boolean usesClassicTiles(Context context) {
+        return Settings.System.getIntForUser(context.getContentResolver(),
+                "qs_panel_style", 0, UserHandle.USER_CURRENT) == 1;
     }
 
     @Override
@@ -55,5 +63,15 @@ public class LayoutSettings extends SettingsPreferenceFragment {
      * For search
      */
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new BaseSearchIndexProvider(R.xml.qs_layout_settings);
+            new BaseSearchIndexProvider(R.xml.qs_layout_settings) {
+                @Override
+                public List<String> getNonIndexableKeys(Context context) {
+                    final List<String> keys = super.getNonIndexableKeys(context);
+                    if (!usesClassicTiles(context)) {
+                        keys.add(KEY_CLASSIC_ICON_SIZE);
+                        keys.add(KEY_CLASSIC_ROW_SPACING);
+                    }
+                    return keys;
+                }
+            };
 }

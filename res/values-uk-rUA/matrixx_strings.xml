@@ -242,6 +242,9 @@
     <string name="statusbar_extra_padding_end_title">Кінцевий відступ</string>
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Інтерфейс</string>
+    <string name="qs_matrixx_panel_title">Центр керування Matrixx</string>
+    <string name="qs_matrixx_show_brightness_slider_title">Показувати повзунок яскравості</string>
+    <string name="qs_matrixx_panel_summary">Свайп униз: зліва сповіщення, справа швидкі налаштування</string>
     <!-- QS Header -->
     <string name="qs_header_image_title">Зображення заголовка</string>
     <string name="qs_header_image_summary">Виберіть фонове зображення заголовка швидких налаштувань</string>
@@ -387,6 +390,7 @@
     <!-- Brightness slider haptic feedback -->
     <string name="qs_brightness_slider_haptic_title">Тактильний відгук</string>
     <string name="qs_brightness_slider_haptic_summary">Використовувати вібровідгук під час зміни яскравості повзунком</string>
+    <string name="quick_settings_tile_haptic_title">Вібровідгук плиток</string>
     <string name="quick_settings_tile_haptic_summary">Використовувати вібровідгук при натисканні плиток швидких налаштувань</string>
     <!-- QS Tiles Shape -->
     <string name="quick_settings_layout_category_title">Макет плиток</string>
