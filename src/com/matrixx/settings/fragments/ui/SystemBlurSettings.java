@@ -205,13 +205,20 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
 
     private void updateRimStyleVisibility(int style) {
         final boolean directional = style == AxBlurCustomization.RIM_STYLE_DIRECTIONAL_GLASS;
+        final boolean soft = style == AxBlurCustomization.RIM_STYLE_SOFT_GLASS;
         for (String key : CLASSIC_RIM_KEYS) {
             final Preference pref = findPreference(key);
-            if (pref != null) pref.setVisible(!directional);
+            if (pref != null) {
+                pref.setVisible(soft ? AxBlurCustomization.RIM_EDGE_WIDTH.equals(key)
+                        : !directional);
+            }
         }
         for (String key : DIRECTIONAL_RIM_KEYS) {
             final Preference pref = findPreference(key);
-            if (pref != null) pref.setVisible(directional);
+            if (pref != null) {
+                pref.setVisible(directional
+                        || (soft && AxBlurCustomization.RIM_LIGHT_ANGLE.equals(key)));
+            }
         }
     }
 
@@ -287,6 +294,11 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
                     Math.round(rim.lightAngleRange * 100f),
                     formatDecimal(rim.glassEdgeWidthDp), formatDecimal(rim.glassEdgePower));
         }
+        if (rim.style == AxBlurCustomization.RIM_STYLE_SOFT_GLASS) {
+            return getString(R.string.system_blur_preview_soft_values,
+                    styleLabel, formatColorHex(rim.color), Math.round(rim.strength * 100f),
+                    Math.round(rim.lightAngleDeg), formatDecimal(rim.edgeWidthDp));
+        }
         return getString(R.string.system_blur_preview_classic_values,
                 styleLabel, formatColorHex(rim.color), Math.round(rim.strength * 100f),
                 Math.round(rim.topAlpha * 100f), Math.round(rim.bottomAlpha * 100f),
@@ -352,6 +364,11 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
                         .append(": ").append(formatDecimal(rim.glassEdgeWidthDp)).append(" dp\n")
                         .append(getString(R.string.system_blur_rim_glass_edge_pow_title))
                         .append(": ").append(formatDecimal(rim.glassEdgePower));
+            } else if (rim.style == AxBlurCustomization.RIM_STYLE_SOFT_GLASS) {
+                sb.append(getString(R.string.system_blur_rim_light_angle_title)).append(": ")
+                        .append(Math.round(rim.lightAngleDeg)).append("°\n")
+                        .append(getString(R.string.system_blur_rim_width_title)).append(": ")
+                        .append(formatDecimal(rim.edgeWidthDp)).append(" dp");
             } else {
                 sb.append(getString(R.string.system_blur_rim_top_title)).append(": ")
                         .append(Math.round(rim.topAlpha * 100f)).append("%\n")

@@ -1698,4 +1698,6 @@
     <string name="separate_app_sound_games_only_summary">Вмикати із запуском гри й вимикати після виходу</string>
     <string name="separate_app_sound_apps">Додатки, що грають із динаміка</string>
     <string name="separate_app_sound_footer">Коли підключено навушники або колонку, вибрані додатки грають із динаміка телефона, а решта – на підключеному пристрої. Обидва можуть грати одночасно.</string>
+    <string name="qs_tile_transparency_title">Прозорість плиток</string>
+    <string name="qs_tile_transparency_summary">Наскільки крізь плитки видно розмите тло. 0% — щільний тон</string>
 </resources>

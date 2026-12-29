@@ -63,5 +63,7 @@
     <string-array name="system_blur_rim_styles">
         <item>Класичне матове скло</item>
         <item>Скло зі спрямованим освітленням</item>
+        <item>М’яке скло</item>
     </string-array>
+    <string name="system_blur_preview_soft_values">%1$s · %2$s · сила %3$d%% · світло %4$d° · товщина %5$s dp</string>
 </resources>

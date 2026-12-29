@@ -183,6 +183,17 @@
             settings:units="%"
             android:defaultValue="12" />
 
+        <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
+            android:key="qs_tile_transparency"
+            android:title="@string/qs_tile_transparency_title"
+            android:icon="@drawable/ic_matrixx_blur_medium"
+            android:summary="@string/qs_tile_transparency_summary"
+            android:max="60"
+            settings:min="0"
+            settings:interval="1"
+            settings:units="%"
+            android:defaultValue="35" />
+
     </PreferenceCategory>
 
     <PreferenceCategory
