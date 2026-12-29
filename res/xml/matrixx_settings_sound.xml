@@ -69,6 +69,14 @@
         android:summary="@string/adaptive_playback_summary"
         android:fragment="com.matrixx.settings.fragments.sound.AdaptivePlayback" />
 
+    <!-- Multi Audio -->
+    <Preference
+        android:key="separate_app_sound_settings"
+        android:title="@string/separate_app_sound_title"
+        android:icon="@drawable/ic_matrixx_headphones"
+        android:summary="@string/separate_app_sound_summary"
+        android:fragment="com.matrixx.settings.fragments.sound.SeparateAppSoundSettings" />
+
     <!-- Edge scrolling intensity -->
     <PreferenceCategory
         android:key="haptics_settings_category"
