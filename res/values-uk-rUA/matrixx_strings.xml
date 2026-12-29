@@ -409,7 +409,7 @@
     <string name="qs_tile_label_hide_summary">Показувати лише значок плитки</string>
     <string name="qs_layout_columns_rows_title">Стовпці та рядки</string>
     <string name="qs_tile_active_color_darkening_title">Затемнення активних плиток</string>
-    <string name="qs_tile_active_color_darkening_summary">Налаштуйте затемнення; 0% залишає колір палітри без змін</string>
+    <string name="qs_tile_active_color_darkening_summary">0% — без затемнення</string>
     <string name="qs_layout_columns_rows_summary">Налаштування кількості стовпців і рядків ШН</string>
     <string name="qs_layout_columns_rows_footer_text">Кількість рядків ШН має бути не меншою за кількість рядків QQS. Для круглих або квадратних плиток рекомендується використовувати більше стовпців.</string>
     <string name="qs_columns_portrait_title">Стовпці (портретна орієнтація)</string>
