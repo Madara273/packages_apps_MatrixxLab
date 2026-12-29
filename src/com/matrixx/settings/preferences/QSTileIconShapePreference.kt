@@ -40,10 +40,20 @@ class QSTileIconShapePreference @JvmOverloads constructor(
     private var dialog: AlertDialog? = null
     private var recyclerView: RecyclerView? = null
 
+    // The card style has a choice of its own, and its first entry keeps the usual look.
+    private val isCard: Boolean
+        get() = key == CARD_SETTING_KEY
+
+    private val settingKey: String
+        get() = if (isCard) CARD_SETTING_KEY else SETTING_KEY
+
     private val entries: Array<String> =
+        (if (isCard) arrayOf(context.getString(R.string.qs_card_tile_shape_default))
+            else emptyArray<String>()) +
         context.resources.getStringArray(R.array.qs_tile_icon_shape_entries)
 
     private val entryValues: Array<String> =
+        (if (isCard) arrayOf(CARD_DEFAULT) else emptyArray<String>()) +
         context.resources.getStringArray(R.array.qs_tile_icon_shape_values)
 
     override fun onAttachedToHierarchy(preferenceManager: PreferenceManager) {
@@ -101,8 +111,9 @@ class QSTileIconShapePreference @JvmOverloads constructor(
     private fun getCurrentShapeKey(): String {
         val raw = Settings.System.getString(
             context.contentResolver,
-            SETTING_KEY
+            settingKey
         )
+        if (isCard && (raw == null || !QSTileIconShapes.isKnownKey(raw))) return CARD_DEFAULT
         return if (raw != null && QSTileIconShapes.isKnownKey(raw)) raw else QSTileIconShapes.DEFAULT_KEY
     }
 
@@ -115,7 +126,8 @@ class QSTileIconShapePreference @JvmOverloads constructor(
     }
 
     private fun createPreviewDrawable(shapeKey: String): Drawable {
-        val pathData = QSTileIconShapes.pathForKey(shapeKey)
+        val pathData = QSTileIconShapes.pathForKey(
+            if (shapeKey == CARD_DEFAULT) "rounded_rect" else shapeKey)
         return TileIconShapePreviewDrawable(pathData, getThemeIconColor())
     }
 
@@ -204,7 +216,7 @@ class QSTileIconShapePreference @JvmOverloads constructor(
 
                 Settings.System.putString(
                     context.contentResolver,
-                    SETTING_KEY,
+                    settingKey,
                     shapeKey
                 )
 
@@ -271,6 +283,8 @@ class QSTileIconShapePreference @JvmOverloads constructor(
 
     companion object {
         private const val SETTING_KEY = "qs_tile_icon_shape"
+        private const val CARD_SETTING_KEY = "qs_card_tile_icon_shape"
+        private const val CARD_DEFAULT = "default"
         private const val DIALOG_MAX_WIDTH_DP = 320
         private const val DIALOG_MAX_WIDTH_DP_LANDSCAPE = 640
     }

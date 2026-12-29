@@ -1504,6 +1504,8 @@
     <string name="qs_panel_style_title">Стиль панелі QS</string>
     <string name="qs_panel_style_card">Стиль картки</string>
     <string name="qs_panel_style_classic">Класичний стиль</string>
+    <string name="qs_card_tile_shape_title">Форма малих плиток</string>
+    <string name="qs_card_tile_shape_default">Як завжди</string>
     <string name="shape_circle">Коло</string>
     <string name="shape_square">Квадрат</string>
     <string name="shape_four_sided_cookie">4-кутна форма</string>

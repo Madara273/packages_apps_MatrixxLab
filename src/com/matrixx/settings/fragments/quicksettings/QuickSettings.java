@@ -74,6 +74,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private static final String KEY_QS_USE_MODIFIED_TILE_SPACING = "qs_use_modified_tile_spacing";
     private static final String KEY_QS_PANEL_STYLE = "qs_panel_style";
     private static final String KEY_QS_TILE_ICON_SHAPE = "qs_tile_icon_shape";
+    private static final String KEY_QS_CARD_TILE_ICON_SHAPE = "qs_card_tile_icon_shape";
     private static final String KEY_QS_TILE_LABEL_HIDE = "qs_tile_label_hide";
 
     private Preference mQsCompactPlayer;
@@ -92,6 +93,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
     private SystemSettingSwitchPreference mQsUseModifiedTileSpacing;
     private SystemSettingListPreference mQsPanelStyle;
     private Preference mQsTileIconShape;
+    private Preference mQsCardTileIconShape;
     private SystemSettingSwitchPreference mQsTileLabelHide;
 
     @Override
@@ -158,6 +160,7 @@ public class QuickSettings extends SettingsPreferenceFragment implements
         }
 
         mQsTileIconShape = findPreference(KEY_QS_TILE_ICON_SHAPE);
+        mQsCardTileIconShape = findPreference(KEY_QS_CARD_TILE_ICON_SHAPE);
         mQsTileLabelHide = findPreference(KEY_QS_TILE_LABEL_HIDE);
 
         updatePanelStyleDependencies(isPanelStyleClassic());
@@ -201,6 +204,8 @@ public class QuickSettings extends SettingsPreferenceFragment implements
 
         if (mQsTileIconShape != null)
             mQsTileIconShape.setVisible(isClassic);
+        if (mQsCardTileIconShape != null)
+            mQsCardTileIconShape.setVisible(!isClassic);
         if (mQsTileLabelHide != null)
             mQsTileLabelHide.setVisible(isClassic);
 

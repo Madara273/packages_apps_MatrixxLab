@@ -202,6 +202,11 @@
             android:title="@string/quick_settings_tile_shape_title"
             android:icon="@drawable/ic_matrixx_category" />
 
+        <com.matrixx.settings.preferences.QSTileIconShapePreference
+            android:key="qs_card_tile_icon_shape"
+            android:title="@string/qs_card_tile_shape_title"
+            android:icon="@drawable/ic_matrixx_category" />
+
         <com.matrixx.settings.preferences.SystemSettingSwitchPreference
             android:key="qs_tile_label_hide"
             android:title="@string/qs_tile_label_hide_title"
