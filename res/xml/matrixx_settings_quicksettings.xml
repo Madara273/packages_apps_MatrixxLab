@@ -158,6 +158,31 @@
             android:summary="@string/qs_tile_alternate_color_summary"
             android:defaultValue="false" />
 
+        <com.matrixx.settings.preferences.SystemSettingSwitchPreference
+            android:key="qs_tile_custom_color_enabled"
+            android:title="@string/qs_tile_custom_color_enabled_title"
+            android:icon="@drawable/ic_matrixx_colors"
+            android:summary="@string/qs_tile_custom_color_enabled_summary"
+            android:defaultValue="false" />
+
+        <com.matrixx.settings.preferences.colorpicker.SystemSettingColorPickerPreference
+            android:key="qs_tile_custom_color"
+            android:title="@string/qs_tile_custom_color_title"
+            android:icon="@drawable/ic_matrixx_format_color_fill"
+            android:dependency="qs_tile_custom_color_enabled"
+            android:defaultValue="#3a6ea5" />
+
+        <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
+            android:key="qs_tile_active_color_darkening"
+            android:title="@string/qs_tile_active_color_darkening_title"
+            android:icon="@drawable/ic_matrixx_backlight_high_off"
+            android:summary="@string/qs_tile_active_color_darkening_summary"
+            android:max="80"
+            settings:min="0"
+            settings:interval="1"
+            settings:units="%"
+            android:defaultValue="12" />
+
     </PreferenceCategory>
 
     <PreferenceCategory

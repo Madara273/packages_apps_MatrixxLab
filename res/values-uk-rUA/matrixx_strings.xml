@@ -916,6 +916,9 @@
     <!-- QS tile alternate color -->
     <string name="qs_tile_alternate_color_title">Альтернативний колір QS плиток</string>
     <string name="qs_tile_alternate_color_summary">Використовувати стару кольорову схему плиток</string>
+    <string name="qs_tile_custom_color_enabled_title">Власний колір плиток</string>
+    <string name="qs_tile_custom_color_enabled_summary">Свій колір активних плиток замість кольору шпалер</string>
+    <string name="qs_tile_custom_color_title">Колір плиток</string>
     <!-- No storage restrict -->
     <string name="no_storage_restrict_title">Без обмежень сховища</string>
     <string name="no_storage_restrict_summary">Прибирає обмеження доступу до файлів через SAF (ризик приватності)</string>

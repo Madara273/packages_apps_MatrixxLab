@@ -1097,6 +1097,9 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <!-- QS tile alternate color -->
     <string name="qs_tile_alternate_color_title">Alternate QS tile color</string>
     <string name="qs_tile_alternate_color_summary">Use pre-qpr color for QS tiles</string>
+    <string name="qs_tile_custom_color_enabled_title">Custom tile color</string>
+    <string name="qs_tile_custom_color_enabled_summary">Use your own color for active tiles instead of the wallpaper color</string>
+    <string name="qs_tile_custom_color_title">Tile color</string>
 
     <!-- No storage restrict -->
     <string name="no_storage_restrict_title">No storage restrict</string>
