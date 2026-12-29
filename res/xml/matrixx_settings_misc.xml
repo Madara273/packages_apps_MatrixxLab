@@ -137,7 +137,7 @@
             android:dialogTitle="@string/screen_off_animation_title"
             android:entries="@array/screen_off_animation_entries"
             android:entryValues="@array/screen_off_animation_values"
-            android:defaultValue="0" />
+            android:defaultValue="1" />
 
         <!-- Three fingers swipe action -->
         <ListPreference
