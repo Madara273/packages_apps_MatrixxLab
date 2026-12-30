@@ -10,6 +10,8 @@ import android.app.ActivityManager
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.Looper
+import android.os.Handler
 import android.provider.Settings
 import android.util.Log
 import android.widget.Toast
@@ -89,6 +91,16 @@ class PlayIntegrityFix : SettingsPreferenceFragment() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         addPreferencesFromResource(R.xml.play_integrity_fix)
+
+        findPreference<Preference>(PIF_ENABLED_KEY)?.setOnPreferenceChangeListener { _, _ ->
+            // The apps read the configuration when they start, so let them start again.
+            val am = requireContext().getSystemService(ActivityManager::class.java)
+            Handler(Looper.getMainLooper()).postDelayed({
+                listOf(VENDING_PACKAGE, DROIDGUARD_PACKAGE, GMS_PACKAGE, GMS_PERSISTENT_PACKAGE)
+                    .forEach { am.forceStopPackage(it) }
+            }, 500)
+            true
+        }
 
         findPreference<Preference>("pif_fetch_beta")?.setOnPreferenceClickListener {
             showChannelSelectionDialog()
