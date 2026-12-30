@@ -71,14 +71,6 @@
             android:summary="@string/no_storage_restrict_summary"
             android:defaultValue="false"/>
 
-        <!-- Unlimit screenrecord -->
-        <com.matrixx.settings.preferences.SystemSettingSwitchPreference
-            android:key="unlimit_screenrecord"
-            android:title="@string/miscellaneous_unlimit_screenrecord_title"
-            android:icon="@drawable/ic_matrixx_screen_record"
-            android:summary="@string/miscellaneous_unlimit_screenrecord_summary"
-            android:defaultValue="false" />
-
         <!-- Block PairIP license activity -->
         <com.matrixx.settings.preferences.SystemPropertySwitchPreference
             android:key="persist.sys.pairip.activity.block"

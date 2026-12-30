@@ -26,11 +26,4 @@
         android:summary="@string/status_bar_lyric_summary"
         android:defaultValue="false"/>
 
-    <com.matrixx.settings.preferences.SystemPropertySwitchPreference
-        android:key="persist.sys.disguise_props_for_music_app"
-        android:title="@string/disguise_props_for_music_app_title"
-        android:icon="@drawable/ic_matrixx_apps_outage"
-        android:summary="@string/disguise_props_for_music_app_summary"
-        android:dependency="status_bar_show_lyric"
-        android:defaultValue="false"/>
 </PreferenceScreen>

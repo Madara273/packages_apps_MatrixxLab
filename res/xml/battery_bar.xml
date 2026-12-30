@@ -68,7 +68,7 @@
         android:dependency="statusbar_battery_bar" />
 
     <com.matrixx.settings.preferences.colorpicker.SystemSettingColorPickerPreference
-        android:key="statusbar_battery_bar_battery_low_color_warning"
+        android:key="statusbar_battery_bar_battery_low_color"
         android:title="@string/battery_bar_battery_low_color"
         android:icon="@drawable/ic_matrixx_battery_0_bar"
         android:defaultValue="0xfff90028"
@@ -80,13 +80,6 @@
         android:icon="@drawable/ic_matrixx_battery_charging_20_2"
         android:defaultValue="true"
         android:dependency="statusbar_battery_bar" />
-
-    <com.matrixx.settings.preferences.colorpicker.SystemSettingColorPickerPreference
-        android:key="statusbar_battery_bar_animate_color"
-        android:title="@string/battery_bar_animate_color"
-        android:icon="@drawable/ic_matrixx_battery_charging_30_2"
-        android:defaultValue="0xffff2200"
-        android:dependency="statusbar_battery_bar_animate" />
 
     <com.matrixx.settings.preferences.SystemSettingSwitchPreference
         android:key="statusbar_battery_bar_enable_charging_color"
@@ -101,27 +94,5 @@
         android:icon="@drawable/ic_matrixx_battery_charging_20"
         android:defaultValue="0xffffc90f"
         android:dependency="statusbar_battery_bar_enable_charging_color" />
-
-    <com.matrixx.settings.preferences.SystemSettingSwitchPreference
-        android:key="statusbar_battery_bar_use_gradient_color"
-        android:title="@string/battery_bar_use_gradient_color"
-        android:icon="@drawable/ic_matrixx_battery_6_bar"
-        android:summary="@string/battery_bar_gradient_color_summary"
-        android:defaultValue="false"
-        android:dependency="statusbar_battery_bar" />
-
-    <com.matrixx.settings.preferences.colorpicker.SystemSettingColorPickerPreference
-        android:key="statusbar_battery_bar_low_color"
-        android:title="@string/battery_bar_low_color"
-        android:icon="@drawable/ic_matrixx_battery_android_alert"
-        android:defaultValue="0xffff4400"
-        android:dependency="statusbar_battery_bar_use_gradient_color" />
-
-    <com.matrixx.settings.preferences.colorpicker.SystemSettingColorPickerPreference
-        android:key="statusbar_battery_bar_high_color"
-        android:title="@string/battery_bar_high_color"
-        android:icon="@drawable/ic_matrixx_battery_android_full"
-        android:defaultValue="0xff99CC00"
-        android:dependency="statusbar_battery_bar_use_gradient_color" />
 
 </PreferenceScreen>

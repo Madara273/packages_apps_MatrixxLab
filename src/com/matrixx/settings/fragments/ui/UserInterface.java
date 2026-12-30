@@ -29,9 +29,7 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
 import com.matrixx.settings.preferences.SystemSettingListPreference;
-import com.matrixx.settings.preferences.SystemPropertySwitchPreference;
 import com.android.internal.util.matrixx.ThemeUtils;
-import com.android.internal.util.matrixx.SystemRestartUtils;
 
 import java.util.List;
 
@@ -42,11 +40,9 @@ public class UserInterface extends SettingsPreferenceFragment
     public static final String TAG = "UserInterface";
 
     private static final String KEY_FONT_SETTINGS = "font_settings";
-    private static final String SYS_ANI_OVERRIDE_ENABLED = "persist.sys.activity_anim_perf_override";
 
     private Preference mFontSettingsPref;
     private ThemeUtils mThemeUtils;
-    private SystemPropertySwitchPreference mAniOverrideEnabled;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -57,22 +53,10 @@ public class UserInterface extends SettingsPreferenceFragment
         mThemeUtils = ThemeUtils.getInstance(getActivity());
 
         mFontSettingsPref = findPreference(KEY_FONT_SETTINGS);
-      
-        mAniOverrideEnabled = (SystemPropertySwitchPreference) findPreference(SYS_ANI_OVERRIDE_ENABLED);
-        mAniOverrideEnabled.setOnPreferenceChangeListener(this);
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
-        final Context context = getContext();
-        final ContentResolver resolver = context.getContentResolver();
-        int value = 0;
-
-        if (preference == mAniOverrideEnabled) {
-            SystemRestartUtils.showSystemRestartDialog(getContext());
-            return true;
-        }
-
         return false;
     }
 
