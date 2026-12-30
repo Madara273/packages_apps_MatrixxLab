@@ -74,6 +74,14 @@
             android:summary="@string/qs_compact_media_player_mode_summary"
             android:defaultValue="true" />
 
+        <com.matrixx.settings.preferences.SystemSettingListPreference
+            android:key="qs_matrixx_media_style"
+            android:title="@string/qs_matrixx_media_style_title"
+            android:icon="@drawable/ic_matrixx_music_note"
+            android:entries="@array/qs_matrixx_media_style_entries"
+            android:entryValues="@array/qs_matrixx_media_style_values"
+            android:defaultValue="1" />
+
         <com.matrixx.settings.preferences.OverlaySwitchPreference
             android:key="com.android.system.qs.qsmedia"
             android:title="@string/qs_media_stock_title"

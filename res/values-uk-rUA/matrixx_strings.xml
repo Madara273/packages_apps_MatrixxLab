@@ -792,6 +792,9 @@
     <!-- Compact QS Media Player-->
     <string name="qs_compact_media_player_mode_title">Компактний медіаплеєр QS</string>
     <string name="qs_compact_media_player_mode_summary">Увімкнення компактного режиму медіаплеєра в швидких налаштуваннях</string>
+    <string name="qs_matrixx_media_style_title">Вигляд плеєра</string>
+    <string name="qs_matrixx_media_style_cover">Обкладинка</string>
+    <string name="qs_matrixx_media_style_tile">Плитка</string>
     <string name="qs_media_stock_title">Стандартний медіаплеєр QS</string>
     <string name="qs_media_stock_summary">Увімкнення стандартного великого медіаплеєра QS</string>
     <!-- Wallpaper Glymps -->
