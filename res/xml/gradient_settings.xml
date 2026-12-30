@@ -58,13 +58,13 @@
             android:key="custom_gradient_start_color"
             android:title="@string/custom_gradient_start_color_title"
             android:icon="@drawable/ic_matrixx_format_paint"
-            android:defaultValue="#ff0000" />
+            android:defaultValue="0xff4c8dff" />
 
         <com.matrixx.settings.preferences.colorpicker.SystemSettingColorPickerPreference
             android:key="custom_gradient_end_color"
             android:title="@string/custom_gradient_end_color_title"
             android:icon="@drawable/ic_matrixx_format_color_reset"
-            android:defaultValue="#ff0000" />
+            android:defaultValue="0xffc06bff" />
     </PreferenceCategory>
 
 </PreferenceScreen>

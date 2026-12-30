@@ -28,6 +28,7 @@ class GradientSettings : SettingsPreferenceFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        clearOldDefaultColors()
         addPreferencesFromResource(R.xml.gradient_settings)
 
         colorModePref = findPreference(KEY_CUSTOM_GRADIENT_COLOR_MODE)!!
@@ -48,6 +49,19 @@ class GradientSettings : SettingsPreferenceFragment() {
         syncCustomColorPrefsFromSetting()
     }
 
+    /** Both colors used to be stored as the same red as soon as this screen was opened. */
+    private fun clearOldDefaultColors() {
+        val keys = listOf(KEY_CUSTOM_GRADIENT_START_COLOR, KEY_CUSTOM_GRADIENT_END_COLOR)
+        val isOldDefault = keys.all {
+            Settings.System.getIntForUser(resolver, it, 0, UserHandle.USER_CURRENT) == OLD_DEFAULT
+        }
+        if (isOldDefault) {
+            keys.forEach {
+                Settings.System.putStringForUser(resolver, it, null, UserHandle.USER_CURRENT)
+            }
+        }
+    }
+
     private fun syncCustomColorPrefsFromSetting() {
         val mode = Settings.System.getIntForUser(
             resolver, Settings.System.CUSTOM_GRADIENT_COLOR_MODE, 0,
@@ -66,6 +80,7 @@ class GradientSettings : SettingsPreferenceFragment() {
     }
 
     companion object {
+        private const val OLD_DEFAULT = 0xffff0000.toInt()
         private const val KEY_CUSTOM_GRADIENT_COLOR_MODE = "custom_gradient_color_mode"
         private const val KEY_CUSTOM_GRADIENT_START_COLOR = "custom_gradient_start_color"
         private const val KEY_CUSTOM_GRADIENT_END_COLOR = "custom_gradient_end_color"
