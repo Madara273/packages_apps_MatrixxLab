@@ -108,6 +108,11 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
                     updateRimStyleVisibility(Integer.parseInt((String) value));
                     return true;
                 });
+        findPreference(AxBlurCustomization.RIM_COLOR).setOnPreferenceChangeListener(
+                (preference, value) -> {
+                    updateRimColorSummary((Integer) value);
+                    return true;
+                });
     }
 
     @Override
@@ -222,6 +227,21 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
         }
     }
 
+    /** The default color stands for the accent of the wallpaper, except with the other styles. */
+    private void updateRimColorSummary(int color) {
+        final Preference pref = findPreference(AxBlurCustomization.RIM_COLOR);
+        if (pref == null) return;
+        final boolean accent = color == AxBlurCustomization.DEFAULT_RIM_COLOR
+                && Settings.Global.getInt(requireContext().getContentResolver(),
+                        AxBlurCustomization.RIM_STYLE, AxBlurCustomization.DEFAULT_RIM_STYLE)
+                                == AxBlurCustomization.RIM_STYLE_SOFT_GLASS;
+        if (accent) {
+            pref.setSummary(R.string.system_blur_rim_color_accent);
+        } else {
+            pref.setSummary(ColorPickerPreference.convertToARGB(color));
+        }
+    }
+
     private void updateBackdropToggleLabel() {
         if (mBackdropToggle == null) return;
         mBackdropToggle.setText(mLightBackdrop
@@ -242,6 +262,8 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
 
         updateRimStyleVisibility(Settings.Global.getInt(context.getContentResolver(),
                 AxBlurCustomization.RIM_STYLE, AxBlurCustomization.DEFAULT_RIM_STYLE));
+        updateRimColorSummary(Settings.Global.getInt(context.getContentResolver(),
+                AxBlurCustomization.RIM_COLOR, AxBlurCustomization.DEFAULT_RIM_COLOR));
         mPreviewView.setPreviewState(state, effectiveRadiusPx);
         mHeaderSummary.setText(buildHeaderSummary(context, state, effectiveRadiusPx, blurDisabled));
         mValuesSummary.setText(buildRimValuesSummary(state));

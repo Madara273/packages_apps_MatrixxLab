@@ -20,6 +20,7 @@
     <string name="system_blur_rim_summary">Додати м’яке підсвічування країв розмитих елементів системи та лаунчера</string>
     <string name="system_blur_rim_style_title">Стиль контуру</string>
     <string name="system_blur_rim_color_title">Колір контуру</string>
+    <string name="system_blur_rim_color_accent">Як у шпалер</string>
     <string name="system_blur_rim_strength_title">Загальна яскравість</string>
     <string name="system_blur_rim_top_title">Яскравість верхнього краю</string>
     <string name="system_blur_rim_bottom_title">Яскравість нижнього краю</string>

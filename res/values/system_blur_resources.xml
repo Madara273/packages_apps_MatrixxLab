@@ -22,6 +22,7 @@
     <string name="system_blur_rim_summary">Add soft edge highlights to system and launcher blur surfaces</string>
     <string name="system_blur_rim_style_title">Rim style</string>
     <string name="system_blur_rim_color_title">Rim color</string>
+    <string name="system_blur_rim_color_accent">Follows the wallpaper</string>
     <string name="system_blur_rim_strength_title">Overall brightness</string>
     <string name="system_blur_rim_top_title">Top edge brightness</string>
     <string name="system_blur_rim_bottom_title">Bottom edge brightness</string>
