@@ -532,6 +532,8 @@
     <string name="power_off_verify_title">Підтвердження вимкнення</string>
     <!-- Power menu -->
     <string name="power_menu_title">Меню живлення</string>
+    <string name="power_menu_confirmation_title">Підтверджувати вимкнення й перезавантаження</string>
+    <string name="power_menu_confirmation_summary">Повзунок підтвердження в меню живлення. Якщо вимкнути, телефон вимкнеться або перезавантажиться одразу після дотику</string>
     <string name="power_menu_actions_title">Дії</string>
     <string name="power_menu_actions_summary">Оберіть дії, які будуть відображатися</string>
     <string name="power_menu_screenshot_title">Знімок екрана</string>

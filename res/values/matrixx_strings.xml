@@ -597,6 +597,8 @@
 
     <!-- Power menu -->
     <string name="power_menu_title">Power menu</string>
+    <string name="power_menu_confirmation_title">Confirm power off and restart</string>
+    <string name="power_menu_confirmation_summary">Slide to confirm in the power menu. When off, the phone powers off or restarts right after a tap</string>
     <string name="power_menu_actions_title">Actions</string>
     <string name="power_menu_actions_summary">Choose which actions are displayed</string>
     <string name="power_menu_screenshot_title">Screenshot</string>
