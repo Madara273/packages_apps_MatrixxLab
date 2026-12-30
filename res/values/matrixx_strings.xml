@@ -314,7 +314,12 @@
 
     <!-- UDFPS settings -->
     <string name="udfps_cust_title">UDFPS icon and animation</string>
-    <string name="udfps_cust_summary">Customize fingerprint icon and animation</string>
+    <string name="udfps_cust_summary">Adjust the size and position, or set your own picture</string>
+    <string name="udfps_theme_store_title">Icons and animations</string>
+    <string name="udfps_theme_store_summary">Choose them in AX Theme Store</string>
+    <string name="udfps_reset_title">Reset</string>
+    <string name="udfps_reset_summary">Return the standard icon and turn off the animation</string>
+    <string name="udfps_reset_done">The standard icon is back</string>
     <string name="udfps_custom_title">UDFPS customization</string>
     <string name="udfps_icon_picker_title">UDFPS prebuilt icon</string>
     <string name="udfps_icon_picker_summary">Choose your favorite fingerprint icon</string>

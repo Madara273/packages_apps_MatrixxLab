@@ -4,21 +4,16 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/udfps_cust_title">
 
-    <com.matrixx.settings.preferences.SystemSettingListPreference
-        android:key="udfps_icon_type"
-        android:title="@string/udfps_icon_type_title"
-        android:icon="@drawable/ic_matrixx_gesture"
-        android:summary="%s"
-        android:entries="@array/udfps_icon_type_entries"
-        android:entryValues="@array/udfps_icon_type_values"
-        android:defaultValue="0" />
-
     <Preference
-        android:key="udfps_icon_picker"
-        android:title="@string/udfps_icon_picker_title"
-        android:icon="@drawable/ic_matrixx_pan_tool_alt"
-        android:summary="@string/udfps_icon_picker_summary"
-        android:fragment="com.matrixx.settings.fragments.lockscreen.UdfpsIconPicker" />
+        android:key="udfps_theme_store"
+        android:title="@string/udfps_theme_store_title"
+        android:icon="@drawable/ic_matrixx_gesture"
+        android:summary="@string/udfps_theme_store_summary">
+        <intent
+            android:action="android.intent.action.MAIN"
+            android:targetPackage="com.android.axion.axthemestore"
+            android:targetClass="com.android.axion.axthemestore.MainActivity" />
+    </Preference>
 
     <Preference
         android:key="udfps_custom_icon_select"
@@ -27,11 +22,10 @@
         android:summary="@string/udfps_custom_icon_select_summary" />
 
     <Preference
-        android:key="udfps_recognizing_animation_preview"
-        android:title="@string/udfps_recog_animation_effect_title"
-        android:icon="@drawable/ic_matrixx_motion_play"
-        android:summary="@string/udfps_recog_animation_effect_summary"
-        android:fragment="com.matrixx.settings.fragments.lockscreen.UdfpsAnimation" />
+        android:key="udfps_reset"
+        android:title="@string/udfps_reset_title"
+        android:icon="@drawable/ic_matrixx_format_color_reset"
+        android:summary="@string/udfps_reset_summary" />
 
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="udfps_anim_size"
@@ -42,8 +36,7 @@
         android:min="10"
         android:defaultValue="50"
         settings:interval="1"
-        settings:units="%"
-        android:dependency="udfps_recognizing_animation_preview" />
+        settings:units="%" />
 
     <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
         android:key="udfps_anim_offset"
@@ -54,13 +47,6 @@
         settings:min="-50"
         android:defaultValue="0"
         settings:interval="1"
-        settings:units="dp"
-        android:dependency="udfps_recognizing_animation_preview" />
+        settings:units="dp" />
 
-    <com.android.settingslib.widget.FooterPreference
-        android:key="udfps_custom_footer"
-        android:title="@string/udfps_custom_footer_text"
-        android:selectable="false"
-        settings:searchable="false" />
-        
 </PreferenceScreen>

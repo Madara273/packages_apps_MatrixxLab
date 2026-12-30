@@ -288,7 +288,12 @@
     <string name="lockscreen_enable_power_menu_summary">Дозволити доступ до меню живлення на захищеному екрані блокування</string>
     <!-- UDFPS settings -->
     <string name="udfps_cust_title">Іконка та анімація UDFPS</string>
-    <string name="udfps_cust_summary">Налаштування іконки та анімації відбитка пальця</string>
+    <string name="udfps_cust_summary">Розмір і розташування анімації, власна картинка</string>
+    <string name="udfps_theme_store_title">Іконки й анімації</string>
+    <string name="udfps_theme_store_summary">Вибрати в AX Theme Store</string>
+    <string name="udfps_reset_title">Скинути</string>
+    <string name="udfps_reset_summary">Повернути стандартну іконку й вимкнути анімацію</string>
+    <string name="udfps_reset_done">Стандартну іконку повернуто</string>
     <string name="udfps_custom_title">Налаштування UDFPS</string>
     <string name="udfps_icon_picker_title">Вбудована іконка UDFPS</string>
     <string name="udfps_icon_picker_summary">Виберіть улюблену іконку відбитка пальця</string>

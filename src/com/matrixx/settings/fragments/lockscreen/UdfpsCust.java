@@ -18,8 +18,8 @@ package com.matrixx.settings.fragments.lockscreen;
 
 import android.app.Activity;
 import android.content.ContentResolver;
-import android.content.Context;
 import android.content.Intent;
+import android.content.res.ThemeEngine;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.UserHandle;
@@ -28,9 +28,7 @@ import android.provider.Settings;
 import android.util.Log;
 import android.widget.Toast;
 
-import androidx.preference.ListPreference;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceScreen;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
@@ -38,108 +36,104 @@ import com.android.settings.SettingsPreferenceFragment;
 
 import com.matrixx.settings.utils.UDFPSUtils;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.File;
 
-public class UdfpsCust extends SettingsPreferenceFragment implements
-        Preference.OnPreferenceChangeListener {
+/** Icons and animations come from AX Theme Store; only what the store cannot do is here. */
+public class UdfpsCust extends SettingsPreferenceFragment {
 
     private static final String TAG = "UdfpsCust";
 
-    private static final String UDFPS_ICON_TYPE = "udfps_icon_type";
-    private static final String UDFPS_ICON = "udfps_icon";
     private static final String UDFPS_CUSTOM_ICON_SELECT = "udfps_custom_icon_select";
+    private static final String UDFPS_RESET = "udfps_reset";
+
+    private static final String STORE_ICON = "android.theme.customization.udfps_icon";
+    private static final String STORE_ANIMATION = "android.theme.customization.udfps_animation";
 
     private static final int REQUEST_PICK_UDFPS_ICON = 10003;
     private static final int ICON_TYPE_PREBUILT = 0;
     private static final int ICON_TYPE_CUSTOM = 1;
 
-    private ListPreference mUdfpsIconType;
-    private Preference mUdfpsIcon;
     private Preference mUdfpsCustomIconSelect;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.matrixx_settings_udfps_custom);
-
-        final ContentResolver resolver = getActivity().getContentResolver();
-        initUdfpsIconPicker(resolver);
-    }
-
-    private void initUdfpsIconPicker(ContentResolver resolver) {
-        mUdfpsIconType = findPreference(UDFPS_ICON_TYPE);
-        if (mUdfpsIconType != null) {
-            int iconType = Settings.System.getIntForUser(resolver,
-                    Settings.System.UDFPS_ICON_TYPE, ICON_TYPE_PREBUILT,
-                    UserHandle.USER_CURRENT);
-            mUdfpsIconType.setValue(String.valueOf(iconType));
-            mUdfpsIconType.setSummary(mUdfpsIconType.getEntry());
-            mUdfpsIconType.setOnPreferenceChangeListener(this);
-        }
-
-        mUdfpsIcon = findPreference(UDFPS_ICON);
         mUdfpsCustomIconSelect = findPreference(UDFPS_CUSTOM_ICON_SELECT);
-
-        int currentIconType = Settings.System.getIntForUser(resolver,
-                Settings.System.UDFPS_ICON_TYPE, ICON_TYPE_PREBUILT,
-                UserHandle.USER_CURRENT);
-        updateUdfpsPreferencesForIconType(currentIconType);
-    }
-
-    private void updateUdfpsPreferencesForIconType(int iconType) {
-        boolean isPrebuilt = iconType == ICON_TYPE_PREBUILT;
-        boolean isCustom = iconType == ICON_TYPE_CUSTOM;
-
-        if (mUdfpsIcon != null) {
-            mUdfpsIcon.setEnabled(isPrebuilt);
-        }
-
-        if (mUdfpsCustomIconSelect != null) {
-            mUdfpsCustomIconSelect.setEnabled(isCustom);
-            if (isCustom) {
-                String customPath = Settings.System.getStringForUser(
-                        getActivity().getContentResolver(),
-                        Settings.System.UDFPS_CUSTOM_FP_ICON_PATH,
-                        UserHandle.USER_CURRENT);
-                if (customPath != null && !customPath.isEmpty()) {
-                    mUdfpsCustomIconSelect.setSummary(R.string.udfps_custom_icon_selected);
-                } else {
-                    mUdfpsCustomIconSelect.setSummary(R.string.udfps_custom_icon_select_summary);
-                }
-            }
-        }
     }
 
     @Override
-    public boolean onPreferenceChange(Preference preference, Object newValue) {
-        if (preference == null || newValue == null) return false;
+    public void onResume() {
+        super.onResume();
+        updateCustomIconSummary();
+    }
 
-        ContentResolver resolver = getActivity().getContentResolver();
-        String key = preference.getKey();
+    private void updateCustomIconSummary() {
+        final ContentResolver resolver = getActivity().getContentResolver();
+        final boolean custom = Settings.System.getIntForUser(resolver,
+                Settings.System.UDFPS_ICON_TYPE, ICON_TYPE_PREBUILT,
+                UserHandle.USER_CURRENT) == ICON_TYPE_CUSTOM;
+        final boolean fromStore = getStoreThemes(resolver).has(STORE_ICON);
+        mUdfpsCustomIconSelect.setSummary(custom && !fromStore
+                ? R.string.udfps_custom_icon_selected
+                : R.string.udfps_custom_icon_select_summary);
+    }
 
-        if (UDFPS_ICON_TYPE.equals(key)) {
-            int value = Integer.parseInt((String) newValue);
-            Settings.System.putIntForUser(resolver,
-                    Settings.System.UDFPS_ICON_TYPE, value, UserHandle.USER_CURRENT);
-
-            int index = mUdfpsIconType.findIndexOfValue((String) newValue);
-            if (index >= 0) mUdfpsIconType.setSummary(mUdfpsIconType.getEntries()[index]);
-
-            updateUdfpsPreferencesForIconType(value);
-            return true;
+    private static JSONObject getStoreThemes(ContentResolver resolver) {
+        try {
+            final JSONObject themes = readThemeEngineData(resolver).optJSONObject("categoryThemes");
+            return themes != null ? themes : new JSONObject();
+        } catch (JSONException e) {
+            return new JSONObject();
         }
+    }
 
-        return false;
+    private static JSONObject readThemeEngineData(ContentResolver resolver) throws JSONException {
+        final String data = Settings.Secure.getStringForUser(resolver,
+                ThemeEngine.SETTINGS_THEME_ENGINE_DATA, UserHandle.USER_CURRENT);
+        return data == null || data.isEmpty() ? new JSONObject() : new JSONObject(data);
+    }
+
+    /** What the store has set wins over the settings here, so it has to be taken back. */
+    private static void clearStoreThemes(ContentResolver resolver, String... categories) {
+        try {
+            final JSONObject data = readThemeEngineData(resolver);
+            final JSONObject themes = data.optJSONObject("categoryThemes");
+            if (themes == null) return;
+            boolean changed = false;
+            for (String category : categories) {
+                changed |= themes.remove(category) != null;
+            }
+            if (changed) {
+                Settings.Secure.putStringForUser(resolver, ThemeEngine.SETTINGS_THEME_ENGINE_DATA,
+                        data.toString(), UserHandle.USER_CURRENT);
+            }
+        } catch (JSONException e) {
+            Log.e(TAG, "Failed to update the theme engine data", e);
+        }
     }
 
     @Override
     public boolean onPreferenceTreeClick(Preference preference) {
-        if (preference == null || preference.getKey() == null) return super.onPreferenceTreeClick(preference);
-
         if (UDFPS_CUSTOM_ICON_SELECT.equals(preference.getKey())) {
             return handleUdfpsCustomIconSelect();
         }
-
+        if (UDFPS_RESET.equals(preference.getKey())) {
+            final ContentResolver resolver = getActivity().getContentResolver();
+            Settings.System.putIntForUser(resolver, Settings.System.UDFPS_ICON, 0,
+                    UserHandle.USER_CURRENT);
+            Settings.System.putIntForUser(resolver, Settings.System.UDFPS_ANIM_STYLE, 0,
+                    UserHandle.USER_CURRENT);
+            Settings.System.putIntForUser(resolver, Settings.System.UDFPS_ICON_TYPE,
+                    ICON_TYPE_PREBUILT, UserHandle.USER_CURRENT);
+            clearStoreThemes(resolver, STORE_ICON, STORE_ANIMATION);
+            updateCustomIconSummary();
+            Toast.makeText(getActivity(), R.string.udfps_reset_done, Toast.LENGTH_SHORT).show();
+            return true;
+        }
         return super.onPreferenceTreeClick(preference);
     }
 
@@ -182,13 +176,14 @@ public class UdfpsCust extends SettingsPreferenceFragment implements
                         return;
                     }
 
-                    Settings.System.putStringForUser(getActivity().getContentResolver(),
+                    final ContentResolver resolver = getActivity().getContentResolver();
+                    Settings.System.putStringForUser(resolver,
                             Settings.System.UDFPS_CUSTOM_FP_ICON_PATH, savedPath, UserHandle.USER_CURRENT);
-                    
-                    if (mUdfpsCustomIconSelect != null) {
-                        mUdfpsCustomIconSelect.setSummary(R.string.udfps_custom_icon_selected);
-                    }
-                    
+                    Settings.System.putIntForUser(resolver, Settings.System.UDFPS_ICON_TYPE,
+                            ICON_TYPE_CUSTOM, UserHandle.USER_CURRENT);
+                    clearStoreThemes(resolver, STORE_ICON);
+                    updateCustomIconSummary();
+
                     Toast.makeText(getActivity(), R.string.udfps_custom_icon_success, Toast.LENGTH_SHORT).show();
                 } else {
                     Toast.makeText(getActivity(), R.string.udfps_custom_icon_error, Toast.LENGTH_LONG).show();
