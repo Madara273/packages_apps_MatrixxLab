@@ -16,6 +16,7 @@
 
 package com.matrixx.settings.fragments.ui
 
+import android.app.WallpaperManager
 import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
@@ -25,6 +26,7 @@ import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+import com.android.systemui.monet.ColorScheme
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
 import org.json.JSONObject
 import com.matrixx.settings.preferences.CustomSeekBarPreference
@@ -34,6 +36,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     Preference.OnPreferenceChangeListener {
 
     companion object {
+        private const val OLD_DEFAULT_SEED = "6750A4"
         private const val KEY_USE_WALLPAPER = "use_wallpaper_colors"
         private const val KEY_SEED_COLOR = "custom_seed_color"
         private const val KEY_WALLPAPER_SEED_COLOR = "wallpaper_seed_color"
@@ -254,7 +257,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     private fun showColorPickerDialog() {
         try {
             val json = getCurrentSettings()
-            val seedColorHex = json.optString("_base_seed_color", "6750A4")
+            val seedColorHex = currentSeedColor(json)
 
             val dialog = ColorPickerDialogFragment.newInstance(seedColorHex)
             dialog.setOnColorSelectedListener { color ->
@@ -313,10 +316,9 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     private fun updateSeedColorSummary() {
         try {
             val json = getCurrentSettings()
-            val seedColor = json.optString("_base_seed_color", "6750A4")
-            seedColorPref.summary = "#${seedColor.uppercase().replace("#", "")}"
+            seedColorPref.summary = "#${currentSeedColor(json)}"
         } catch (e: Exception) {
-            seedColorPref.summary = "#6750A4"
+            seedColorPref.summary = null
         }
     }
 
@@ -356,20 +358,49 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
             if (useWallpaper) {
                 json.remove("android.theme.customization.system_palette")
                 json.remove("android.theme.customization.accent_color")
-                json.remove("_base_seed_color")
+                // The picked color stays for the next time. The old default was never picked.
+                if (json.optString("_base_seed_color") == OLD_DEFAULT_SEED) {
+                    json.remove("_base_seed_color")
+                }
                 json.put("android.theme.customization.color_source", "home_wallpaper")
             } else {
+                val seedColor = pickedSeedColor(json) ?: wallpaperSeedColor(json)
                 json.put("android.theme.customization.color_source", "preset")
-                if (!json.has("_base_seed_color")) {
-                    json.put("_base_seed_color", "6750A4")
-                    json.put("android.theme.customization.system_palette", "6750A4")
-                    json.put("android.theme.customization.accent_color", "6750A4")
-                }
+                json.put("android.theme.customization.system_palette", seedColor)
+                json.put("android.theme.customization.accent_color", seedColor)
             }
             applySettings(json)
+            updateSeedColorSummary()
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    private fun pickedSeedColor(json: JSONObject): String? =
+        json.optString("_base_seed_color").replace("#", "").uppercase().ifEmpty { null }
+
+    /** The color in use without the wallpaper colors, or the one that would be used then. */
+    private fun currentSeedColor(json: JSONObject): String {
+        val preset = json.optString("android.theme.customization.color_source") == "preset"
+        val applied = json.optString("android.theme.customization.system_palette")
+            .replace("#", "").uppercase()
+        return applied.takeIf { preset && it.isNotEmpty() }
+            ?: pickedSeedColor(json)
+            ?: wallpaperSeedColor(json)
+    }
+
+    /** The color the system takes from the wallpaper, so turning the switch off changes nothing. */
+    private fun wallpaperSeedColor(json: JSONObject): String {
+        val manager = WallpaperManager.getInstance(requireContext())
+        val source = json.optString("android.theme.customization.color_source")
+        val lock = if (source == "lock_wallpaper" || source == "lock") {
+            manager.getWallpaperColors(WallpaperManager.FLAG_LOCK)
+        } else {
+            null
+        }
+        val colors = lock ?: manager.getWallpaperColors(WallpaperManager.FLAG_SYSTEM)
+        val seed = colors?.let { ColorScheme.getSeedColor(it) } ?: ColorScheme.GOOGLE_BLUE
+        return String.format("%06X", 0xFFFFFF and seed)
     }
 
     private fun applySeedColor(color: ComposeColor) {

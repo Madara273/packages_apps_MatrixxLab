@@ -40,7 +40,6 @@
             android:key="custom_seed_color"
             android:title="@string/custom_seed_color_title"
             android:icon="@drawable/ic_matrixx_colors"
-            android:summary="#6750A4"
             android:persistent="false" />
 
         <Preference
