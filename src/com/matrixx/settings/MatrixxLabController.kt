@@ -21,6 +21,7 @@ import android.content.Context
 import android.content.Intent
 import android.view.View
 import androidx.preference.PreferenceScreen
+import com.android.axion.compose.rim.FlowingRim
 import com.android.settings.R
 import com.android.settingslib.core.AbstractPreferenceController
 import com.android.settingslib.widget.LayoutPreference
@@ -70,6 +71,13 @@ class MatrixxLabController(context: Context) : AbstractPreferenceController(cont
                     )
                 }
             }
+        }
+
+        val host = preference.findViewById<View>(R.id.quick_access_widgets) ?: return
+        if (host.tag == null) {
+            host.tag = KEY_MATRIXX
+            val radius = mContext.resources.getDimension(R.dimen.matrixx_dashboard_card_corner)
+            FlowingRim.attach(host, clickMap.keys.mapNotNull { viewCache[it] }, radius)
         }
     }
 

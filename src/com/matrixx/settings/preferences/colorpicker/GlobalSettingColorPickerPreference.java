@@ -17,10 +17,12 @@ public class GlobalSettingColorPickerPreference extends ColorPickerPreference {
     }
 
     public GlobalSettingColorPickerPreference(Context context, AttributeSet attrs) {
-        this(context, attrs, 0);
+        super(context, attrs);
+        setPreferenceDataStore(new GlobalSettingsStore(context.getContentResolver()));
     }
 
     public GlobalSettingColorPickerPreference(Context context) {
-        this(context, null);
+        super(context, null);
+        setPreferenceDataStore(new GlobalSettingsStore(context.getContentResolver()));
     }
 }

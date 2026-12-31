@@ -27,6 +27,7 @@ import com.android.internal.graphics.drawable.AxBlurCustomization;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
+import com.android.settings.Utils;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
@@ -254,7 +255,7 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
 
     /** The default color stands for the accent of the wallpaper, except with the other styles. */
     private void updateRimColorSummary(int color) {
-        final Preference pref = findPreference(AxBlurCustomization.RIM_COLOR);
+        final ColorPickerPreference pref = findPreference(AxBlurCustomization.RIM_COLOR);
         if (pref == null) return;
         final boolean accent = color == AxBlurCustomization.DEFAULT_RIM_COLOR
                 && Settings.Global.getInt(requireContext().getContentResolver(),
@@ -262,8 +263,11 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
                                 == AxBlurCustomization.RIM_STYLE_SOFT_GLASS;
         if (accent) {
             pref.setSummary(R.string.system_blur_rim_color_accent);
+            pref.setSampleColor(Utils.getColorAttrDefaultColor(
+                    requireContext(), android.R.attr.colorAccent));
         } else {
-            pref.setSummary(ColorPickerPreference.convertToARGB(color));
+            pref.setSummary(ColorPickerPreference.getColorName(color));
+            pref.setSampleColor(null);
         }
     }
 

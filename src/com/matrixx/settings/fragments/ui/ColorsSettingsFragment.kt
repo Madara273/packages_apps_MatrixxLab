@@ -20,7 +20,6 @@ import android.app.WallpaperManager
 import android.graphics.Color
 import android.os.Bundle
 import android.provider.Settings
-import androidx.compose.ui.graphics.Color as ComposeColor
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
@@ -30,7 +29,8 @@ import com.android.systemui.monet.ColorScheme
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
 import org.json.JSONObject
 import com.matrixx.settings.preferences.CustomSeekBarPreference
-import com.matrixx.settings.utils.toArgb
+import com.matrixx.settings.preferences.colorpicker.ColorPickerPreference
+import com.matrixx.settings.preferences.colorpicker.ColorSource
 
 class ColorsSettingsFragment : SettingsPreferenceFragment(), 
     Preference.OnPreferenceChangeListener {
@@ -57,7 +57,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     }
 
     private lateinit var useWallpaperColors: SwitchPreferenceCompat
-    private lateinit var seedColorPref: Preference
+    private lateinit var seedColorPref: ColorPickerPreference
     private lateinit var wallpaperSeedColorPref: Preference
     private lateinit var themeStyle: ListPreference
     private lateinit var fidelity: SwitchPreferenceCompat
@@ -72,7 +72,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     private var toneShiftLight: CustomSeekBarPreference? = null
     private var toneShiftDark: CustomSeekBarPreference? = null
     private lateinit var useSecondarySeed: SwitchPreferenceCompat
-    private lateinit var secondarySeedColorPref: Preference
+    private lateinit var secondarySeedColorPref: ColorPickerPreference
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.monet_settings)
@@ -97,10 +97,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
 
         useWallpaperColors.onPreferenceChangeListener = this
 
-        secondarySeedColorPref.setOnPreferenceClickListener {
-            showSecondarySeedColorPickerDialog()
-            true
-        }
+        secondarySeedColorPref.onPreferenceChangeListener = this
         useSecondarySeed.onPreferenceChangeListener = this
 
         chromaAccent1?.onPreferenceChangeListener = this
@@ -112,13 +109,10 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         toneShiftLight?.onPreferenceChangeListener = this
         toneShiftDark?.onPreferenceChangeListener = this
         
-        seedColorPref.setOnPreferenceClickListener {
-            showColorPickerDialog()
-            true
-        }
+        seedColorPref.onPreferenceChangeListener = this
         
         wallpaperSeedColorPref.setOnPreferenceClickListener {
-            showWallpaperColorPickerDialog()
+            seedColorPref.showDialog(ColorSource.PICTURE)
             true
         }
         
@@ -222,6 +216,14 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
                 applyDoubleKey("_chroma_accent1", (newValue as Int).toDouble())
                 return true
             }
+            KEY_SEED_COLOR -> {
+                applySeedColor(newValue as Int)
+                return true
+            }
+            KEY_SECONDARY_SEED_COLOR -> {
+                applySecondarySeedColor(newValue as Int)
+                return true
+            }
             KEY_CHROMA_ACCENT2 -> {
                 applyDoubleKey("_chroma_accent2", (newValue as Int).toDouble())
                 return true
@@ -254,58 +256,13 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         return false
     }
 
-    private fun showColorPickerDialog() {
-        try {
-            val json = getCurrentSettings()
-            val seedColorHex = currentSeedColor(json)
-
-            val dialog = ColorPickerDialogFragment.newInstance(seedColorHex)
-            dialog.setOnColorSelectedListener { color ->
-                applySeedColor(color)
-                updateSeedColorSummary()
-            }
-            dialog.show(parentFragmentManager, ColorPickerDialogFragment.TAG)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-    private fun showWallpaperColorPickerDialog() {
-        try {
-            val dialog = WallpaperColorPickerDialogFragment.newInstance()
-            dialog.setOnColorSelectedListener { color ->
-                applySeedColor(color)
-                updateSeedColorSummary()
-            }
-            dialog.show(parentFragmentManager, WallpaperColorPickerDialogFragment.TAG)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
-    private fun showSecondarySeedColorPickerDialog() {
-        try {
-            val json = getCurrentSettings()
-            val secondarySeedHex = json.optString("_secondary_seed_color", "FF5500")
-
-            val dialog = ColorPickerDialogFragment.newInstance(secondarySeedHex)
-            dialog.setOnColorSelectedListener { color ->
-                applySecondarySeedColor(color)
-                updateSecondarySeedColorSummary()
-            }
-            dialog.show(parentFragmentManager, ColorPickerDialogFragment.TAG)
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
-    }
-
     private fun updateSecondarySeedColorSummary() {
         try {
             val json = getCurrentSettings()
             val seedColor = json.optString("_secondary_seed_color", "FF5500")
-            secondarySeedColorPref.summary = "#${seedColor.uppercase().replace("#", "")}"
+            secondarySeedColorPref.setShownColor(parseColor(seedColor))
         } catch (e: Exception) {
-            secondarySeedColorPref.summary = "#FF5500"
+            secondarySeedColorPref.setShownColor(parseColor("FF5500"))
         }
     }
 
@@ -316,7 +273,7 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
     private fun updateSeedColorSummary() {
         try {
             val json = getCurrentSettings()
-            seedColorPref.summary = "#${currentSeedColor(json)}"
+            seedColorPref.setShownColor(parseColor(currentSeedColor(json)))
         } catch (e: Exception) {
             seedColorPref.summary = null
         }
@@ -403,12 +360,13 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         return String.format("%06X", 0xFFFFFF and seed)
     }
 
-    private fun applySeedColor(color: ComposeColor) {
+    private fun parseColor(hex: String): Int = Color.parseColor("#${hex.replace("#", "")}")
+
+    private fun applySeedColor(color: Int) {
         try {
             val json = getCurrentSettings()
 
-            val argb = color.toArgb()
-            val hexColor = String.format("%06X", 0xFFFFFF and argb)
+            val hexColor = String.format("%06X", 0xFFFFFF and color)
 
             json.put("_base_seed_color", hexColor)
             json.put("android.theme.customization.system_palette", hexColor)
@@ -461,11 +419,10 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         }
     }
 
-    private fun applySecondarySeedColor(color: ComposeColor) {
+    private fun applySecondarySeedColor(color: Int) {
         try {
             val json = getCurrentSettings()
-            val argb = color.toArgb()
-            val hexColor = String.format("%06X", 0xFFFFFF and argb)
+            val hexColor = String.format("%06X", 0xFFFFFF and color)
             json.put("_secondary_seed_color", hexColor)
             applySettings(json)
         } catch (e: Exception) {

@@ -185,7 +185,7 @@
                 android:title="@string/status_bar_logo_color_custom"
                 android:icon="@drawable/ic_matrixx_signal_cellular_connected_no_internet_4_bar"
                 android:dependency="status_bar_logo"
-                settings:defaultValue="0xFFFFFFFF" />
+                android:defaultValue="0xFFFFFFFF" />
 
     </PreferenceCategory>
 

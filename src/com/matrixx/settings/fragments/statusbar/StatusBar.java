@@ -115,13 +115,10 @@ public class StatusBar extends SettingsPreferenceFragment implements
 
     mLogoColorPicker.setNewPreviewColor(logoColorPicker);
 
-    String logoColorPickerHex =
-            String.format("#%08x", (0xFFFFFFFF & logoColorPicker));
-
-    if (logoColorPickerHex.equals("#ffffffff")) {
+    if (logoColorPicker == 0xFFFFFFFF) {
         mLogoColorPicker.setSummary(R.string.default_string);
     } else {
-        mLogoColorPicker.setSummary(logoColorPickerHex);
+        mLogoColorPicker.setSummary(ColorPickerPreference.getColorName(logoColorPicker));
     }
 
     mLogoColorPicker.setOnPreferenceChangeListener(this);
@@ -157,21 +154,18 @@ public class StatusBar extends SettingsPreferenceFragment implements
 
         } else if (preference == mLogoColorPicker) {
 
-            String hex = ColorPickerPreference.convertToARGB(
-                    Integer.valueOf(String.valueOf(newValue)));
+            int color = (Integer) newValue;
 
-            if (hex.equals("#ffffffff")) {
+            if (color == 0xFFFFFFFF) {
                 preference.setSummary(R.string.default_string);
             } else {
-                preference.setSummary(hex);
+                preference.setSummary(ColorPickerPreference.getColorName(color));
             }
-
-            int intHex = ColorPickerPreference.convertToColorInt(hex);
 
             Settings.System.putInt(
                     resolver,
                     Settings.System.STATUS_BAR_LOGO_COLOR_PICKER,
-                    intHex);
+                    color);
 
             return true;
         }

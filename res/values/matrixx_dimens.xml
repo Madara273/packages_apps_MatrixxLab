@@ -17,6 +17,7 @@
 <resources>
 
     <dimen name="matrixx_dashboard_tile_spacing">8dp</dimen>
+    <dimen name="matrixx_dashboard_card_corner">28dp</dimen>
 
     <!-- Oval preview size -->
     <dimen name="oval_notification_size">26dp</dimen>

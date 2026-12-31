@@ -18,14 +18,11 @@ package com.matrixx.settings.fragments.statusbar
 
 import android.os.Bundle
 import android.provider.Settings
-import androidx.compose.ui.graphics.Color
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
-import com.matrixx.settings.utils.toArgb
-import com.matrixx.settings.utils.toHexString
 
 class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
     Preference.OnPreferenceChangeListener {
@@ -46,9 +43,6 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
         private const val MUSIC_COLOR_MODE_CUSTOM = 3
 
         private const val KEY_RING_COLOR = "cutout_progress_ring_color"
-
-        private const val DEFAULT_RING_COLOR = 0xFF2196F3.toInt()
-        private const val DEFAULT_MUSIC_COLOR = 0xFF9C27B0.toInt()
     }
 
     private lateinit var ringColorModePref: ListPreference
@@ -66,8 +60,6 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
         ringColorPref = findPreference(KEY_RING_COLOR)!!
         musicColorPref = findPreference(KEY_MUSIC_CUSTOM_COLOR)!!
 
-        refreshColorSummaries()
-
         val storedMode = readSecureInt(KEY_RING_COLOR_MODE, COLOR_MODE_ACCENT)
         ringColorModePref.value = storedMode.toString()
         updateColorPickerVisibility(storedMode, KEY_RING_COLOR_MODE)
@@ -79,22 +71,6 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
         ringColorModePref.onPreferenceChangeListener = this
         musicColorModePref.onPreferenceChangeListener = this
 
-        ringColorPref.setOnPreferenceClickListener {
-            showColorPicker(
-                title = getString(R.string.cutout_progress_ring_color_title),
-                key = KEY_RING_COLOR,
-                default = DEFAULT_RING_COLOR
-            )
-            true
-        }
-        musicColorPref.setOnPreferenceClickListener {
-            showColorPicker(
-                title = getString(R.string.cutout_progress_music_custom_color_title),
-                key = KEY_MUSIC_CUSTOM_COLOR,
-                default = DEFAULT_MUSIC_COLOR
-            )
-            true
-        }
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
@@ -117,49 +93,12 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
         }
     }
 
-    private fun showColorPicker(title: String, key: String, default: Int) {
-        val currentArgb = readSecureInt(key, default)
-        val currentHex = argbToHex(currentArgb)
-
-        val dialog = CutoutProgressColorPickerDialogFragment.newInstance(
-            title = title,
-            colorHex = currentHex,
-            key = key
-        )
-        attachColorListener(dialog, key)
-        dialog.show(parentFragmentManager, CutoutProgressColorPickerDialogFragment.TAG)
-    }
-
-    private fun attachColorListener(dialog: CutoutProgressColorPickerDialogFragment, key: String) {
-        dialog.setOnColorSelectedListener { color: Color ->
-            writeSecureInt(key, color.toArgb())
-            refreshColorSummaries()
-        }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        (parentFragmentManager.findFragmentByTag(CutoutProgressColorPickerDialogFragment.TAG)
-                as? CutoutProgressColorPickerDialogFragment)?.let { dialog ->
-            dialog.settingKey?.let { attachColorListener(dialog, it) }
-        }
-        refreshColorSummaries()
-    }
-
-    private fun refreshColorSummaries() {
-        ringColorPref.summary = "#${argbToHex(readSecureInt(KEY_RING_COLOR, DEFAULT_RING_COLOR))}"
-        musicColorPref.summary = "#${argbToHex(readSecureInt(KEY_MUSIC_CUSTOM_COLOR, DEFAULT_MUSIC_COLOR))}"
-    }
-
     private fun readSecureInt(key: String, default: Int): Int =
         Settings.Secure.getInt(requireContext().contentResolver, key, default)
 
     private fun writeSecureInt(key: String, value: Int) {
         Settings.Secure.putInt(requireContext().contentResolver, key, value)
     }
-
-    private fun argbToHex(argb: Int): String =
-        String.format("%06X", 0xFFFFFF and argb)
 
     override fun getMetricsCategory(): Int = MetricsEvent.MATRIXX
 }

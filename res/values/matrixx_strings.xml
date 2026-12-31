@@ -68,6 +68,18 @@
     <string name="custom_seekbar_default_value">by default</string>
     <string name="custom_seekbar_default_value_to_set">Default value: <xliff:g id="v">%s</xliff:g>\nLong tap to set</string>
     <string name="custom_seekbar_default_value_is_set">Default value is set</string>
+    <string name="custom_seekbar_reset">Reset to <xliff:g id="v">%s</xliff:g></string>
+    <string name="custom_seekbar_decrease">Decrease</string>
+    <string name="custom_seekbar_increase">Increase</string>
+    <string name="color_picker_palette">Palette</string>
+    <string name="color_picker_spectrum">Spectrum</string>
+    <string name="color_picker_picture">Wallpaper</string>
+    <string name="color_picker_theme_colors">Theme colors</string>
+    <string name="color_picker_all_colors">All colors</string>
+    <string name="color_picker_previous">Previous</string>
+    <string name="color_picker_hint">Slide over the picture</string>
+    <string name="color_picker_other_picture">Choose another picture</string>
+    <string name="color_picker_no_picture">This wallpaper has no picture. Choose one from the gallery.</string>
 
     <!-- General strings -->
     <string name="ok">OK</string>

@@ -15,24 +15,32 @@
  */
 package com.matrixx.settings.preferences;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.res.TypedArray;
-import android.graphics.PorterDuff;
-import androidx.core.content.res.TypedArrayUtils;
-import androidx.preference.*;
+import android.graphics.Rect;
 import android.util.AttributeSet;
 import android.util.Log;
+import android.view.HapticFeedbackConstants;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
+import android.view.animation.PathInterpolator;
 import android.widget.ImageView;
 import android.widget.SeekBar;
 import android.widget.TextView;
-import android.widget.Toast;
+
+import androidx.core.content.res.TypedArrayUtils;
+import androidx.preference.Preference;
+import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
 import com.android.settings.Utils;
 
+/** A number that is shown in its row. The slider unfolds below it with a tap on the row. */
 public class CustomSeekBarPreference extends Preference implements SeekBar.OnSeekBarChangeListener {
     protected final String TAG = getClass().getName();
     private static final String SETTINGS_NS = "http://schemas.android.com/apk/res/com.android.settings";
@@ -53,14 +61,21 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
 
     protected int mValue;
 
-    protected TextView mValueTextView;
-    protected ImageView mResetImageView;
-    protected ImageView mMinusImageView;
-    protected ImageView mPlusImageView;
+    private static final long UNFOLD_DURATION = 280;
+    private static final long REPEAT_INTERVAL = 80;
+
     protected SeekBar mSeekBar;
+    private final SliderTrackDrawable mTrack;
 
     protected boolean mTrackingTouch = false;
     protected int mTrackingValue;
+
+    private boolean mUnfolded = false;
+    private View mRow;
+    private ValueAnimator mUnfoldAnimator;
+    private View mRepeatButton;
+    private int mRepeatStep;
+    private final Runnable mRepeat = this::repeatStep;
 
     public CustomSeekBarPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
@@ -103,10 +118,12 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
             mValue = mMinValue;
         }
 
-        mSeekBar = new SeekBar(context, attrs);
-        // The bar counts intervals from the minimum, it must not apply android:min again
-        mSeekBar.setMin(0);
+        // The bar counts intervals from the minimum
+        mSeekBar = new SeekBar(context);
+        mSeekBar.setMax(getSeekValue(mMaxValue));
+        mTrack = SliderTrackDrawable.install(mSeekBar);
         setLayoutResource(R.layout.preference_custom_seekbar);
+        setSelectable(true);
     }
 
     public CustomSeekBarPreference(Context context, AttributeSet attrs, int defStyleAttr) {
@@ -125,92 +142,164 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
 
     @Override
     public void onDependencyChanged(Preference dependency, boolean disableDependent) {
+        setShouldDisableView(true);
         super.onDependencyChanged(dependency, disableDependent);
-        this.setShouldDisableView(true);
-        if (mSeekBar != null)
-            mSeekBar.setEnabled(!disableDependent);
-        if (mResetImageView != null)
-            mResetImageView.setEnabled(!disableDependent);
-        if (mPlusImageView != null)
-            mPlusImageView.setEnabled(!disableDependent);
-        if (mMinusImageView != null)
-            mMinusImageView.setEnabled(!disableDependent);
+    }
+
+    @Override
+    protected void onClick() {
+        setUnfolded(!mUnfolded);
     }
 
     @Override
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
-        try
-        {
-            // move our seekbar to the new view we've been given
-            ViewParent oldContainer = mSeekBar.getParent();
-            ViewGroup newContainer = (ViewGroup) holder.findViewById(R.id.seekbar);
-            if (oldContainer != newContainer) {
-                // remove the seekbar from the old view
-                if (oldContainer != null) {
-                    ((ViewGroup) oldContainer).removeView(mSeekBar);
-                }
-                // remove the existing seekbar (there may not be one) and add ours
-                newContainer.removeAllViews();
-                newContainer.addView(mSeekBar, ViewGroup.LayoutParams.FILL_PARENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT);
+        mRow = holder.itemView;
+        // The row may still be known to the setting that had it before
+        mRow.setTag(R.id.value, this);
+
+        // move our seekbar to the new view we've been given
+        final ViewParent oldContainer = mSeekBar.getParent();
+        final ViewGroup newContainer = mRow.findViewById(R.id.seekbar);
+        if (oldContainer != newContainer) {
+            if (oldContainer != null) {
+                ((ViewGroup) oldContainer).removeView(mSeekBar);
             }
-        } catch (Exception ex) {
-            Log.e(TAG, "Error binding view: " + ex.toString());
+            // remove the seekbar of the setting that had this row before
+            newContainer.removeAllViews();
+            newContainer.addView(mSeekBar, ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT);
         }
 
         mSeekBar.setMax(getSeekValue(mMaxValue));
-        mSeekBar.setProgress(getSeekValue(mValue));
+        mSeekBar.setProgress(getSeekValue(mTrackingTouch ? mTrackingValue : mValue));
         mSeekBar.setEnabled(isEnabled());
-
-        mValueTextView = (TextView) holder.findViewById(R.id.value);
-        mResetImageView = (ImageView) holder.findViewById(R.id.reset);
-        mMinusImageView = (ImageView) holder.findViewById(R.id.minus);
-        mPlusImageView = (ImageView) holder.findViewById(R.id.plus);
-
-        updateValueViews();
-
         mSeekBar.setOnSeekBarChangeListener(this);
-        mResetImageView.setOnClickListener(new View.OnClickListener() {
+
+        setUpStepButton(R.id.minus, -mInterval);
+        setUpStepButton(R.id.plus, mInterval);
+        mRow.findViewById(R.id.reset).setOnClickListener(v -> setValue(mDefaultValue, true));
+        // A tap next to the slider must not fold the row
+        mRow.findViewById(R.id.seekbar_frame).setOnTouchListener((v, event) -> true);
+
+        if (!isEnabled()) mUnfolded = false;
+        showUnfolded();
+        updateValueViews();
+    }
+
+    private void setUpStepButton(int id, int step) {
+        final View button = mRow.findViewById(id);
+        button.setOnClickListener(v -> setValue(mValue + step, true));
+        button.setOnLongClickListener(v -> {
+            mRepeatButton = v;
+            mRepeatStep = step;
+            onStartTrackingTouch(mSeekBar);
+            repeatStep();
+            return true;
+        });
+        button.setOnTouchListener((v, event) -> {
+            final int action = event.getActionMasked();
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                stopRepeating();
+            }
+            return false;
+        });
+    }
+
+    /** Counts on for as long as the button is held. The value is stored like after a drag. */
+    private void repeatStep() {
+        final View button = mRepeatButton;
+        if (button == null) return;
+        final int next = getLimitedValue(mTrackingValue + mRepeatStep);
+        if (!button.isPressed() || !button.isAttachedToWindow() || next == mTrackingValue) {
+            stopRepeating();
+            return;
+        }
+        mSeekBar.setProgress(getSeekValue(next));
+        mTrackingValue = next;
+        button.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+        button.postDelayed(mRepeat, REPEAT_INTERVAL);
+    }
+
+    private void stopRepeating() {
+        if (mRepeatButton == null) return;
+        mRepeatButton.removeCallbacks(mRepeat);
+        mRepeatButton = null;
+        onStopTrackingTouch(mSeekBar);
+    }
+
+    /** The row on the screen, unless it already belongs to another setting. */
+    private View getRow() {
+        return mRow != null && mRow.getTag(R.id.value) == this ? mRow : null;
+    }
+
+    private void setUnfolded(boolean unfolded) {
+        mUnfolded = unfolded;
+        final View row = getRow();
+        if (row == null) return;
+        if (mUnfoldAnimator != null) mUnfoldAnimator.cancel();
+
+        final View panel = row.findViewById(R.id.seekbar_frame);
+        final ImageView arrow = row.findViewById(R.id.arrow);
+        final int from = panel.getVisibility() == View.VISIBLE ? panel.getHeight() : 0;
+        panel.measure(View.MeasureSpec.makeMeasureSpec(
+                        row.getWidth() - row.getPaddingLeft() - row.getPaddingRight(),
+                        View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        final int full = Math.max(1, panel.getMeasuredHeight());
+
+        mUnfoldAnimator = ValueAnimator.ofInt(from, unfolded ? full : 0);
+        mUnfoldAnimator.setDuration(UNFOLD_DURATION);
+        mUnfoldAnimator.setInterpolator(new PathInterpolator(0.2f, 0f, 0f, 1f));
+        mUnfoldAnimator.addUpdateListener(animator -> {
+            if (getRow() != row) {
+                animator.cancel();
+                return;
+            }
+            final int height = (int) animator.getAnimatedValue();
+            final float shown = Math.min(1f, height / (float) full);
+            panel.setAlpha(shown);
+            arrow.setRotation(180f * shown);
+            setPanelHeight(panel, height);
+        });
+        mUnfoldAnimator.addListener(new AnimatorListenerAdapter() {
+            private boolean mCanceled;
+
             @Override
-            public void onClick(View view) {
-                Toast.makeText(getContext(), getContext().getString(R.string.custom_seekbar_default_value_to_set, getTextValue(mDefaultValue)),
-                        Toast.LENGTH_LONG).show();
+            public void onAnimationCancel(Animator animation) {
+                mCanceled = true;
+            }
+
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                if (mCanceled || getRow() != row) return;
+                showUnfolded();
+                if (mUnfolded) {
+                    panel.requestRectangleOnScreen(
+                            new Rect(0, 0, panel.getWidth(), panel.getHeight()));
+                }
             }
         });
-        mResetImageView.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override
-            public boolean onLongClick(View view) {
-                setValue(mDefaultValue, true);
-                return true;
-            }
-        });
-        mMinusImageView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setValue(mValue - mInterval, true);
-            }
-        });
-        mMinusImageView.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override
-            public boolean onLongClick(View view) {
-                setValue(mMaxValue - mMinValue > mInterval * 2 && mMaxValue + mMinValue < mValue * 2 ? Math.floorDiv(mMaxValue + mMinValue, 2) : mMinValue, true);
-                return true;
-            }
-        });
-        mPlusImageView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setValue(mValue + mInterval, true);
-            }
-        });
-        mPlusImageView.setOnLongClickListener(new View.OnLongClickListener() {
-            @Override
-            public boolean onLongClick(View view) {
-                setValue(mMaxValue - mMinValue > mInterval * 2 && mMaxValue + mMinValue > mValue * 2 ? -1 * Math.floorDiv(-1 * (mMaxValue + mMinValue), 2) : mMaxValue, true);
-                return true;
-            }
-        });
+        setPanelHeight(panel, from);
+        panel.setVisibility(View.VISIBLE);
+        mUnfoldAnimator.start();
+    }
+
+    private static void setPanelHeight(View panel, int height) {
+        panel.getLayoutParams().height = height;
+        panel.requestLayout();
+    }
+
+    private void showUnfolded() {
+        final View panel = mRow.findViewById(R.id.seekbar_frame);
+        final ImageView arrow = mRow.findViewById(R.id.arrow);
+        panel.setAlpha(1f);
+        setPanelHeight(panel, ViewGroup.LayoutParams.WRAP_CONTENT);
+        panel.setVisibility(mUnfolded ? View.VISIBLE : View.GONE);
+        arrow.setRotation(mUnfolded ? 180f : 0f);
+        arrow.setContentDescription(getContext().getString(mUnfolded
+                ? com.android.internal.R.string.expand_button_content_description_expanded
+                : com.android.internal.R.string.expand_button_content_description_collapsed));
     }
 
     protected int getLimitedValue(int v) {
@@ -229,50 +318,39 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
     }
 
     protected void updateValueViews() {
-        if (mValueTextView != null) {
-            if (!mTrackingTouch || mContinuousUpdates) {
-                if (mDefaultValueTextExists && mDefaultValueExists && mValue == mDefaultValue) {
-                    mValueTextView.setText(mDefaultValueText + " (" +
-                        getContext().getString(R.string.custom_seekbar_default_value) + ")");
-                } else {
-                    mValueTextView.setText(getContext().getString(R.string.custom_seekbar_value, getTextValue(mValue)) +
-                        (mDefaultValueExists && mValue == mDefaultValue ? " (" +
-                        getContext().getString(R.string.custom_seekbar_default_value) + ")" : ""));
-                }
-            } else {
-                if (mDefaultValueTextExists && mDefaultValueExists && mTrackingValue == mDefaultValue) {
-                    mValueTextView.setText("[" + mDefaultValueText + "]");
-                } else {
-                    mValueTextView.setText(getContext().getString(R.string.custom_seekbar_value, "[" + getTextValue(mTrackingValue) + "]"));
-                }
-            }
-        }
-        if (mResetImageView != null) {
-            if (!mDefaultValueExists || mValue == mDefaultValue || mTrackingTouch)
-                mResetImageView.setVisibility(View.INVISIBLE);
-            else
-                mResetImageView.setVisibility(View.VISIBLE);
-        }
-        if (mMinusImageView != null) {
-            if (mValue == mMinValue || mTrackingTouch) {
-                mMinusImageView.setClickable(false);
-                mMinusImageView.setColorFilter(Utils.getColorAttrDefaultColor(getContext(), android.R.attr.textColorTertiary),
-                    PorterDuff.Mode.SRC_IN);
-            } else {
-                mMinusImageView.setClickable(true);
-                mMinusImageView.clearColorFilter();
-            }
-        }
-        if (mPlusImageView != null) {
-            if (mValue == mMaxValue || mTrackingTouch) {
-                mPlusImageView.setClickable(false);
-                mPlusImageView.setColorFilter(Utils.getColorAttrDefaultColor(getContext(), android.R.attr.textColorTertiary),
-                    PorterDuff.Mode.SRC_IN);
-            } else {
-                mPlusImageView.setClickable(true);
-                mPlusImageView.clearColorFilter();
-            }
-        }
+        final View row = getRow();
+        if (row == null) return;
+        final int value = mTrackingTouch && !mContinuousUpdates ? mTrackingValue : mValue;
+        final boolean isDefault = mDefaultValueExists && value == mDefaultValue;
+
+        final TextView valueView = row.findViewById(R.id.value);
+        valueView.setText(getTextValue(value));
+        valueView.setTextColor(Utils.getColorAttrDefaultColor(getContext(), isDefault
+                ? android.R.attr.textColorSecondary : android.R.attr.colorAccent));
+
+        ((TextView) row.findViewById(R.id.minimum)).setText(getTextValue(mMinValue));
+        ((TextView) row.findViewById(R.id.maximum)).setText(getTextValue(mMaxValue));
+
+        final TextView reset = row.findViewById(R.id.reset);
+        final String defaultText = getTextValue(mDefaultValue);
+        reset.setText(defaultText);
+        reset.setContentDescription(
+                getContext().getString(R.string.custom_seekbar_reset, defaultText));
+        reset.setVisibility(mDefaultValueExists && !isDefault ? View.VISIBLE : View.INVISIBLE);
+
+        setStepEnabled(row.findViewById(R.id.minus), value > mMinValue);
+        setStepEnabled(row.findViewById(R.id.plus), value < mMaxValue);
+
+        final int range = Math.max(1, getSeekValue(mMaxValue));
+        mTrack.setMarks(
+                mMinValue < 0 && mMaxValue > 0 ? getSeekValue(0) / (float) range : 0f,
+                mDefaultValueExists ? getSeekValue(mDefaultValue) / (float) range : -1f);
+    }
+
+    private void setStepEnabled(View button, boolean enabled) {
+        // A held button stays pressed at the end, so that lifting the finger is still noticed
+        if (button != mRepeatButton) button.setEnabled(enabled && isEnabled());
+        button.setAlpha(enabled ? 1f : 0.38f);
     }
 
     protected void changeValue(int newValue) {
@@ -282,6 +360,11 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
     @Override
     public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
         int newValue = getLimitedValue(mMinValue + (progress * mInterval));
+        if (fromUser && newValue != (mTrackingTouch ? mTrackingValue : mValue)
+                && (newValue == mMinValue || newValue == mMaxValue
+                        || (mDefaultValueExists && newValue == mDefaultValue))) {
+            seekBar.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
+        }
         if (mTrackingTouch && !mContinuousUpdates) {
             mTrackingValue = newValue;
             updateValueViews();
@@ -296,6 +379,7 @@ public class CustomSeekBarPreference extends Preference implements SeekBar.OnSee
             persistInt(newValue);
 
             mValue = newValue;
+            mTrackingValue = newValue;
             updateValueViews();
         }
     }

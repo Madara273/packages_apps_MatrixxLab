@@ -60,6 +60,18 @@
     <string name="custom_seekbar_default_value">Типово</string>
     <string name="custom_seekbar_default_value_to_set">Типове значення: <xliff:g id="v">%s</xliff:g>\nУтримуйте для встановлення</string>
     <string name="custom_seekbar_default_value_is_set">Типове значення встановлено</string>
+    <string name="custom_seekbar_reset">Повернути <xliff:g id="v">%s</xliff:g></string>
+    <string name="custom_seekbar_decrease">Зменшити</string>
+    <string name="custom_seekbar_increase">Збільшити</string>
+    <string name="color_picker_palette">Палітра</string>
+    <string name="color_picker_spectrum">Спектр</string>
+    <string name="color_picker_picture">Шпалери</string>
+    <string name="color_picker_theme_colors">Кольори теми</string>
+    <string name="color_picker_all_colors">Усі кольори</string>
+    <string name="color_picker_previous">Було</string>
+    <string name="color_picker_hint">Проведіть пальцем по картинці</string>
+    <string name="color_picker_other_picture">Вибрати інше зображення</string>
+    <string name="color_picker_no_picture">У цих шпалер немає зображення. Виберіть його з галереї.</string>
     <!-- General strings -->
     <string name="ok">OK</string>
     <string name="reset">Скинути</string>
@@ -299,7 +311,7 @@
     <string name="udfps_icon_picker_summary">Виберіть улюблену іконку відбитка пальця</string>
     <string name="udfps_recog_animation_effect_title">Власна анімація UDFPS</string>
     <string name="udfps_recog_animation_effect_summary">Виберіть ефект анімації</string>
-    <string name="udfps_custom_footer_text">Перед застосуванням власної іконки виберіть будь-яку вбудовану. Після перезавантаження пристрою перезапустіть SystemUI один раз — це виправить проблему з невидимою або порожньою власною іконкою</string>
+    <string name="udfps_custom_footer_text">Перед застосуванням власної іконки виберіть будь-яку вбудовану. Після перезавантаження пристрою перезапустіть SystemUI один раз, це виправить проблему з невидимою або порожньою власною іконкою</string>
     <string name="udfps_animation_offset_title">Зсув анімації UDFPS</string>
     <string name="udfps_animation_offset_summary">Налаштування вертикального положення анімації відбитка пальця</string>
     <string name="udfps_animation_size_title">Розмір анімації UDFPS</string>
@@ -414,7 +426,7 @@
     <string name="qs_tile_label_hide_summary">Показувати лише значок плитки</string>
     <string name="qs_layout_columns_rows_title">Стовпці та рядки</string>
     <string name="qs_tile_active_color_darkening_title">Затемнення активних плиток</string>
-    <string name="qs_tile_active_color_darkening_summary">0% — без затемнення</string>
+    <string name="qs_tile_active_color_darkening_summary">0% означає без затемнення</string>
     <string name="qs_layout_columns_rows_summary">Налаштування кількості стовпців і рядків ШН</string>
     <string name="qs_layout_columns_rows_footer_text">Кількість рядків ШН має бути не меншою за кількість рядків QQS. Для круглих або квадратних плиток рекомендується використовувати більше стовпців.</string>
     <string name="qs_columns_portrait_title">Стовпці (портретна орієнтація)</string>
@@ -681,7 +693,7 @@
     <string name="display_cutout_force_fullscreen_summary">Примусово ігнорувати область вирізу екрана в додатках</string>
     <string name="display_cutout_force_fullscreen_no_apps">Немає додатків</string>
     <!-- Smart Pixels -->
-    <string name="smart_pixels_warning_text">Smart Pixels — це функція енергозбереження. Залежно від кількості вимкнених пікселів ви можете отримати кращий час автономної роботи. У деяких випадках це може спричинити появу нечутливих до дотику ділянок екрана.</string>
+    <string name="smart_pixels_warning_text">Smart Pixels є функцією енергозбереження. Залежно від кількості вимкнених пікселів ви можете отримати кращий час автономної роботи. У деяких випадках це може спричинити появу нечутливих до дотику ділянок екрана.</string>
     <string name="smart_pixels_title">Smart Pixels</string>
     <string name="smart_pixels_summary">Заощаджуйте заряд батареї, вимикаючи зайві пікселі</string>
     <string name="smart_pixels_enable_title">Увімкнути Smart Pixels</string>
@@ -878,7 +890,7 @@
     <string name="video_wallpaper_info_title">Підтримувані формати</string>
     <string name="video_wallpaper_info_summary">MP4 відео, GIF та WebP анімації\nМаксимальний розмір файлу: 50MB</string>
     <string name="video_wallpaper_tips_title">Поради</string>
-    <string name="video_wallpaper_tips_summary">• Відео автоматично без звуку\n• Менша роздільна здатність зменшує витрати батареї\n• Короткі цикли працюють стабільніше\n• Якщо шпалери не застосовуються — виберіть живі шпалери вручну в налаштуваннях\n• Після перезавантаження потрібно застосувати знову</string>
+    <string name="video_wallpaper_tips_summary">• Відео автоматично без звуку\n• Менша роздільна здатність зменшує витрати батареї\n• Короткі цикли працюють стабільніше\n• Якщо шпалери не застосовуються, виберіть живі шпалери вручну в налаштуваннях\n• Після перезавантаження потрібно застосувати знову</string>
     <string name="video_wallpaper_description">Анімовані відео та GIF шпалери</string>
     <string name="matrixx_os">MATRIXX</string>
     <!-- Video Wallpaper Strings -->
@@ -1206,7 +1218,7 @@
     <!-- Lockscreen Clock Size -->
     <string name="qs_clock_title">Годинник</string>
     <string name="clock_size_title">Розмір годинника</string>
-    <string name="clock_size_summary">Масштаб годинника (50–150%)</string>
+    <string name="clock_size_summary">Масштаб годинника (від 50 до 150%)</string>
     <!-- Lockscreen Weather -->
     <string name="custom_clock_weather_title">Погода на екрані блокування</string>
     <string name="custom_clock_weather_summary">Показ погоди на кастомному годиннику</string>
@@ -1379,7 +1391,7 @@
     <string name="ts_revocation_status">Статус відкликання</string>
     <string name="ts_revocation_checking">Перевірка статусу відкликання…</string>
     <string name="ts_revocation_no_keybox">Keybox не встановлено</string>
-    <string name="ts_revocation_valid">✓ Валідний — не відкликаний</string>
+    <string name="ts_revocation_valid">✓ Валідний, не відкликаний</string>
     <string name="ts_revocation_revoked">✗ Відкликаний (%s)</string>
     <string name="ts_revocation_suspended">⚠ Дія призупинена (%s)</string>
     <string name="ts_revocation_network_error">Не вдалося зʼєднатися із сервером перевірки</string>
@@ -1651,8 +1663,8 @@
     <string name="ts_revocation_soft_banned">Тимчасово обмежений (перевірка Strong Integrity не пройде)</string>
     <string name="ts_revocation_last_checked">Остання перевірка: %1$s</string>
     <string name="ts_revocation_tap_to_check">Торкніться, щоб перевірити статус відкликання</string>
-    <string name="ts_revocation_not_yet_checked">Ще не перевірено — торкніться, щоб перевірити</string>
-    <string name="ts_fetch_keybox_blocked">Ваш Keybox дійсний — завантаження не потрібне</string>
+    <string name="ts_revocation_not_yet_checked">Ще не перевірено. Торкніться, щоб перевірити</string>
+    <string name="ts_fetch_keybox_blocked">Ваш Keybox дійсний, завантаження не потрібне</string>
     <string name="ts_fetch_keybox_last_fetched">Останнє завантаження: %1$s</string>
     <string name="ts_fetch_keybox_auto_replaced">Keybox автоматично замінено на дійсний</string>
     <string name="ts_fetch_keybox_soft_banned_refetch">Keybox тимчасово обмежений. Залишаємо його та шукаємо кращий…</string>
@@ -1707,7 +1719,7 @@
     <string name="separate_app_sound_games_only_title">Лише під час гри</string>
     <string name="separate_app_sound_games_only_summary">Вмикати із запуском гри й вимикати після виходу</string>
     <string name="separate_app_sound_apps">Додатки, що грають із динаміка</string>
-    <string name="separate_app_sound_footer">Коли підключено навушники або колонку, вибрані додатки грають із динаміка телефона, а решта – на підключеному пристрої. Обидва можуть грати одночасно.</string>
+    <string name="separate_app_sound_footer">Коли підключено навушники або колонку, вибрані додатки грають із динаміка телефона, а решта на підключеному пристрої. Обидва можуть грати одночасно.</string>
     <string name="qs_tile_transparency_title">Прозорість плиток</string>
-    <string name="qs_tile_transparency_summary">Наскільки крізь плитки видно розмите тло. 0% — щільний тон</string>
+    <string name="qs_tile_transparency_summary">Наскільки крізь плитки видно розмите тло. 0% означає щільний тон</string>
 </resources>

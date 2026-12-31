@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 Project Matrixx
+     SPDX-License-Identifier: Apache-2.0
+-->
+<View
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/color_sample"
+    android:layout_width="34dp"
+    android:layout_height="34dp"
+    android:importantForAccessibility="no" />
