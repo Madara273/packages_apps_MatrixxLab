@@ -30,10 +30,9 @@
     <string name="system_blur_rim_glass_edge_width_title">Глибина скосу скла</string>
     <string name="system_blur_rim_glass_edge_pow_title">Різкість краю</string>
     <string name="system_blur_rim_glass_edge_pow_summary">Що більше значення, то ближче відблиск до зовнішнього краю</string>
-    <string name="system_blur_preview_title">Попередній перегляд розмиття</string>
     <string name="system_blur_preview_description">Переглядайте зміни розмиття, відтінку й скляного контуру в реальному часі</string>
-    <string name="system_blur_preview_use_light_backdrop">Світле тло</string>
-    <string name="system_blur_preview_use_dark_backdrop">Темне тло</string>
+    <string name="system_blur_preview_light_theme">Світла тема</string>
+    <string name="system_blur_preview_dark_theme">Темна тема</string>
     <string name="system_blur_preview_default_label">Типово</string>
     <string name="system_blur_preview_disabled_label">Вимкнено</string>
     <string-array name="system_blur_tint_modes">
@@ -49,14 +48,16 @@
         <item>Класичне матове скло</item>
     </string-array>
     <string name="system_blur_glass_category">Скло</string>
+    <string name="system_blur_dark_glass_category">Скло в темній темі</string>
+    <string name="system_blur_light_glass_category">Скло у світлій темі</string>
     <string name="system_blur_rim_details_title">Тонке налаштування</string>
     <string name="system_blur_rim_details_summary">Показати дрібніші параметри цього стилю</string>
     <string name="system_blur_rim_details_hide">Сховати дрібніші параметри</string>
     <string name="system_blur_reset_button">Скинути</string>
     <string name="system_blur_reset_title">Скинути налаштування скла?</string>
-    <string name="system_blur_reset_message">Сила, відтінок і контур повернуться до типових.</string>
+    <string name="system_blur_reset_message">Усе про скло та його контур повернеться до типового, в обох темах.</string>
     <string name="system_blur_transparency_title">Прозорість</string>
-    <string name="system_blur_transparency_summary" formatted="false">Наскільки крізь скло видно розмите тло. 0% — суцільний колір</string>
+    <string name="system_blur_transparency_summary" formatted="false">Наскільки крізь скло видно розмите тло. 0% означає суцільний колір</string>
     <string name="system_blur_darkening_title">Затемнення</string>
-    <string name="system_blur_darkening_summary" formatted="false">0% — без затемнення</string>
+    <string name="system_blur_darkening_summary" formatted="false">0% означає без затемнення</string>
 </resources>

@@ -6,6 +6,7 @@
 package com.matrixx.settings.fragments.ui;
 
 import android.content.Context;
+import android.content.res.Configuration;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.LinearGradient;
@@ -43,7 +44,8 @@ public class SystemBlurPreviewView extends LinearLayout {
 
     private AxBlurCustomization.State mState;
     private float mBlurRadiusPx;
-    private boolean mLightBackdrop;
+    private boolean mLightTheme;
+    @Nullable private Context mThemeContext;
     private int mRecordedWidth = -1;
     private int mRecordedHeight = -1;
     private boolean mRecordedLight;
@@ -75,9 +77,18 @@ public class SystemBlurPreviewView extends LinearLayout {
         invalidate();
     }
 
-    public void setLightBackdrop(boolean light) {
-        if (mLightBackdrop == light) return;
-        mLightBackdrop = light;
+    /** Shows the glass of the other theme too, whichever one the system uses. */
+    public void setLightTheme(boolean light) {
+        if (mThemeContext != null && mLightTheme == light) return;
+        mLightTheme = light;
+        final Configuration configuration = new Configuration();
+        configuration.uiMode = (getResources().getConfiguration().uiMode
+                & ~Configuration.UI_MODE_NIGHT_MASK)
+                | (light ? Configuration.UI_MODE_NIGHT_NO : Configuration.UI_MODE_NIGHT_YES);
+        mThemeContext = getContext().createConfigurationContext(configuration);
+        ((TextView) findViewById(R.id.system_blur_preview_title)).setText(light
+                ? R.string.system_blur_light_glass_category
+                : R.string.system_blur_dark_glass_category);
         updateTextColor();
         mRecordedWidth = -1;
         invalidate();
@@ -134,12 +145,12 @@ public class SystemBlurPreviewView extends LinearLayout {
         mPaint.setAntiAlias(true);
         mPaint.setStyle(Paint.Style.STROKE);
         mPaint.setStrokeWidth(d);
-        mPaint.setColor(mLightBackdrop ? 0x24000000 : 0x26FFFFFF);
+        mPaint.setColor(mLightTheme ? 0x24000000 : 0x26FFFFFF);
         canvas.drawRoundRect(mStageRect, stageCorner, stageCorner, mPaint);
     }
 
     private void ensureBackdropNodes(int w, int h) {
-        if (mRecordedWidth != w || mRecordedHeight != h || mRecordedLight != mLightBackdrop
+        if (mRecordedWidth != w || mRecordedHeight != h || mRecordedLight != mLightTheme
                 || !mBackdropNode.hasDisplayList()) {
             mBackdropNode.setPosition(0, 0, w, h);
             final RecordingCanvas rc = mBackdropNode.beginRecording(w, h);
@@ -150,7 +161,7 @@ public class SystemBlurPreviewView extends LinearLayout {
             }
             mRecordedWidth = w;
             mRecordedHeight = h;
-            mRecordedLight = mLightBackdrop;
+            mRecordedLight = mLightTheme;
             mBlurEffectRadius = -1f;
         }
         if (mBlurEffectRadius != mBlurRadiusPx || !mBlurredNode.hasDisplayList()) {
@@ -175,7 +186,7 @@ public class SystemBlurPreviewView extends LinearLayout {
         mPaint.reset();
         mPaint.setAntiAlias(true);
         mPaint.setStyle(Paint.Style.FILL);
-        final int[] baseColors = mLightBackdrop
+        final int[] baseColors = mLightTheme
                 ? new int[]{0xFFF5F2F3, 0xFFF0E5E8, 0xFFE5E7EC}
                 : new int[]{0xFF0B0D12, 0xFF1A1016, 0xFF300E18};
         mPaint.setShader(new LinearGradient(0f, 0f, w, h, baseColors, null, Shader.TileMode.CLAMP));
@@ -193,7 +204,7 @@ public class SystemBlurPreviewView extends LinearLayout {
         mPaint.setStrokeCap(Paint.Cap.ROUND);
         mPaint.setStrokeJoin(Paint.Join.ROUND);
         mPaint.setStrokeWidth(2.2f * getResources().getDisplayMetrics().density);
-        mPaint.setColor(mLightBackdrop ? 0x1E650D20 : 0x30FF536A);
+        mPaint.setColor(mLightTheme ? 0x1E650D20 : 0x30FF536A);
         canvas.drawPath(mark, mPaint);
 
         // Layered crimson ribbons give the live blur sample a distinct Matrixx identity.
@@ -211,7 +222,7 @@ public class SystemBlurPreviewView extends LinearLayout {
         ribbon.close();
         mPaint.setStyle(Paint.Style.FILL);
         mPaint.setShader(new LinearGradient(0f, 0.35f * h, w, 0.8f * h,
-                mLightBackdrop
+                mLightTheme
                         ? new int[]{0x00A31632, 0xB8B82942, 0xD77A2638}
                         : new int[]{0x003E0A16, 0xE8BE1834, 0xC85A1025},
                 null, Shader.TileMode.CLAMP));
@@ -227,7 +238,7 @@ public class SystemBlurPreviewView extends LinearLayout {
         mPaint.setShader(null);
         mPaint.setStyle(Paint.Style.STROKE);
         mPaint.setStrokeWidth(1.1f * getResources().getDisplayMetrics().density);
-        mPaint.setColor(mLightBackdrop ? 0x70FFFFFF : 0xAFFF8290);
+        mPaint.setColor(mLightTheme ? 0x70FFFFFF : 0xAFFF8290);
         canvas.drawPath(highlight, mPaint);
     }
 
@@ -272,7 +283,8 @@ public class SystemBlurPreviewView extends LinearLayout {
     }
 
     private int resolveSurfaceTint() {
-        return mState != null ? mState.resolveSurfaceColor(getContext()) : Color.TRANSPARENT;
+        return mState != null ? mState.resolveSurfaceColor(
+                mThemeContext != null ? mThemeContext : getContext()) : Color.TRANSPARENT;
     }
 
     private boolean isSurfaceLight() {
@@ -281,6 +293,6 @@ public class SystemBlurPreviewView extends LinearLayout {
         final double tintLuma = (0.299 * Color.red(tint)
                 + 0.587 * Color.green(tint)
                 + 0.114 * Color.blue(tint)) / 255.0;
-        return alpha * tintLuma + (1f - alpha) * (mLightBackdrop ? 0.82 : 0.24) > 0.52;
+        return alpha * tintLuma + (1f - alpha) * (mLightTheme ? 0.82 : 0.24) > 0.52;
     }
 }

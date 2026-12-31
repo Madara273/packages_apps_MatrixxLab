@@ -32,10 +32,9 @@
     <string name="system_blur_rim_glass_edge_width_title">Glass bevel depth</string>
     <string name="system_blur_rim_glass_edge_pow_title">Edge sharpness</string>
     <string name="system_blur_rim_glass_edge_pow_summary">Higher values concentrate the specular highlight closer to the outer edge</string>
-    <string name="system_blur_preview_title">Blur preview</string>
     <string name="system_blur_preview_description">Live preview of system blur, tint and glass rim</string>
-    <string name="system_blur_preview_use_light_backdrop">Use light backdrop</string>
-    <string name="system_blur_preview_use_dark_backdrop">Use dark backdrop</string>
+    <string name="system_blur_preview_light_theme">Light theme</string>
+    <string name="system_blur_preview_dark_theme">Dark theme</string>
     <string name="system_blur_preview_default_label">Default</string>
     <string name="system_blur_preview_disabled_label">Disabled</string>
     <string-array name="system_blur_tint_modes">
@@ -63,12 +62,14 @@
         <item>0</item>
     </string-array>
     <string name="system_blur_glass_category">Glass</string>
+    <string name="system_blur_dark_glass_category">Glass in the dark theme</string>
+    <string name="system_blur_light_glass_category">Glass in the light theme</string>
     <string name="system_blur_rim_details_title">Fine tuning</string>
     <string name="system_blur_rim_details_summary">Show the finer settings of this rim style</string>
     <string name="system_blur_rim_details_hide">Hide the finer settings</string>
     <string name="system_blur_reset_button">Reset</string>
     <string name="system_blur_reset_title">Reset the glass?</string>
-    <string name="system_blur_reset_message">The strength, tint and rim return to their defaults.</string>
+    <string name="system_blur_reset_message">Everything about the glass and its rim returns to the defaults, in both themes.</string>
     <string name="system_blur_transparency_title">Transparency</string>
     <string name="system_blur_transparency_summary" formatted="false">How much of the blur is seen through the glass. 0% is a solid color</string>
     <string name="system_blur_darkening_title">Darkening</string>

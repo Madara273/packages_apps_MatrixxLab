@@ -25,7 +25,7 @@
             android:id="@+id/system_blur_preview_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/system_blur_preview_title"
+            android:text="@string/system_blur_dark_glass_category"
             android:textAppearance="@style/TextAppearance.Material3.TitleMedium" />
 
         <TextView
@@ -42,7 +42,7 @@
         android:orientation="horizontal">
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/system_blur_preview_backdrop_toggle"
+            android:id="@+id/system_blur_preview_theme_toggle"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="0dp"
             android:layout_weight="1"
@@ -50,7 +50,7 @@
             android:minHeight="48dp"
             android:paddingHorizontal="4dp"
             android:textSize="16sp"
-            android:text="@string/system_blur_preview_use_light_backdrop" />
+            android:text="@string/system_blur_preview_light_theme" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/system_blur_preview_reset"

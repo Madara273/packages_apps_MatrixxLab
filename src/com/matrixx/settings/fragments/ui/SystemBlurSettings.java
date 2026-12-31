@@ -46,7 +46,7 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
     private static final String STATE_RIM_DETAILS = "system_blur_rim_details";
     /** The first entry of the lists: the glass of the system, or no rim at all. */
     private static final int NOT_SET = -1;
-    private static final String STATE_LIGHT_BACKDROP = "system_blur_light_backdrop";
+    private static final String STATE_LIGHT_THEME = "system_blur_light_theme";
     private static final int DEFAULT_RADIUS_DP = 30;
     private static final Map<String, Integer> CLASSIC_DETAILS = Map.of(
             AxBlurCustomization.RIM_TOP_ALPHA, AxBlurCustomization.DEFAULT_RIM_TOP_ALPHA,
@@ -84,17 +84,18 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
     private AxBlurCustomization mCustomization;
     private SystemBlurPreviewView mPreviewView;
     private TextView mHeaderSummary;
-    private Button mBackdropToggle;
+    private Button mThemeToggle;
     private AlertDialog mResetDialog;
-    private boolean mLightBackdrop;
+    private boolean mLightTheme;
     private boolean mShowRimDetails;
     private boolean mObserving;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        mLightTheme = !getResources().getConfiguration().isNightModeActive();
         if (savedInstanceState != null) {
-            mLightBackdrop = savedInstanceState.getBoolean(STATE_LIGHT_BACKDROP, false);
+            mLightTheme = savedInstanceState.getBoolean(STATE_LIGHT_THEME, mLightTheme);
             mShowRimDetails = savedInstanceState.getBoolean(STATE_RIM_DETAILS, false);
         }
         mCustomization = AxBlurCustomization.getInstance(requireContext());
@@ -103,6 +104,10 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
         findPreference(AxBlurCustomization.RADIUS_DP).setOnPreferenceChangeListener(
                 (preference, value) -> putGlobal(AxBlurCustomization.RADIUS_ENABLED,
                         (Integer) value != DEFAULT_RADIUS_DP ? 1 : 0));
+        showThemeOf(AxBlurCustomization.TRANSPARENCY, false);
+        showThemeOf(AxBlurCustomization.DARKENING, false);
+        showThemeOf(AxBlurCustomization.LIGHT_TRANSPARENCY, true);
+        showThemeOf(AxBlurCustomization.LIGHT_DARKENING, true);
         findPreference(KEY_TINT).setOnPreferenceChangeListener((preference, value) -> {
             final int mode = Integer.parseInt((String) value);
             if (mode != NOT_SET) putGlobal(AxBlurCustomization.TINT_MODE, mode);
@@ -135,18 +140,10 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
         final LayoutPreference previewContainer = findPreference("system_blur_preview");
         mPreviewView = previewContainer.findViewById(R.id.system_blur_preview_view);
         mHeaderSummary = previewContainer.findViewById(R.id.system_blur_preview_header_summary);
-        mBackdropToggle = previewContainer.findViewById(R.id.system_blur_preview_backdrop_toggle);
+        mThemeToggle = previewContainer.findViewById(R.id.system_blur_preview_theme_toggle);
 
-        mPreviewView.setLightBackdrop(mLightBackdrop);
-        updateBackdropToggleLabel();
-
-        mBackdropToggle.setOnClickListener(v -> {
-            mLightBackdrop = !mLightBackdrop;
-            if (mPreviewView != null) {
-                mPreviewView.setLightBackdrop(mLightBackdrop);
-            }
-            updateBackdropToggleLabel();
-        });
+        showTheme(mLightTheme);
+        mThemeToggle.setOnClickListener(v -> showTheme(!mLightTheme));
         previewContainer.findViewById(R.id.system_blur_preview_reset)
                 .setOnClickListener(v -> showResetDialog());
 
@@ -156,7 +153,7 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putBoolean(STATE_LIGHT_BACKDROP, mLightBackdrop);
+        outState.putBoolean(STATE_LIGHT_THEME, mLightTheme);
         outState.putBoolean(STATE_RIM_DETAILS, mShowRimDetails);
     }
 
@@ -205,7 +202,7 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
         }
         mPreviewView = null;
         mHeaderSummary = null;
-        mBackdropToggle = null;
+        mThemeToggle = null;
         super.onDestroyView();
     }
 
@@ -271,11 +268,20 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
         }
     }
 
-    private void updateBackdropToggleLabel() {
-        if (mBackdropToggle == null) return;
-        mBackdropToggle.setText(mLightBackdrop
-                ? R.string.system_blur_preview_use_dark_backdrop
-                : R.string.system_blur_preview_use_light_backdrop);
+    /** The preview shows the theme whose glass is being changed. */
+    private void showThemeOf(String key, boolean light) {
+        findPreference(key).setOnPreferenceChangeListener((preference, value) -> {
+            showTheme(light);
+            return true;
+        });
+    }
+
+    private void showTheme(boolean light) {
+        mLightTheme = light;
+        if (mPreviewView == null) return;
+        mPreviewView.setLightTheme(light);
+        mThemeToggle.setText(light ? R.string.system_blur_preview_dark_theme
+                : R.string.system_blur_preview_light_theme);
     }
 
     private void refreshPreview() {
@@ -357,6 +363,10 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
                 AxBlurCustomization.DEFAULT_TRANSPARENCY);
         resetSeekBar(resolver, AxBlurCustomization.DARKENING,
                 AxBlurCustomization.DEFAULT_DARKENING);
+        resetSeekBar(resolver, AxBlurCustomization.LIGHT_TRANSPARENCY,
+                AxBlurCustomization.DEFAULT_TRANSPARENCY);
+        resetSeekBar(resolver, AxBlurCustomization.LIGHT_DARKENING,
+                AxBlurCustomization.DEFAULT_LIGHT_DARKENING);
         putGlobal(AxBlurCustomization.RIM_ENABLED, 1);
         putGlobal(AxBlurCustomization.RIM_STYLE, AxBlurCustomization.DEFAULT_RIM_STYLE);
         putGlobal(AxBlurCustomization.RIM_COLOR, AxBlurCustomization.DEFAULT_RIM_COLOR);
