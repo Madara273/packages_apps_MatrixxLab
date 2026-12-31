@@ -1404,12 +1404,12 @@
     <string name="lockscreen_custom_clock_aod_anim_title">Анімація AOD годинника</string>
     <string name="lockscreen_custom_clock_aod_anim_summary">Налаштування анімації Always On Display для годинника</string>
     <!-- Dynamic Bar -->
-    <string name="dynamic_bar">Dynamic Bar</string>
+    <string name="dynamic_bar">Динамічна панель</string>
     <string name="dynamic_bar_summary">Розумна плашка в рядку стану для активних подій: запису екрана, медіа, таймерів тощо</string>
-    <string name="dynamic_bar_enable">Увімкнути Dynamic Bar</string>
+    <string name="dynamic_bar_enable">Увімкнути Динамічну панель</string>
     <string name="dynamic_bar_enable_summary">Показувати динамічну плашку в рядку стану для поточних подій</string>
-    <string name="dynamic_bar_keyguard_enable">Dynamic Bar на екрані блокування</string>
-    <string name="dynamic_bar_keyguard_enable_summary">Замінити стандартну інформацію екрана блокування на плашку Dynamic Bar із кнопками керування та швидкими діями</string>
+    <string name="dynamic_bar_keyguard_enable">Динамічна панель на екрані блокування</string>
+    <string name="dynamic_bar_keyguard_enable_summary">Замінити стандартну інформацію екрана блокування на плашку Динамічної панелі з кнопками керування та швидкими діями</string>
     <string name="dynamic_bar_keyguard_battery_chip">Інфо про батарею на екрані блокування</string>
     <string name="dynamic_bar_keyguard_battery_chip_disabled">Ніколи не показувати</string>
     <string name="dynamic_bar_keyguard_battery_chip_charging">Лише під час заряджання</string>
@@ -1461,19 +1461,19 @@
     <string name="dynamic_bar_event_app_switch_summary">Показувати плашку при перемиканні між останніми додатками</string>
     <string name="dynamic_bar_event_biometric">Біометричне розблокування</string>
     <string name="dynamic_bar_event_biometric_summary">Показувати плашку при розблокуванні відбитком або обличчям</string>
-    <string name="dynamic_bar_guide_title">Як користуватися Dynamic Bar</string>
+    <string name="dynamic_bar_guide_title">Як користуватися Динамічною панеллю</string>
     <string name="dynamic_bar_guide_chip">Події з’являються в рядку стану, відображаючи активні процеси, такі як запис, відтворення медіа чи таймери</string>
     <string name="dynamic_bar_guide_swipe">Якщо активні кілька подій одночасно, гортайте вліво або вправо по плашці, щоб перемикатися між ними</string>
     <string name="dynamic_bar_guide_expand">Натисніть на плашку, щоб розгорнути її в детальну картку з кнопками керування та додатковою інформацією</string>
     <string name="dynamic_bar_guide_dismiss">Змахніть розгорнуту картку вбік, щоб закрити її. Подія продовжиться у фоновому режимі</string>
-    <string name="dynamic_bar_guide_keyguard">Плашка Dynamic Bar також з’являється внизу екрана блокування з кнопками керування плеєром та швидкими діями</string>
+    <string name="dynamic_bar_guide_keyguard">Плашка Динамічної панелі також з’являється внизу екрана блокування з кнопками керування плеєром та швидкими діями</string>
     <string name="dynamic_bar_guide_chip_title">Вигляд плашки</string>
     <string name="dynamic_bar_guide_swipe_title">Гортання між подіями</string>
     <string name="dynamic_bar_guide_expand_title">Натискання для розгортання</string>
     <string name="dynamic_bar_guide_dismiss_title">Змахніть, щоб закрити</string>
     <string name="dynamic_bar_guide_keyguard_title">Плашка екрана блокування</string>
-    <string name="dynamic_bar_footer_title">Про Dynamic Bar</string>
-    <string name="dynamic_bar_footer_body">Dynamic Bar перетворює ваш рядок стану на інтерактивний центр. Інформаційні плашки з’являються та анімуються на основі системних подій, дозволяючи бачити головне з першого погляду, не відволікаючись від роботи.\n\nКожен тип подій має свій колір акценту та розгорнуту картку зі швидкими діями.</string>
+    <string name="dynamic_bar_footer_title">Про Динамічну панель</string>
+    <string name="dynamic_bar_footer_body">Динамічна панель перетворює ваш рядок стану на інтерактивний центр. Інформаційні плашки з’являються та анімуються на основі системних подій, дозволяючи бачити головне з першого погляду, не відволікаючись від роботи.\n\nКожен тип подій має свій колір акценту та розгорнуту картку зі швидкими діями.</string>
     <!-- Depth Wallpaper -->
     <string name="depthwall_file_header_select_title">Вибрати об’єкт для depth wallpaper</string>
     <string name="depthwall_file_header_select_summary">Вибір зображення об’єкта з пам’яті пристрою</string>
