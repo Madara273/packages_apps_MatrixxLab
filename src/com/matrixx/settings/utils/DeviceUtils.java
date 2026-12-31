@@ -40,6 +40,12 @@ import java.util.Arrays;
 
 public class DeviceUtils {
 
+    /** Whether the display has a cutout, no matter if it is centered or in a corner. */
+    public static boolean hasCutout(Context context) {
+        final Display display = context.getDisplay();
+        return display != null && display.getCutout() != null;
+    }
+
     /* returns whether the device has a centered display cutout or not. */
     public static boolean hasCenteredCutout(Context context) {
         Display display = context.getDisplay();

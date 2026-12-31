@@ -73,7 +73,7 @@ public class StatusBar extends SettingsPreferenceFragment implements
 
         mDynamicIsland = findPreference(DYNAMIC_ISLAND);
         if (mDynamicIsland != null) {
-            mDynamicIsland.setVisible(DeviceUtils.hasCenteredCutout(context));
+            mDynamicIsland.setVisible(DeviceUtils.hasCutout(context));
         }
 
         mQuickPulldown =
@@ -226,7 +226,7 @@ public class StatusBar extends SettingsPreferenceFragment implements
                 List<String> keys = super.getNonIndexableKeys(context);
                 final Resources resources = context.getResources();
 
-                if (!DeviceUtils.hasCenteredCutout(context)) {
+                if (!DeviceUtils.hasCutout(context)) {
                         keys.add(DYNAMIC_ISLAND);
                     }
 

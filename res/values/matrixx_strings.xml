@@ -1831,14 +1831,14 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="status_bar_dynamic_island_title">Dynamic island</string>
     <string name="status_bar_dynamic_island_summary">Configure the island and choose which features can appear</string>
     <string name="dynamic_island_footer_title">About Dynamic Island</string>
-    <string name="dynamic_island_intro">Turn on Dynamic island and choose the features you want in the centered chip.</string>
+    <string name="dynamic_island_intro">Turn on Dynamic island and choose the features you want. It grows out of the camera and only shows up while something is going on.</string>
     <string name="dynamic_island_features_title">Features</string>
     <string name="dynamic_island_media_controls_title">Media controls</string>
     <string name="dynamic_island_media_controls_summary">Show playback controls and artwork in the island</string>
     <string name="dynamic_island_screen_recording_title">Screen recording</string>
     <string name="dynamic_island_screen_recording_summary">Show the recording timer and controls in the island</string>
     <string name="dynamic_island_alarms_title">Alarms</string>
-    <string name="dynamic_island_alarms_summary">Show your next alarm or active alarm notification in the island</string>
+    <string name="dynamic_island_alarms_summary">Show an alarm in the island when it is about to ring, rings or is snoozed</string>
     <string name="dynamic_island_flashlight_title">Flashlight</string>
     <string name="dynamic_island_flashlight_summary">Show flashlight status in the island when it is enabled</string>
     <string name="dynamic_island_stopwatch_title">Stopwatch</string>
