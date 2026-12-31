@@ -189,7 +189,7 @@
             settings:min="0"
             settings:interval="1"
             settings:units="%"
-            android:defaultValue="12" />
+            android:defaultValue="20" />
 
         <com.matrixx.settings.preferences.SystemSettingSeekBarPreference
             android:key="qs_tile_transparency"
