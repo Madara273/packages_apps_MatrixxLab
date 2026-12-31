@@ -46,19 +46,8 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
         private const val MUSIC_COLOR_MODE_CUSTOM = 3
 
         private const val KEY_RING_COLOR = "cutout_progress_ring_color"
-        private const val KEY_ERROR_COLOR = "cutout_progress_error_color"
-        private const val KEY_FLASH_COLOR = "cutout_progress_finish_flash_color"
-        private const val KEY_BG_COLOR = "cutout_progress_bg_ring_color"
-        private const val KEY_FINISH_STYLE = "cutout_progress_finish_style"
-        private const val KEY_EASING = "cutout_progress_easing"
-        private const val KEY_PERCENT_POSITION = "cutout_progress_percent_position"
-        private const val KEY_FILENAME_POSITION = "cutout_progress_filename_position"
-        private const val KEY_FILENAME_TRUNCATE = "cutout_progress_filename_truncate"
 
         private const val DEFAULT_RING_COLOR = 0xFF2196F3.toInt()
-        private const val DEFAULT_ERROR_COLOR = 0xFFF44336.toInt()
-        private const val DEFAULT_FLASH_COLOR = 0xFFFFFFFF.toInt()
-        private const val DEFAULT_BG_COLOR = 0xFF808080.toInt()
         private const val DEFAULT_MUSIC_COLOR = 0xFF9C27B0.toInt()
     }
 
@@ -66,16 +55,7 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
     private lateinit var musicColorModePref: ListPreference
 
     private lateinit var ringColorPref: Preference
-    private lateinit var errorColorPref: Preference
-    private lateinit var flashColorPref: Preference
-    private lateinit var bgColorPref: Preference
     private lateinit var musicColorPref: Preference
-
-    private lateinit var finishStylePref: ListPreference
-    private lateinit var easingPref: ListPreference
-    private lateinit var pctPosPref: ListPreference
-    private lateinit var fnamePosPref: ListPreference
-    private lateinit var fnameTruncPref: ListPreference
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.cutout_progress_settings)
@@ -84,19 +64,9 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
         musicColorModePref = findPreference(KEY_MUSIC_COLOR_MODE)!!
 
         ringColorPref = findPreference(KEY_RING_COLOR)!!
-        errorColorPref = findPreference(KEY_ERROR_COLOR)!!
-        flashColorPref = findPreference(KEY_FLASH_COLOR)!!
-        bgColorPref = findPreference(KEY_BG_COLOR)!!
         musicColorPref = findPreference(KEY_MUSIC_CUSTOM_COLOR)!!
 
-        finishStylePref = findPreference(KEY_FINISH_STYLE)!!
-        easingPref = findPreference(KEY_EASING)!!
-        pctPosPref = findPreference(KEY_PERCENT_POSITION)!!
-        fnamePosPref = findPreference(KEY_FILENAME_POSITION)!!
-        fnameTruncPref = findPreference(KEY_FILENAME_TRUNCATE)!!
-
         refreshColorSummaries()
-        syncListPreferences()
 
         val storedMode = readSecureInt(KEY_RING_COLOR_MODE, COLOR_MODE_ACCENT)
         ringColorModePref.value = storedMode.toString()
@@ -117,30 +87,6 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
             )
             true
         }
-        errorColorPref.setOnPreferenceClickListener {
-            showColorPicker(
-                title = getString(R.string.cutout_progress_error_color_title),
-                key = KEY_ERROR_COLOR,
-                default = DEFAULT_ERROR_COLOR
-            )
-            true
-        }
-        flashColorPref.setOnPreferenceClickListener {
-            showColorPicker(
-                title = getString(R.string.cutout_progress_finish_flash_color_title),
-                key = KEY_FLASH_COLOR,
-                default = DEFAULT_FLASH_COLOR
-            )
-            true
-        }
-        bgColorPref.setOnPreferenceClickListener {
-            showColorPicker(
-                title = getString(R.string.cutout_progress_bg_ring_color_title),
-                key = KEY_BG_COLOR,
-                default = DEFAULT_BG_COLOR
-            )
-            true
-        }
         musicColorPref.setOnPreferenceClickListener {
             showColorPicker(
                 title = getString(R.string.cutout_progress_music_custom_color_title),
@@ -149,12 +95,6 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
             )
             true
         }
-
-        finishStylePref.onPreferenceChangeListener = this
-        easingPref.onPreferenceChangeListener = this
-        pctPosPref.onPreferenceChangeListener = this
-        fnamePosPref.onPreferenceChangeListener = this
-        fnameTruncPref.onPreferenceChangeListener = this
     }
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
@@ -174,18 +114,6 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
         when (key) {
             KEY_RING_COLOR_MODE -> ringColorPref.isVisible = (mode == COLOR_MODE_CUSTOM)
             KEY_MUSIC_COLOR_MODE -> musicColorPref.isVisible = (mode == MUSIC_COLOR_MODE_CUSTOM)
-        }
-    }
-
-    private fun syncListPreferences() {
-        listOf(
-            finishStylePref to 0,
-            easingPref to 0,
-            pctPosPref to 0,
-            fnamePosPref to 4,
-            fnameTruncPref to 0
-        ).forEach { (pref, default) ->
-            pref.value = readSecureInt(pref.key, default).toString()
         }
     }
 
@@ -220,9 +148,6 @@ class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
 
     private fun refreshColorSummaries() {
         ringColorPref.summary = "#${argbToHex(readSecureInt(KEY_RING_COLOR, DEFAULT_RING_COLOR))}"
-        errorColorPref.summary = "#${argbToHex(readSecureInt(KEY_ERROR_COLOR, DEFAULT_ERROR_COLOR))}"
-        flashColorPref.summary = "#${argbToHex(readSecureInt(KEY_FLASH_COLOR, DEFAULT_FLASH_COLOR))}"
-        bgColorPref.summary = "#${argbToHex(readSecureInt(KEY_BG_COLOR, DEFAULT_BG_COLOR))}"
         musicColorPref.summary = "#${argbToHex(readSecureInt(KEY_MUSIC_CUSTOM_COLOR, DEFAULT_MUSIC_COLOR))}"
     }
 

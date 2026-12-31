@@ -994,7 +994,7 @@
     <string name="cutout_progress_error_color_title">Колір помилки</string>
     <string name="cutout_progress_finish_flash_color_title">Колір завершення</string>
     <string name="cutout_progress_bg_ring_color_title">Колір фонового кільця</string>
-    <string name="cutout_progress_opacity_title">Прозорість кільця</string>
+    <string name="cutout_progress_opacity_title">Непрозорість кільця</string>
     <string name="cutout_progress_stroke_width_title">Товщина лінії</string>
     <string name="cutout_progress_ring_gap_title">Відступ кільця</string>
     <string name="cutout_progress_clockwise_title">За годинниковою стрілкою</string>
@@ -1020,7 +1020,7 @@
     <string name="cutout_progress_offset_x_title">Горизонтальний зсув</string>
     <string name="cutout_progress_offset_y_title">Вертикальний зсув</string>
     <string name="cutout_progress_percent_enabled_title">Показ відсотків</string>
-    <string name="cutout_progress_percent_enabled_summary">Відображення прогресу у відсотках</string>
+    <string name="cutout_progress_percent_enabled_summary">Показувати відсоток завантаження числом під камерою</string>
     <string name="cutout_progress_percent_size_title">Розмір відсотків</string>
     <string name="cutout_progress_percent_bold_title">Жирний текст відсотків</string>
     <string name="cutout_progress_percent_position_title">Позиція відсотків</string>
@@ -1036,25 +1036,25 @@
     <string name="cutout_progress_badge_size_title">Розмір бейджа</string>
     <string name="cutout_progress_badge_offset_x_title">Зсув бейджа X</string>
     <string name="cutout_progress_badge_offset_y_title">Зсув бейджа Y</string>
-    <string name="cutout_progress_ring_color_mode_title">Режим кольору</string>
+    <string name="cutout_progress_ring_color_mode_title">Колір завантаження</string>
     <string name="cutout_progress_color_picker_title">Вибір кольору</string>
     <string name="cutout_progress_ring_color_mode_accent">Акцент</string>
     <string name="cutout_progress_ring_color_mode_rainbow">Райдужний</string>
     <string name="cutout_progress_ring_color_mode_custom">Користувацький</string>
     <!-- Charging Ring -->
     <string name="cutout_progress_cat_battery">Кільце батареї</string>
-    <string name="cutout_progress_battery_indicator_title">Показувати індикатор батареї</string>
-    <string name="cutout_progress_battery_indicator_summary">Відображає рівень батареї у вигляді симетричного кільця навколо вирізу під час заряджання або при повному заряді</string>
+    <string name="cutout_progress_battery_indicator_title">Показувати рівень батареї</string>
+    <string name="cutout_progress_battery_indicator_summary">Рівень батареї навколо камери, поки телефон не заряджається. Поступається музичному кільцю, поки грає музика</string>
     <string name="cutout_progress_charging_ring_title">Показувати кільце заряджання</string>
-    <string name="cutout_progress_charging_ring_summary">Відображає рівень батареї у вигляді симетричного кільця навколо вирізу під час заряджання</string>
+    <string name="cutout_progress_charging_ring_summary" formatted="false">Рівень батареї навколо камери під час заряджання. До 30% червоне, до 60% помаранчеве, далі зелене</string>
     <string name="cutout_progress_charging_pulse_title">Анімація імпульсу заряджання</string>
     <string name="cutout_progress_charging_pulse_summary">Безперервна пульсація від центру назовні під час заряджання</string>
     <!-- Music Ring -->
     <string name="cutout_progress_cat_music">Музичне кільце</string>
     <string name="cutout_progress_music_title">Увімкнути музичне кільце</string>
-    <string name="cutout_progress_music_summary">Показує візуалізацію, що відстежує відтворення музики</string>
+    <string name="cutout_progress_music_summary">Показувати навколо камери, скільки пісні вже програно</string>
     <string name="cutout_progress_music_color_mode_title">Режим кольору</string>
-    <string name="cutout_progress_music_color_mode_album_icon">Колір іконки альбому</string>
+    <string name="cutout_progress_music_color_mode_album_icon">Колір значка альбому</string>
     <string name="cutout_progress_music_color_mode_accent">Системний акцент</string>
     <string name="cutout_progress_music_color_mode_album_art">Обкладинка альбому</string>
     <string name="cutout_progress_music_color_mode_custom">Користувацький колір</string>

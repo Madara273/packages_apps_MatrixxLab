@@ -1203,7 +1203,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="cutout_progress_offset_x_title">Horizontal offset</string>
     <string name="cutout_progress_offset_y_title">Vertical offset</string>
     <string name="cutout_progress_percent_enabled_title">Show percentage</string>
-    <string name="cutout_progress_percent_enabled_summary">Display current download progress as a percentage label</string>
+    <string name="cutout_progress_percent_enabled_summary">Show the download progress as a number below the camera</string>
     <string name="cutout_progress_percent_size_title">Percentage text size</string>
     <string name="cutout_progress_percent_bold_title">Bold percentage</string>
     <string name="cutout_progress_percent_position_title">Percentage position</string>
@@ -1219,7 +1219,7 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <string name="cutout_progress_badge_size_title">Badge text size</string>
     <string name="cutout_progress_badge_offset_x_title">Badge horizontal offset</string>
     <string name="cutout_progress_badge_offset_y_title">Badge vertical offset</string>
-    <string name="cutout_progress_ring_color_mode_title">Ring color</string>
+    <string name="cutout_progress_ring_color_mode_title">Download color</string>
     <string name="cutout_progress_color_picker_title">Choose color</string>
     <string name="cutout_progress_ring_color_mode_accent">Accent</string>
     <string name="cutout_progress_ring_color_mode_rainbow">Rainbow</string>
@@ -1228,16 +1228,16 @@ sensors are subject to hardware compatibility. Enabling sensors for ambient disp
     <!-- Charging Ring -->
     <string name="cutout_progress_cat_battery">Battery ring</string>
     <string name="cutout_progress_battery_indicator_title">Show battery indicator</string>
-    <string name="cutout_progress_battery_indicator_summary">Display battery level as a symmetric ring around the cutout when charging or fully charged</string>
+    <string name="cutout_progress_battery_indicator_summary">Show the battery level around the camera while the phone is not charging. Gives way to the music ring while music plays</string>
     <string name="cutout_progress_charging_ring_title">Show charging ring</string>
-    <string name="cutout_progress_charging_ring_summary">Display battery level as a symmetric ring around the cutout while charging</string>
+    <string name="cutout_progress_charging_ring_summary" formatted="false">Show the battery level around the camera while charging. Red below 30%, orange below 60%, then green</string>
     <string name="cutout_progress_charging_pulse_title">Charging pulse animation</string>
     <string name="cutout_progress_charging_pulse_summary">Animate a repeating pulse from center outward while charging</string>
 
     <!-- Music Ring -->
     <string name="cutout_progress_cat_music">Music Ring</string>
     <string name="cutout_progress_music_title">Enable Music Ring</string>
-    <string name="cutout_progress_music_summary">Show a visualizer ring tracking current media playback</string>
+    <string name="cutout_progress_music_summary">Show the position in the song around the camera while music plays</string>
     <string name="cutout_progress_music_color_mode_title">Color Mode</string>
     <string name="cutout_progress_music_color_mode_album_icon">Album icon color</string>
     <string name="cutout_progress_music_color_mode_accent">System accent</string>
