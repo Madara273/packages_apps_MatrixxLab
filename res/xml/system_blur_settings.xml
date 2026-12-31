@@ -15,7 +15,7 @@
         android:title="@string/dialog_blur_title"
         android:icon="@drawable/ic_matrixx_dialogs"
         android:summary="@string/dialog_blur_summary"
-        android:defaultValue="true" />
+        android:defaultValue="false" />
 
     <PreferenceCategory android:title="@string/system_blur_glass_category">
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
