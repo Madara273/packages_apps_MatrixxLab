@@ -190,6 +190,9 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
             final CustomSeekBarPreference radius = findPreference(AxBlurCustomization.RADIUS_DP);
             radius.setValue(DEFAULT_RADIUS_DP);
         }
+        final CustomSeekBarPreference transparency =
+                findPreference(AxBlurCustomization.TRANSPARENCY);
+        transparency.setValue(mCustomization.getState().getTransparency());
         refreshPreview();
     }
 
@@ -230,7 +233,6 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
     private void updateTint(int mode) {
         ((ListPreference) findPreference(KEY_TINT)).setValue(String.valueOf(mode));
         show(AxBlurCustomization.TINT_COLOR, mode == AxBlurCustomization.TINT_CUSTOM);
-        show(AxBlurCustomization.TINT_ALPHA, mode != NOT_SET);
     }
 
     /** Shows only what the chosen style uses. */
@@ -324,7 +326,7 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
         final String colorPart = mode == AxBlurCustomization.TINT_CUSTOM
                 ? String.format(Locale.US, "#%06X", state.getTintColor() & 0x00FFFFFF)
                 : modeLabel;
-        return colorPart + " (" + state.getTintAlphaPercent() + "%)";
+        return colorPart;
     }
 
     private void showResetDialog() {
@@ -347,6 +349,10 @@ public class SystemBlurSettings extends SettingsPreferenceFragment {
         resetSeekBar(resolver, AxBlurCustomization.RADIUS_DP, DEFAULT_RADIUS_DP);
         putGlobal(AxBlurCustomization.RADIUS_ENABLED, 0);
         putGlobal(AxBlurCustomization.TINT_ENABLED, 0);
+        resetSeekBar(resolver, AxBlurCustomization.TRANSPARENCY,
+                AxBlurCustomization.DEFAULT_TRANSPARENCY);
+        resetSeekBar(resolver, AxBlurCustomization.DARKENING,
+                AxBlurCustomization.DEFAULT_DARKENING);
         putGlobal(AxBlurCustomization.RIM_ENABLED, 1);
         putGlobal(AxBlurCustomization.RIM_STYLE, AxBlurCustomization.DEFAULT_RIM_STYLE);
         putGlobal(AxBlurCustomization.RIM_COLOR, AxBlurCustomization.DEFAULT_RIM_COLOR);

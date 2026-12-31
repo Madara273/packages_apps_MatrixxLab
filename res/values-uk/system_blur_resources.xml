@@ -6,8 +6,6 @@
     <string name="system_blur_settings_summary">Одне скло для меню, діалогів і спливних повідомлень</string>
     <string name="system_blur_tint_mode_title">Відтінок</string>
     <string name="system_blur_custom_color_title">Власний колір</string>
-    <string name="system_blur_tint_alpha_title">Непрозорість відтінку</string>
-    <string name="system_blur_tint_alpha_summary" formatted="false">0% означає повну прозорість, а 100% — повну непрозорість</string>
     <string name="system_blur_radius_title">Сила розмиття</string>
     <string name="system_blur_rim_category">Скляний контур</string>
     <string name="system_blur_rim_style_title">Стиль контуру</string>
@@ -57,4 +55,8 @@
     <string name="system_blur_reset_button">Скинути</string>
     <string name="system_blur_reset_title">Скинути налаштування скла?</string>
     <string name="system_blur_reset_message">Сила, відтінок і контур повернуться до типових.</string>
+    <string name="system_blur_transparency_title">Прозорість</string>
+    <string name="system_blur_transparency_summary" formatted="false">Наскільки крізь скло видно розмите тло. 0% — суцільний колір</string>
+    <string name="system_blur_darkening_title">Затемнення</string>
+    <string name="system_blur_darkening_summary" formatted="false">0% — без затемнення</string>
 </resources>

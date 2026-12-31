@@ -44,13 +44,24 @@
             android:defaultValue="-12285185" />
 
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
-            android:key="ax_blur_tint_override_alpha"
-            android:title="@string/system_blur_tint_alpha_title"
+            android:key="ax_blur_transparency"
+            android:title="@string/system_blur_transparency_title"
             android:icon="@drawable/ic_matrixx_filter_frames"
-            android:summary="@string/system_blur_tint_alpha_summary"
+            android:summary="@string/system_blur_transparency_summary"
             settings:min="0"
             android:max="100"
             android:defaultValue="50"
+            settings:units="%"
+            settings:continuousUpdates="true" />
+
+        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
+            android:key="ax_blur_darkening"
+            android:title="@string/system_blur_darkening_title"
+            android:icon="@drawable/ic_matrixx_adjust"
+            android:summary="@string/system_blur_darkening_summary"
+            settings:min="0"
+            android:max="100"
+            android:defaultValue="0"
             settings:units="%"
             settings:continuousUpdates="true" />
 

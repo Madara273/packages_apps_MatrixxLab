@@ -8,8 +8,6 @@
     <string name="system_blur_settings_summary">One glass for menus, dialogs and pop-up messages</string>
     <string name="system_blur_tint_mode_title">Tint</string>
     <string name="system_blur_custom_color_title">Custom color</string>
-    <string name="system_blur_tint_alpha_title">Tint alpha</string>
-    <string name="system_blur_tint_alpha_summary" formatted="false">0% is transparent; 100% is opaque</string>
     <string name="system_blur_radius_title">Blur strength</string>
     <string name="system_blur_rim_category">Glass rim</string>
     <string name="system_blur_rim_style_title">Rim style</string>
@@ -71,4 +69,8 @@
     <string name="system_blur_reset_button">Reset</string>
     <string name="system_blur_reset_title">Reset the glass?</string>
     <string name="system_blur_reset_message">The strength, tint and rim return to their defaults.</string>
+    <string name="system_blur_transparency_title">Transparency</string>
+    <string name="system_blur_transparency_summary" formatted="false">How much of the blur is seen through the glass. 0% is a solid color</string>
+    <string name="system_blur_darkening_title">Darkening</string>
+    <string name="system_blur_darkening_summary" formatted="false">0% keeps the original color</string>
 </resources>

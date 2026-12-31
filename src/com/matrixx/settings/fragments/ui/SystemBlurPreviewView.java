@@ -21,7 +21,6 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
-import androidx.core.graphics.ColorUtils;
 
 import com.android.internal.graphics.drawable.AxBlurCustomization;
 import com.android.internal.graphics.drawable.AxBlurRimPainter;
@@ -273,12 +272,7 @@ public class SystemBlurPreviewView extends LinearLayout {
     }
 
     private int resolveSurfaceTint() {
-        if (mState != null && mState.tintEnabled) {
-            return mState.resolveTint(getContext(), 0);
-        }
-        // The glass that menus, dialogs and toasts have by default
-        final int color = getContext().getColor(com.android.internal.R.color.surface_effect_0);
-        return Color.alpha(color) < 0xff ? color : ColorUtils.setAlphaComponent(color, 0x99);
+        return mState != null ? mState.resolveSurfaceColor(getContext()) : Color.TRANSPARENT;
     }
 
     private boolean isSurfaceLight() {
