@@ -17,189 +17,80 @@
         android:summary="@string/dialog_blur_summary"
         android:defaultValue="false" />
 
-    <PreferenceCategory android:title="@string/system_blur_tint_category">
-        <com.matrixx.settings.preferences.GlobalSettingSwitchPreference
-            android:key="ax_blur_tint_override_enabled"
-            android:title="@string/system_blur_tint_override_title"
-            android:icon="@drawable/ic_matrixx_background_replace"
-            android:summary="@string/system_blur_tint_override_summary"
-            android:defaultValue="false" />
+    <PreferenceCategory android:title="@string/system_blur_glass_category">
+        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
+            android:key="ax_blur_radius_override_dp"
+            android:title="@string/system_blur_radius_title"
+            android:icon="@drawable/ic_matrixx_motion_blur"
+            settings:min="0"
+            android:max="60"
+            android:defaultValue="30"
+            settings:units="dp"
+            settings:continuousUpdates="true" />
 
-        <com.matrixx.settings.preferences.GlobalSettingListPreference
-            android:key="ax_blur_tint_override_mode"
+        <ListPreference
+            android:key="glass_tint"
             android:title="@string/system_blur_tint_mode_title"
             android:icon="@drawable/ic_matrixx_blur_circular"
             android:entries="@array/system_blur_tint_modes"
             android:entryValues="@array/system_blur_tint_mode_values"
-            android:summary="%s"
-            android:defaultValue="0"
-            android:dependency="ax_blur_tint_override_enabled" />
+            android:persistent="false"
+            settings:useSimpleSummaryProvider="true" />
 
         <com.matrixx.settings.preferences.colorpicker.GlobalSettingColorPickerPreference
             android:key="ax_blur_tint_override_color"
             android:title="@string/system_blur_custom_color_title"
             android:icon="@drawable/ic_matrixx_ink_marker"
-            android:defaultValue="-12285185"
-            android:dependency="ax_blur_tint_override_enabled" />
+            android:defaultValue="-12285185" />
 
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_tint_override_alpha"
             android:title="@string/system_blur_tint_alpha_title"
             android:icon="@drawable/ic_matrixx_filter_frames"
             android:summary="@string/system_blur_tint_alpha_summary"
-            android:min="0"
+            settings:min="0"
             android:max="100"
             android:defaultValue="50"
             settings:units="%"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_tint_override_enabled" />
+            settings:continuousUpdates="true" />
+
     </PreferenceCategory>
 
-    <PreferenceCategory android:title="@string/system_blur_radius_category">
-        <com.matrixx.settings.preferences.GlobalSettingSwitchPreference
-            android:key="ax_blur_radius_override_enabled"
-            android:title="@string/system_blur_radius_override_title"
-            android:icon="@drawable/ic_matrixx_blur_medium"
-            android:summary="@string/system_blur_radius_override_summary"
-            android:defaultValue="false" />
-
-        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
-            android:key="ax_blur_radius_override_dp"
-            android:title="@string/system_blur_radius_title"
-            android:icon="@drawable/ic_matrixx_motion_blur"
-            android:min="0"
-            android:max="60"
-            android:defaultValue="34"
-            settings:units="dp"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_radius_override_enabled" />
-    </PreferenceCategory>
     <PreferenceCategory android:title="@string/system_blur_rim_category">
-        <com.matrixx.settings.preferences.GlobalSettingSwitchPreference
-            android:key="ax_blur_rim_enabled"
-            android:title="@string/system_blur_rim_title"
-            android:icon="@drawable/ic_matrixx_border_clear"
-            android:summary="@string/system_blur_rim_summary"
-            android:defaultValue="true" />
-
-        <com.matrixx.settings.preferences.GlobalSettingListPreference
-            android:key="ax_blur_rim_style"
+        <ListPreference
+            android:key="glass_rim"
             android:title="@string/system_blur_rim_style_title"
             android:icon="@drawable/ic_matrixx_line_style"
             android:entries="@array/system_blur_rim_styles"
             android:entryValues="@array/system_blur_rim_style_values"
-            android:summary="%s"
-            android:defaultValue="2"
-            android:dependency="ax_blur_rim_enabled" />
+            android:persistent="false"
+            settings:useSimpleSummaryProvider="true" />
 
         <com.matrixx.settings.preferences.colorpicker.GlobalSettingColorPickerPreference
             android:key="ax_blur_rim_color"
             android:title="@string/system_blur_rim_color_title"
             android:icon="@drawable/ic_matrixx_border_color"
-            android:defaultValue="-1"
-            android:dependency="ax_blur_rim_enabled" />
+            android:defaultValue="-1" />
 
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_strength"
             android:title="@string/system_blur_rim_strength_title"
             android:icon="@drawable/ic_matrixx_border_all"
+            settings:min="0"
             android:max="100"
             android:defaultValue="60"
             settings:units="%"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
-
-        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
-            android:key="ax_blur_rim_top_alpha"
-            android:title="@string/system_blur_rim_top_title"
-            android:icon="@drawable/ic_matrixx_border_horizontal"
-            android:max="100"
-            android:defaultValue="14"
-            settings:units="%"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
-
-        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
-            android:key="ax_blur_rim_bottom_alpha"
-            android:title="@string/system_blur_rim_bottom_title"
-            android:icon="@drawable/ic_matrixx_border_bottom"
-            android:max="100"
-            android:defaultValue="50"
-            settings:units="%"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
-
-        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
-            android:key="ax_blur_rim_side_alpha"
-            android:title="@string/system_blur_rim_side_title"
-            android:icon="@drawable/ic_matrixx_border_vertical"
-            android:max="100"
-            android:defaultValue="0"
-            settings:units="%"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
+            settings:continuousUpdates="true" />
 
         <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
             android:key="ax_blur_rim_edge_width"
             android:title="@string/system_blur_rim_width_title"
             android:icon="@drawable/ic_matrixx_width_normal"
+            settings:min="0"
             android:max="200"
             android:defaultValue="10"
             settings:units="dp"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
-
-        <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
-            android:key="ax_blur_rim_glow_depth"
-            android:title="@string/system_blur_rim_depth_title"
-            android:icon="@drawable/ic_matrixx_mirror_stack"
-            android:max="300"
-            android:defaultValue="125"
-            settings:units="dp"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
-
-        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
-            android:key="ax_blur_rim_glow_alpha"
-            android:title="@string/system_blur_rim_glow_title"
-            android:icon="@drawable/ic_matrixx_brightness_alert"
-            android:max="100"
-            android:defaultValue="30"
-            settings:units="%"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
-
-        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
-            android:key="ax_blur_rim_corner_width_scale"
-            android:title="@string/system_blur_rim_corner_width_title"
-            android:icon="@drawable/ic_matrixx_crop_free"
-            android:summary="@string/system_blur_rim_corner_width_summary"
-            android:max="100"
-            android:defaultValue="100"
-            settings:units="%"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
-
-        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
-            android:key="ax_blur_rim_corner_alpha_scale"
-            android:title="@string/system_blur_rim_corner_brightness_title"
-            android:icon="@drawable/ic_matrixx_brightness_7"
-            android:max="100"
-            android:defaultValue="80"
-            settings:units="%"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
-
-        <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
-            android:key="ax_blur_rim_corner_taper_power"
-            android:title="@string/system_blur_rim_taper_title"
-            android:icon="@drawable/ic_matrixx_polyline"
-            android:summary="@string/system_blur_rim_taper_summary"
-            android:min="1"
-            android:max="80"
-            android:defaultValue="68"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
+            settings:continuousUpdates="true" />
 
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_light_angle"
@@ -209,8 +100,95 @@
             android:max="360"
             android:defaultValue="105"
             settings:units="°"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
+            settings:continuousUpdates="true" />
+
+        <Preference
+            android:key="glass_rim_details"
+            android:title="@string/system_blur_rim_details_title"
+            android:icon="@drawable/ic_matrixx_sliders"
+            android:summary="@string/system_blur_rim_details_summary"
+            android:persistent="false" />
+
+        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
+            android:key="ax_blur_rim_top_alpha"
+            android:title="@string/system_blur_rim_top_title"
+            android:icon="@drawable/ic_matrixx_border_horizontal"
+            settings:min="0"
+            android:max="100"
+            android:defaultValue="14"
+            settings:units="%"
+            settings:continuousUpdates="true" />
+
+        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
+            android:key="ax_blur_rim_bottom_alpha"
+            android:title="@string/system_blur_rim_bottom_title"
+            android:icon="@drawable/ic_matrixx_border_bottom"
+            settings:min="0"
+            android:max="100"
+            android:defaultValue="50"
+            settings:units="%"
+            settings:continuousUpdates="true" />
+
+        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
+            android:key="ax_blur_rim_side_alpha"
+            android:title="@string/system_blur_rim_side_title"
+            android:icon="@drawable/ic_matrixx_border_vertical"
+            settings:min="0"
+            android:max="100"
+            android:defaultValue="0"
+            settings:units="%"
+            settings:continuousUpdates="true" />
+
+        <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
+            android:key="ax_blur_rim_glow_depth"
+            android:title="@string/system_blur_rim_depth_title"
+            android:icon="@drawable/ic_matrixx_mirror_stack"
+            settings:min="0"
+            android:max="300"
+            android:defaultValue="125"
+            settings:units="dp"
+            settings:continuousUpdates="true" />
+
+        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
+            android:key="ax_blur_rim_glow_alpha"
+            android:title="@string/system_blur_rim_glow_title"
+            android:icon="@drawable/ic_matrixx_brightness_alert"
+            settings:min="0"
+            android:max="100"
+            android:defaultValue="30"
+            settings:units="%"
+            settings:continuousUpdates="true" />
+
+        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
+            android:key="ax_blur_rim_corner_width_scale"
+            android:title="@string/system_blur_rim_corner_width_title"
+            android:icon="@drawable/ic_matrixx_crop_free"
+            android:summary="@string/system_blur_rim_corner_width_summary"
+            settings:min="0"
+            android:max="100"
+            android:defaultValue="100"
+            settings:units="%"
+            settings:continuousUpdates="true" />
+
+        <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
+            android:key="ax_blur_rim_corner_alpha_scale"
+            android:title="@string/system_blur_rim_corner_brightness_title"
+            android:icon="@drawable/ic_matrixx_brightness_7"
+            settings:min="0"
+            android:max="100"
+            android:defaultValue="80"
+            settings:units="%"
+            settings:continuousUpdates="true" />
+
+        <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
+            android:key="ax_blur_rim_corner_taper_power"
+            android:title="@string/system_blur_rim_taper_title"
+            android:icon="@drawable/ic_matrixx_polyline"
+            android:summary="@string/system_blur_rim_taper_summary"
+            settings:min="1"
+            android:max="80"
+            android:defaultValue="68"
+            settings:continuousUpdates="true" />
 
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_light_intensity"
@@ -220,8 +198,7 @@
             android:max="250"
             android:defaultValue="180"
             settings:units="%"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
+            settings:continuousUpdates="true" />
 
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_opposite_intensity"
@@ -231,8 +208,7 @@
             android:max="250"
             android:defaultValue="120"
             settings:units="%"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
+            settings:continuousUpdates="true" />
 
         <com.matrixx.settings.preferences.GlobalSettingSeekBarPreference
             android:key="ax_blur_rim_light_angle_range"
@@ -242,8 +218,7 @@
             android:max="100"
             android:defaultValue="70"
             settings:units="%"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
+            settings:continuousUpdates="true" />
 
         <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
             android:key="ax_blur_rim_glass_edge_width"
@@ -253,8 +228,7 @@
             android:max="240"
             android:defaultValue="80"
             settings:units="dp"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
+            settings:continuousUpdates="true" />
 
         <com.matrixx.settings.preferences.GlobalSettingTenthSeekBarPreference
             android:key="ax_blur_rim_glass_edge_pow"
@@ -264,7 +238,6 @@
             settings:min="5"
             android:max="80"
             android:defaultValue="30"
-            settings:continuousUpdates="true"
-            android:dependency="ax_blur_rim_enabled" />
+            settings:continuousUpdates="true" />
     </PreferenceCategory>
 </PreferenceScreen>

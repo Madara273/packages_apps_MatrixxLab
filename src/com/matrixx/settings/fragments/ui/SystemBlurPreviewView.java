@@ -276,10 +276,9 @@ public class SystemBlurPreviewView extends LinearLayout {
         if (mState != null && mState.tintEnabled) {
             return mState.resolveTint(getContext(), 0);
         }
-        final int background = getContext().getColor(mLightBackdrop
-                ? android.R.color.system_surface_container_light
-                : android.R.color.system_background_dark);
-        return ColorUtils.setAlphaComponent(background, mLightBackdrop ? 0x8A : 0xCC);
+        // The glass that menus, dialogs and toasts have by default
+        final int color = getContext().getColor(com.android.internal.R.color.surface_effect_0);
+        return Color.alpha(color) < 0xff ? color : ColorUtils.setAlphaComponent(color, 0x99);
     }
 
     private boolean isSurfaceLight() {

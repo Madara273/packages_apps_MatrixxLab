@@ -19,8 +19,6 @@
         android:gravity="center_vertical"
         android:paddingHorizontal="40dp"
         android:paddingVertical="36dp"
-        android:clickable="true"
-        android:focusable="true"
         android:contentDescription="@string/system_blur_preview_description">
 
         <TextView
@@ -37,15 +35,6 @@
             android:layout_marginTop="4dp"
             android:textAppearance="@style/TextAppearance.Material3.BodyMedium" />
     </com.matrixx.settings.fragments.ui.SystemBlurPreviewView>
-
-    <TextView
-        android:id="@+id/system_blur_preview_values"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="8dp"
-        android:layout_marginTop="8dp"
-        android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-        android:textColor="?android:attr/textColorSecondary" />
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -64,7 +53,7 @@
             android:text="@string/system_blur_preview_use_light_backdrop" />
 
         <com.google.android.material.button.MaterialButton
-            android:id="@+id/system_blur_preview_details"
+            android:id="@+id/system_blur_preview_reset"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="0dp"
             android:layout_weight="1"
@@ -72,6 +61,6 @@
             android:minHeight="48dp"
             android:paddingHorizontal="4dp"
             android:textSize="16sp"
-            android:text="@string/system_blur_preview_values_button" />
+            android:text="@string/system_blur_reset_button" />
     </LinearLayout>
 </LinearLayout>
