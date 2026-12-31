@@ -55,12 +55,12 @@
             android:icon="@drawable/ic_matrixx_avg_time"
             android:summary="@string/status_bar_clock_chip_summary" />
 
-        <Preference
-            android:key="status_bar_lyric_settings"
+        <com.matrixx.settings.preferences.SecureSettingSwitchPreference
+            android:key="status_bar_show_lyric"
             android:title="@string/status_bar_lyric_title"
             android:icon="@drawable/ic_matrixx_subtitles"
             android:summary="@string/status_bar_lyric_summary"
-            android:fragment="com.matrixx.settings.fragments.statusbar.StatusbarLyricSettings"/>
+            android:defaultValue="false" />
 
         <Preference
             android:key="status_bar_dynamic_island"
