@@ -2,10 +2,10 @@
 <!-- Copyright (C) 2026 Lunaris AOSP
      SPDX-License-Identifier: Apache-2.0 -->
 <resources>
-    <string name="dialog_blur_title">Dialog and toast blur</string>
-    <string name="dialog_blur_summary">Blur the background of system dialogs and toasts</string>
+    <string name="dialog_blur_title">Edges of dialogs and toasts</string>
+    <string name="dialog_blur_summary">A light edge as on active tiles, the surface stays solid</string>
     <string name="system_blur_settings_title">System blur</string>
-    <string name="system_blur_settings_summary">One glass for menus, dialogs and pop-up messages</string>
+    <string name="system_blur_settings_summary">Glass of menus, edges of dialogs and pop-up messages</string>
     <string name="system_blur_tint_mode_title">Tint</string>
     <string name="system_blur_custom_color_title">Custom color</string>
     <string name="system_blur_radius_title">Blur strength</string>

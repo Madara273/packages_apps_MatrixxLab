@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="dialog_blur_title">Розмиття діалогів і спливних повідомлень</string>
-    <string name="dialog_blur_summary">Розмивати тло системних діалогів і спливних повідомлень</string>
+    <string name="dialog_blur_title">Краї діалогів і спливних повідомлень</string>
+    <string name="dialog_blur_summary">Легкий край, як в активних плиток, тло лишається суцільним</string>
     <string name="system_blur_settings_title">Системне розмиття</string>
-    <string name="system_blur_settings_summary">Одне скло для меню, діалогів і спливних повідомлень</string>
+    <string name="system_blur_settings_summary">Скло меню, краї діалогів і спливних повідомлень</string>
     <string name="system_blur_tint_mode_title">Відтінок</string>
     <string name="system_blur_custom_color_title">Власний колір</string>
     <string name="system_blur_radius_title">Сила розмиття</string>
