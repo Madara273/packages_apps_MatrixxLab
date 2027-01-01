@@ -77,7 +77,7 @@
     <string name="color_picker_theme_colors">Theme colors</string>
     <string name="color_picker_all_colors">All colors</string>
     <string name="color_picker_previous">Previous</string>
-    <string name="color_picker_hint">Slide over the picture</string>
+    <string name="color_picker_hint">Slide over the picture for another color</string>
     <string name="color_picker_other_picture">Choose another picture</string>
     <string name="color_picker_no_picture">This wallpaper has no picture. Choose one from the gallery.</string>
 

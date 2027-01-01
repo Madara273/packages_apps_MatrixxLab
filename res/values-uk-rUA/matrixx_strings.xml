@@ -69,7 +69,7 @@
     <string name="color_picker_theme_colors">Кольори теми</string>
     <string name="color_picker_all_colors">Усі кольори</string>
     <string name="color_picker_previous">Було</string>
-    <string name="color_picker_hint">Проведіть пальцем по картинці</string>
+    <string name="color_picker_hint">Інший колір: проведіть пальцем</string>
     <string name="color_picker_other_picture">Вибрати інше зображення</string>
     <string name="color_picker_no_picture">У цих шпалер немає зображення. Виберіть його з галереї.</string>
     <!-- General strings -->

@@ -5,6 +5,7 @@
 
 package com.matrixx.settings.preferences.colorpicker
 
+import android.app.WallpaperColors
 import android.app.WallpaperManager
 import android.content.Context
 import android.graphics.Bitmap
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -78,6 +80,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.android.systemui.monet.ColorScheme
 import androidx.compose.foundation.Image
 import com.android.settings.R
 import kotlinx.coroutines.Dispatchers
@@ -255,6 +258,8 @@ private fun Circles(colors: List<Int>, choice: ColorChoice) {
                 }
             }
         }
+        // Fewer circles keep the size of a full row
+        repeat(COLUMNS - colors.size) { Spacer(Modifier.weight(1f)) }
     }
 }
 
@@ -324,6 +329,7 @@ private fun PicturePage(choice: ColorChoice) {
     val context = LocalContext.current
     var uri by remember { mutableStateOf<Uri?>(null) }
     var picture by remember { mutableStateOf<Bitmap?>(null) }
+    var best by remember { mutableStateOf(emptyList<Int>()) }
     var loading by remember { mutableStateOf(true) }
     var touched by remember { mutableStateOf<Offset?>(null) }
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) {
@@ -332,8 +338,13 @@ private fun PicturePage(choice: ColorChoice) {
     LaunchedEffect(uri) {
         loading = true
         touched = null
-        picture = withContext(Dispatchers.IO) { loadPicture(context, uri) }
+        val (loaded, colors) =
+            withContext(Dispatchers.IO) { loadPicture(context, uri).let { it to bestColors(it) } }
+        picture = loaded
+        best = colors
         loading = false
+        // The best color is chosen at once, a touch is only needed for another one
+        colors.firstOrNull()?.let(choice::pick)
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -388,6 +399,7 @@ private fun PicturePage(choice: ColorChoice) {
                 }
             }
         }
+        if (best.isNotEmpty()) Circles(best, choice)
         FilledTonalButton(onClick = { picker.launch("image/*") }, Modifier.fillMaxWidth()) {
             Text(stringResource(R.string.color_picker_other_picture))
         }
@@ -423,6 +435,20 @@ private fun loadPicture(context: Context, uri: Uri?): Bitmap? =
     } catch (e: Exception) {
         Log.w(TAG, "No picture to pick a color from", e)
         null
+    }
+
+/** The colors that the theme would take from [bitmap], the best one first. */
+private fun bestColors(bitmap: Bitmap?): List<Int> =
+    try {
+        bitmap?.let {
+            ColorScheme.getSeedColors(WallpaperColors.fromBitmap(it))
+                .map { color -> color or 0xFF000000.toInt() }
+                .distinct()
+                .take(COLUMNS)
+        } ?: emptyList()
+    } catch (e: Exception) {
+        Log.w(TAG, "No colors in the picture", e)
+        emptyList()
     }
 
 /** The color below a point of an area that the bitmap fills, cropped around its center. */
